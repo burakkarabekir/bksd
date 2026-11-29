@@ -17,12 +17,21 @@ public fun <T : Any> offsetPagingSource(
 private class OffsetPagingSource<T : Any>(
     private val fetch: suspend (offset: Int, limit: Int) -> Outcome<OffsetPage<T>, Fault>,
 ) : PagingSource<Int, T>() {
-
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, T> {
-        val offset = params.key ?: 0
-        val limit = params.loadSize
+        val offset: Int
+        val limit: Int
+        if (params is LoadParams.Prepend) {
+            offset = (params.key - params.loadSize).coerceAtLeast(0)
+            limit = params.key - offset
+        } else {
+            offset = params.key ?: 0
+            limit = params.loadSize
+        }
         return when (val outcome = fetch(offset, limit)) {
-            is Outcome.Failure -> LoadResult.Error(FaultException(outcome.error))
+            is Outcome.Failure -> {
+                LoadResult.Error(FaultException(outcome.error))
+            }
+
             is Outcome.Success -> {
                 val page = outcome.value
                 val nextOffset = offset + page.items.size
@@ -33,7 +42,7 @@ private class OffsetPagingSource<T : Any>(
                     }
                 LoadResult.Page(
                     data = page.items,
-                    prevKey = if (offset == 0) null else (offset - limit).coerceAtLeast(0),
+                    prevKey = if (offset == 0) null else offset,
                     nextKey = if (ended) null else nextOffset,
                 )
             }
@@ -43,8 +52,6 @@ private class OffsetPagingSource<T : Any>(
     override fun getRefreshKey(state: PagingState<Int, T>): Int? {
         val anchor = state.anchorPosition ?: return null
         val page = state.closestPageToPosition(anchor) ?: return null
-        val prev = page.prevKey
-        if (prev != null) return prev + state.config.pageSize
-        return page.nextKey?.let { (it - state.config.pageSize).coerceAtLeast(0) }
+        return page.prevKey ?: 0
     }
 }

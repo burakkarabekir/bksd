@@ -17,16 +17,19 @@ public fun <T : Any> cursorPagingSource(
 private class CursorPagingSource<T : Any>(
     private val fetch: suspend (cursor: String?) -> Outcome<CursorPage<T>, Fault>,
 ) : PagingSource<String, T>() {
-
     override suspend fun load(params: LoadParams<String>): LoadResult<String, T> =
         when (val outcome = fetch(params.key)) {
-            is Outcome.Failure -> LoadResult.Error(FaultException(outcome.error))
-            is Outcome.Success ->
+            is Outcome.Failure -> {
+                LoadResult.Error(FaultException(outcome.error))
+            }
+
+            is Outcome.Success -> {
                 LoadResult.Page(
                     data = outcome.value.items,
                     prevKey = null,
                     nextKey = outcome.value.nextCursor,
                 )
+            }
         }
 
     override fun getRefreshKey(state: PagingState<String, T>): String? = null
