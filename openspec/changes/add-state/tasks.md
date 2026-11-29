@@ -2,15 +2,15 @@
 
 ## 1. Build logic and catalog
 
-- [ ] 1.1 Add the `compose.runtime` convention plugin (kmp.library + Compose compiler + compose-runtime as commonMainApi), register it in `build-logic` and the catalog plugin list; verify `./gradlew help` compiles build-logic
-- [ ] 1.2 Add catalog entries: `appstate = "1.0.0-alpha03"` with `androidx-appstate-statestore`, `androidx-appstate-statestore-datastore`, `androidx-appstate-transform`, `androidx-appstate-transform-testing`, plus `androidx-datastore-core-okio`; verify they resolve
+- [x] 1.1 Add the `compose.runtime` convention plugin (kmp.library + Compose compiler + compose-runtime as commonMainApi), register it in `build-logic` and the catalog plugin list; verify `./gradlew help` compiles build-logic
+- [x] 1.2 Add catalog entries: `appstate = "1.0.0-alpha03"` with `androidx-appstate-statestore`, `androidx-appstate-statestore-datastore`, `androidx-appstate-transform`, `androidx-appstate-transform-testing`, plus `androidx-datastore-core-okio`; verify they resolve
 
 ## 2. Typed store in store:prefs
 
-- [ ] 2.1 Generalize the instance cache to `DataStore<*>` and implement `dataStore(path, serializer, dispatcherProvider)` via `DataStoreFactory.create` + `OkioStorage` with corruption reset to the serializer default and an internal expect/actual `systemFileSystem`
-- [ ] 2.2 Make `defaultDataStoreDirectory` public per platform and refactor the `preferencesStore` conveniences onto it, behavior unchanged
-- [ ] 2.3 Write commonTests with a small test `OkioSerializer`: typed round trip, one instance per path, corruption resets to the serializer default; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass (existing prefs tests stay green)
-- [ ] 2.4 Run `updateLegacyAbi` for :store:prefs and commit the updated dumps with the code
+- [x] 2.1 Generalize the instance cache to `DataStore<*>` and implement `dataStore(path, serializer, dispatcherProvider)` via `DataStoreFactory.create` + `OkioStorage` with corruption reset to the serializer default and an internal expect/actual `systemFileSystem`
+- [x] 2.2 Make `defaultDataStoreDirectory` public per platform and refactor the `preferencesStore` conveniences onto it, behavior unchanged
+- [x] 2.3 Write commonTests with a small test `OkioSerializer`: typed round trip, one instance per path, corruption resets to the serializer default; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass (existing prefs tests stay green)
+- [x] 2.4 Run `updateLegacyAbi` for :store:prefs and commit the updated dumps with the code
 
 ## 3. State module: keys and wiring
 

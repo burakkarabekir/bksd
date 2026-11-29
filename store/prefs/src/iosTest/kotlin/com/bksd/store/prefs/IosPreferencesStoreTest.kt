@@ -29,7 +29,7 @@ class IosPreferencesStoreTest {
             store.edit { it[key] = "value" }
 
             assertThat(store.data.first()[key]).isEqualTo("value")
-            val expectedFile = defaultPreferencesDirectory() / "ios-factory-test.preferences_pb"
+            val expectedFile = defaultDataStoreDirectory() / "ios-factory-test.preferences_pb"
             assertThat(expectedFile.toString()).endsWith("Application Support/datastore/ios-factory-test.preferences_pb")
             assertThat(NSFileManager.defaultManager.fileExistsAtPath(expectedFile.toString())).isTrue()
         }

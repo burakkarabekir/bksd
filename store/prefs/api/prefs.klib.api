@@ -6,5 +6,7 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:prefs>
+final fun <#A: kotlin/Any?> com.bksd.store.prefs/dataStore(okio/Path, androidx.datastore.core.okio/OkioSerializer<#A>, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<#A> // com.bksd.store.prefs/dataStore|dataStore(okio.Path;androidx.datastore.core.okio.OkioSerializer<0:0>;com.bksd.foundation.coroutines.DispatcherProvider){0§<kotlin.Any?>}[0]
+final fun com.bksd.store.prefs/defaultDataStoreDirectory(): okio/Path // com.bksd.store.prefs/defaultDataStoreDirectory|defaultDataStoreDirectory(){}[0]
 final fun com.bksd.store.prefs/preferencesStore(kotlin/String, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<androidx.datastore.preferences.core/Preferences> // com.bksd.store.prefs/preferencesStore|preferencesStore(kotlin.String;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
 final fun com.bksd.store.prefs/preferencesStore(okio/Path, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<androidx.datastore.preferences.core/Preferences> // com.bksd.store.prefs/preferencesStore|preferencesStore(okio.Path;com.bksd.foundation.coroutines.DispatcherProvider){}[0]

@@ -1,9 +1,12 @@
 public final class com/bksd/store/prefs/PreferencesStoreKt {
+	public static final fun dataStore (Lokio/Path;Landroidx/datastore/core/okio/OkioSerializer;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun dataStore$default (Lokio/Path;Landroidx/datastore/core/okio/OkioSerializer;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
 	public static final fun preferencesStore (Lokio/Path;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/datastore/core/DataStore;
 	public static synthetic fun preferencesStore$default (Lokio/Path;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
 }
 
 public final class com/bksd/store/prefs/PreferencesStore_androidKt {
+	public static final fun defaultDataStoreDirectory (Landroid/content/Context;)Lokio/Path;
 	public static final fun preferencesStore (Landroid/content/Context;Ljava/lang/String;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/datastore/core/DataStore;
 	public static synthetic fun preferencesStore$default (Landroid/content/Context;Ljava/lang/String;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
 }

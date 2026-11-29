@@ -3,9 +3,9 @@
 package com.bksd.store.prefs
 
 import androidx.datastore.core.DataStore
-import kotlinx.cinterop.ExperimentalForeignApi
 import androidx.datastore.preferences.core.Preferences
 import com.bksd.foundation.coroutines.DispatcherProvider
+import kotlinx.cinterop.ExperimentalForeignApi
 import okio.Path
 import okio.Path.Companion.toPath
 import platform.Foundation.NSApplicationSupportDirectory
@@ -21,9 +21,10 @@ import platform.Foundation.NSUserDomainMask
 public fun preferencesStore(
     name: String,
     dispatcherProvider: DispatcherProvider = DispatcherProvider(),
-): DataStore<Preferences> = preferencesStore(defaultPreferencesDirectory() / "$name.preferences_pb", dispatcherProvider)
+): DataStore<Preferences> = preferencesStore(defaultDataStoreDirectory() / "$name.preferences_pb", dispatcherProvider)
 
-internal fun defaultPreferencesDirectory(): Path {
+/** The default bksd store directory: `Library/Application Support/datastore`, created when missing. */
+public fun defaultDataStoreDirectory(): Path {
     val fileManager = NSFileManager.defaultManager
     val supportUrl =
         requireNotNull(
