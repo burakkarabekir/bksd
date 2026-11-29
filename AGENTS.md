@@ -1,0 +1,212 @@
+# bksd
+
+bksd is a set of Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, local storage and paging. The SDKs are published as Maven artifacts. A sample app in this repo uses every SDK and is the only consumer until 0.1.
+
+This file is the project's system prompt. The skills in `.claude/skills/` hold the detailed rules and code patterns. This file gives the big picture, the decisions specific to this project, and how to work here. **When this file and a skill disagree, this file wins.** Mention the conflict when you hit it, so the skill can be fixed.
+
+`docs/plan.md` is the plan this repo was started from. Once a module has an OpenSpec spec under `openspec/specs/`, the spec replaces the plan for that module.
+
+---
+
+## Current state
+
+M0 is done. The repo builds with Gradle 9.5.1: `build-logic` with the convention plugins (`kmp.library`, `cmp.library`, `serialization`, `publish`, `ktlint`, `detekt`, `kover`, `cmp.application`, `android.application`), the version catalog with the plan's pins, `:foundation` (one internal declaration, one commonTest, committed ABI dumps, publishes as `com.bksd:bksd-foundation`), `:bom`, and the empty sample (`:sample:composeApp`, `:sample:androidApp`, `sample/iosApp` SwiftUI shell built from `iosApp.xcodeproj`). All gates pass. AppState 1.0.0-alpha03 and Navigation 3 UI 1.2.0 were verified to resolve and compile for Android and iOS, then removed again. The `room` convention plugin is still missing; it arrives with `:store:db`. From here on, every module is one OpenSpec change. Update this section at the end of every milestone.
+
+---
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Targets | Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`). No desktop, no web, no `iosX64`. |
+| Build | Kotlin 2.4, Gradle 9, AGP 9 (`com.android.kotlin.multiplatform.library` for KMP modules), version catalog, convention plugins in `build-logic/` |
+| UI | Compose Multiplatform. Material 3 is opt-in per module and never used by `design-tokens`. |
+| App state | AndroidX AppState: StateStore for shared state, Transform for screen state. Alpha, used on purpose. |
+| Navigation | Navigation 3 (`NavKey`, `NavBackStack`, `NavDisplay`), wrapped by the `navigation` modules |
+| Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
+| Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
+| Paging | AndroidX Paging (multiplatform `paging-common`) |
+| DI | None inside SDK modules. The sample app may use whatever it needs. |
+| Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
+| Lint / format | ktlint and detekt through convention plugins. On demand, not part of `check`. |
+| Coverage | Kover, on demand |
+| API stability | Explicit API mode and committed ABI dumps |
+
+Versions live only in `gradle/libs.versions.toml`. Add a dependency in the change that first needs it, and ask before adding one that isn't in this table.
+
+---
+
+## Naming
+
+| Thing | Convention | Example |
+|---|---|---|
+| Maven group | `com.bksd`, set once in `gradle.properties` | `com.bksd` |
+| Artifact ID | `bksd-` plus the project path with `:` replaced by `-` | `:store:prefs` → `bksd-store-prefs` |
+| Package root | `com.bksd.` plus the project path with `:` and `-` replaced by `.` | `:paging-ui` → `com.bksd.paging.ui` |
+| Type names | No `Bksd` prefix. The package is the namespace. | `com.bksd.navigation.Route` |
+| Convention plugin IDs | `com.bksd.convention.<name>` | `com.bksd.convention.kmp.library` |
+| Version | One version for every module, from `gradle.properties` | `0.1.0` |
+
+Public type names must not shadow Kotlin or Compose types that consumers import all the time, such as `Result` or `State`.
+
+---
+
+## Modules
+
+```
+build-logic/              convention plugins
+:foundation               result and error model, dispatchers, logging, connectivity
+:store:prefs              platform DataStore factory
+:store:secure             expect/actual secure storage (Keystore, Keychain)
+:store:db                 Room 3 setup helpers
+:state                    StateStore keys, DataStore persistence, Transform helpers
+:network                  Ktor client factory, auth-token provider, retry, error mapping
+:paging                   paging source factories
+:paging-ui                load-state rows and list helpers
+:design-tokens            color roles, type scale, spacing, shape, motion, theme
+:components               token-only UI components
+:navigation               Route, Navigator, root trees, deep links, guards, typed results
+:navigation-ui            NavDisplay host, decorators, transitions, overlay routes
+:bom                      version alignment
+:sample:composeApp        KMP library with the sample's App(), wiring and screens
+:sample:androidApp        thin Android shell
+sample/iosApp/            thin SwiftUI shell
+```
+
+Dependency rules:
+
+- `foundation` depends on no other bksd module. Every other module may depend on it.
+- `state` depends on `store:prefs`. `navigation` depends on `state`. `components` depends on `design-tokens`. `paging-ui` depends on `paging` and `components`. `navigation-ui` depends on `navigation` and `design-tokens`.
+- No other dependency between SDK modules without asking.
+- Nothing depends on `sample`. `sample` may depend on everything.
+- `network`, `store:*` and `paging` expose `suspend` functions and `Flow`, and do not apply the Compose compiler.
+
+Don't create a new module without asking.
+
+---
+
+## Project decisions
+
+### Public API
+
+- Explicit API mode is on in every SDK module. Declarations are `internal` unless a consumer needs them.
+- Every change to a public declaration is planned in the **Public API** section of the change's `design.md` before it is written.
+- ABI dumps are committed. A change that alters them says so in its proposal, and marks it **BREAKING** when a published signature changes or disappears.
+- Until 0.1 is tagged, breaking changes are allowed but still marked.
+
+### State
+
+- Shared app state lives in StateStore keys in `:state`: session, theme mode, locale, onboarding completed, pending deep link.
+- Persisted keys go through `statestore-datastore` on the DataStore instance that `:store:prefs` creates.
+- Screen state in the sample app is produced with Transform. No ViewModel-based MVI in this repo.
+- AppState is alpha. Read its current API reference before writing code against it, and never write its signatures from memory.
+
+### Navigation
+
+- App roots are onboarding, auth and main. The active root is derived from the session key in `:state`.
+- The main root is tab-based. Each tab keeps its own saved back stack. Back returns to the start tab, then exits.
+- One `handleDeepLink(uri)` entry point serves Android intents, iOS URLs and notification taps. A link that arrives while logged out is stored and replayed after login.
+- Dialogs and bottom sheets are routes, not local booleans.
+- Not in 0.1: browser history, adaptive list-detail panes, dynamic feature modules.
+
+### Design system
+
+- `design-tokens` defines the token contract and a theme mechanism. An app supplies its own theme.
+- `components` reads only tokens: no hardcoded colors, sizes or durations, and no Material theme lookups.
+- The sample app ships two throwaway themes to prove theming works.
+
+### Scope
+
+- A feature enters an SDK only when the sample flow needs it: onboarding → login (fake auth) → tabs with Home (paged list → detail) and Settings (theme toggle) → a deep link straight to a detail screen.
+- No analytics, crash reporting or backend-specific code in SDK modules.
+
+---
+
+## Testing
+
+| Type | Where | What's real | Runs on |
+|---|---|---|---|
+| Unit | `commonTest` of the module | Pure logic. Fakes for collaborators. No I/O. | Android host + iOS simulator |
+| Integration | `commonTest` of the module | Ktor client with `MockEngine`, DataStore and Room on temporary files | Android host + iOS simulator |
+| UI | `commonTest`, classes named `*UiTest` | Components and navigation hosts through `runComposeUiTest` | iOS simulator |
+
+- Fakes, not mocks. No MockK or Mockito.
+- Every public declaration has at least one test.
+- Fakes that consumers need ship in a `-testing` artifact of the module.
+- A test is done when it is green on Android host and iOS simulator.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `./gradlew :sample:androidApp:assembleDebug` | Build the sample Android app |
+| `./gradlew testAndroidHostTest` | Tests on the host JVM, all modules |
+| `./gradlew iosSimulatorArm64Test` | Tests on the iOS simulator, all modules |
+| `./gradlew :sample:composeApp:linkDebugFrameworkIosSimulatorArm64` | Link the sample iOS framework |
+| `./gradlew publishToMavenLocal` | Publish every SDK module to Maven local |
+| `./gradlew checkLegacyAbi` | Check the current ABI against the committed dumps. A gate. |
+| `./gradlew updateLegacyAbi` | Regenerate the committed ABI dumps after an intended API change |
+| `./gradlew ktlintCheck` / `ktlintFormat` | Check or fix formatting. Not a gate. |
+| `./gradlew detekt` | Static analysis. Not a gate. |
+| `openspec schema validate careful-planning` | Validate the planning schema |
+| `openspec validate --strict` | Validate changes and specs |
+
+The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api` for iOS, `android/<name>.api` for Android). `checkLegacyAbi` and `updateLegacyAbi` delegate to `checkKotlinAbi` and `updateKotlinAbi`; both spellings work.
+
+**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link and the ABI check must all pass before a commit.
+
+---
+
+## OpenSpec workflow
+
+- Every change after M0 goes through OpenSpec with the `careful-planning` schema: decisions → proposal → specs → design → tasks.
+- `decisions.md` is written only by the `careful-planning` skill, after the user confirms the interview summary.
+- One capability per SDK module: `build-logic`, `foundation`, `store`, `state`, `network`, `paging`, `design-tokens`, `components`, `navigation`.
+- Archiving the change is part of done.
+
+---
+
+## Git workflow
+
+- Commit as soon as a logical chunk of work is done and all gates pass. One logical change per commit.
+- Never commit when a gate fails or hasn't been run.
+- Conventional Commits with the module as scope: `feat(navigation): ...`, `fix(network): ...`, `build: ...`, `docs(openspec): ...`.
+- Commit locally only. **Never push.** The user pushes.
+- Never amend or rewrite existing commits, never skip hooks, never commit `local.properties` or other secrets.
+
+---
+
+## Decision rules
+
+- **Never assume a decision the user hasn't made.** If something isn't specified here, in a spec or in `docs/plan.md`, ask.
+- Ask before adding a dependency, a module, a target or a published artifact.
+- If you think a different approach would be better than a decision in this file, propose it with the trade-off, then keep following the decision until the user changes it.
+- Never write the API of an alpha library from memory. Look it up, and record the version you read.
+- If a skill's example conflicts with this file, follow this file and mention the conflict.
+
+---
+
+## Open items
+
+Ask before building anything that depends on these:
+
+- Remote Maven repository for 0.1: GitHub Packages (group `com.bksd` as-is) or Maven Central (needs the `bksd.com` domain, or the `io.github.burakkarabekir` group).
+- Data source for the sample list: a public test API or a small backend project.
+- Whether `:store:db` stays in 0.1 if the sample flow ends up not needing a database.
+- Whether the starting toolchain versions work with AppState 1.0.0-alpha03.
+
+---
+
+## Skill map
+
+| Skill | Use it when |
+|---|---|
+| `careful-planning` | Planning a change, before any proposal or spec is written |
+| `bksd-module-structure` | Adding a module, convention plugins, `build-logic`, the version catalog, adding a dependency |
+| `bksd-public-api` | Adding or changing anything public, ABI dumps, deprecation, publishing |
+| `bksd-state` | StateStore keys, persistence, producing screen state with Transform |
+| `bksd-navigation` | Routes, the Navigator, root trees, deep links, results, the navigation host |
+| `bksd-components` | Design tokens, any composable in `components`, previews, accessibility |
+| `bksd-error-handling` | The result and error model, safe call helpers, mapping errors |
+| `bksd-testing` | Any test: unit, integration with `MockEngine`, Compose UI tests |
+| `openspec-*` | Proposing, applying, archiving or exploring an OpenSpec change |

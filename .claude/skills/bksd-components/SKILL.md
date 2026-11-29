@@ -1,0 +1,48 @@
+---
+name: bksd-components
+description: Design tokens and UI components in bksd - the token contract, theming, token-only composables, component API shape, previews, string resources and accessibility. Use when working in design-tokens or components, building any reusable composable, or adding a token.
+---
+
+# bksd design tokens and components
+
+## Tokens
+
+- `:design-tokens` defines the contract: color roles, type scale, spacing, shape and motion. It also defines the theme mechanism that provides them to composables.
+- Tokens are named for their role, not their value: `surface`, `onSurface`, `accent`, not `grey100` or `blue`.
+- `:design-tokens` doesn't depend on Material. An app builds its theme by supplying values for the contract.
+- Adding or renaming a token is a public API change. It goes through a design.
+- A theme must provide every token for light and dark.
+
+## Components
+
+- A component reads colors, type, spacing, shape and motion only from the theme. No hex values, no raw `dp` or `sp` for anything a token covers, no hardcoded durations.
+- No `MaterialTheme` lookups in `:components`. If a component wraps a Material composable, it maps bksd tokens into that composable's parameters explicitly.
+- Component API shape:
+  - Required parameters first, then `modifier: Modifier = Modifier` as the first optional parameter, then other optionals, then trailing content lambdas.
+  - State is hoisted: the component takes a value and an `on...` callback. It doesn't own business state.
+  - Slots (`@Composable` lambdas) over long lists of text and icon parameters.
+  - `enabled`, `loading` and error variants are parameters, not separate components, unless the layout differs.
+- Apply the `modifier` parameter to the outermost layout only, and exactly once.
+- Every component handles the three list states where they apply: loading, empty and error.
+
+## Strings and resources
+
+- A component never contains user-facing text. Text comes in through parameters.
+- Strings the library itself must show, such as a default retry label, come from Compose Multiplatform resources in the module, and can be overridden through a parameter.
+
+## Accessibility
+
+- Every interactive element has a touch target of at least 48dp and a content description or a label the screen reader can use.
+- Don't convey state by color alone.
+- Respect the system font scale. Don't clamp text size.
+
+## Previews
+
+- Previews live in `commonMain` next to the composable, in files ending in `Preview.kt`.
+- Each component has a preview per variant, wrapped in a preview theme, in light and dark.
+- Previews are not part of the public API. Mark them `private` or `internal`.
+
+## Performance
+
+- Parameters are stable types. Use immutable collections for lists in public signatures.
+- Don't read state that changes often high in the tree. Pass lambdas that read it where it is drawn.

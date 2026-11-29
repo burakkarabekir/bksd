@@ -1,0 +1,18 @@
+plugins {
+    `java-platform`
+    alias(libs.plugins.convention.publish)
+}
+
+dependencies {
+    constraints {
+        api(projects.foundation)
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("bom") {
+            from(components["javaPlatform"])
+        }
+    }
+}

@@ -1,0 +1,33 @@
+schema: careful-planning
+
+context: |
+  bksd is a Kotlin Multiplatform SDK monorepo for Android and iOS, built
+  with Compose Multiplatform. It publishes libraries. The sample app in this
+  repo is the only consumer until 0.1.
+  Project rules, naming, the module map and the commands are in AGENTS.md.
+  Read it before planning a change, and don't restate it in artifacts.
+
+rules:
+  proposal:
+    - Name the sample-app use case that needs this change
+    - Mark any change to a published signature as BREAKING
+  specs:
+    - One capability per SDK module
+    - Describe behavior a consumer of the library can observe, not internals
+  design:
+    - Include a "Public API" section with the Kotlin signatures and KDoc this change adds, changes or removes
+    - Public types carry no Bksd prefix and do not shadow common Kotlin or Compose type names
+    - Mark every expect/actual declaration and say what each platform does
+    - List each new dependency and the module that owns it
+  tasks:
+    - Each task group ends with its commonTest tasks and an ABI dump update
+    - The last group runs the gates from AGENTS.md
+
+operations:
+  apply:
+    guidance:
+      - Read the skills AGENTS.md maps to the modules this change touches before writing code
+      - Commit after each task group once the gates pass
+  archive:
+    guidance:
+      - Before applying the delta, check whether a change archived after this one was created touched the same requirements. If so, show both versions, propose a merge and ask before writing.
