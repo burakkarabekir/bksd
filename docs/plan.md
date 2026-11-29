@@ -66,6 +66,9 @@ Reference repo: `philipplackner/cardigan-mobile`, branch `16-static-analysis-set
 | `bksd-paging-ui` | Load-state rows and list helpers | paging, components |
 | `bksd-navigation` | Route contract, Navigator, root trees, deep links, guards, typed results | foundation, state, Nav3 runtime |
 | `bksd-navigation-ui` | `NavDisplay` host, decorators, transitions, overlay routes | navigation, design-tokens, Nav3 UI |
+| `bksd-permissions` | Runtime permissions for Android and iOS (core feature, added 2026-11-29; shape settled at its own proposal) | foundation |
+| `bksd-notifications` | Local and push notifications (core feature, added 2026-11-29; shape settled at its own proposal) | foundation |
+| `bksd-monetization` | In-app purchases and subscription entitlements (core feature, added 2026-11-29; shape settled at its own proposal) | foundation |
 | `bksd-bom` | Version alignment for all of the above | all |
 | `sample` (not published) | `:sample:composeApp` (KMP library), `:sample:androidApp` (thin shell), `iosApp/` (thin SwiftUI shell) | all |
 
@@ -116,7 +119,7 @@ Layout follows the reference repo: an included build `build-logic/` with a `conv
 |---|---|---|
 | Navigation 3 (AndroidX) | 1.2.x stable | Deep-link APIs are in the runtime and are multiplatform. |
 | Navigation 3 UI (JetBrains multiplatform) | 1.2.0, 24 Oct 2026 | Confirm the iOS artifact on the first `sample` iOS build. |
-| AppState Transform / StateStore | 1.0.0-alpha03, 18 Nov 2026 | Core artifacts publish iOS targets; the DataStore artifact gained iOS in alpha03. Google's setup example uses Kotlin 2.4.10. |
+| AppState Transform / StateStore | 1.0.0-alpha03, 18 Nov 2026 | Core artifacts publish iOS targets; the DataStore artifact gained iOS in alpha03. Google's setup example uses Kotlin 2.4.10. Exact signatures verified from the published artifacts and sources during `add-state` (see its decisions.md Facts). |
 | Room | 3.0.3 | KMP-focused rewrite, KSP only. |
 | DataStore | 1.3.0 | |
 | Paging | 3.5.0 | `paging-common` publishes iOS targets. Check for a newer release at setup. |
@@ -228,7 +231,8 @@ Package `com.bksd.state`.
 | M2 | `design-tokens`, `components` | Catalog screen in `sample` renders every component under two themes |
 | M3 | `network`, `paging`, `paging-ui`, `store-db` | A paged list loads from a network API with loading, empty and error states |
 | M4 | `navigation`, `navigation-ui` | Onboarding → auth → tabs works, with per-tab back stacks and a deep link into a detail screen |
-| M5 | BOM, ABI dumps, docs, remote publishing, tag 0.1 | A fresh project can consume `bksd` through the BOM |
+| M5 | `permissions`, `notifications`, `monetization` (core features, added 2026-11-29) | Each module's acceptance is defined in its own OpenSpec change |
+| M6 | BOM, ABI dumps, docs, remote publishing, tag 0.1 | A fresh project can consume `bksd` through the BOM |
 
 M0 is set up by hand from this plan. From M1 on, each module is one OpenSpec change.
 

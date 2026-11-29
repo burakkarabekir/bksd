@@ -28,9 +28,9 @@
 
 ## 5. Documentation and integration
 
-- [ ] 5.1 Amend docs/plan.md: add `:permissions`, `:notifications`, `:monetization` to the module map as planned core modules, insert them as the new M5 and renumber BOM/docs/0.1 to M6; note the AppState facts source
-- [ ] 5.2 Update AGENTS.md: module list (`:state` implemented; the three planned M5 modules), tech-stack/state rows if touched, and "Current state" including the M1 criterion being met by the sample at the next sample change
-- [ ] 5.3 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 5.1 Amend docs/plan.md: add `:permissions`, `:notifications`, `:monetization` to the module map as planned core modules, insert them as the new M5 and renumber BOM/docs/0.1 to M6; note the AppState facts source
+- [x] 5.2 Update AGENTS.md: module list (`:state` implemented; the three planned M5 modules), tech-stack/state rows if touched, and "Current state" including the M1 criterion being met by the sample at the next sample change
+- [x] 5.3 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

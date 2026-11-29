@@ -16,7 +16,11 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:store:prefs` is implemented (change `add-store-prefs`), published as `bksd-store-prefs`: `preferencesStore(path)` in common code plus Android (`Context` + name) and iOS (name) conveniences, one cached instance per file path, stores running on an injected `DispatcherProvider`, corruption resetting to empty preferences. DataStore 1.3.0 and okio 3.17.0 are `api` dependencies. No `-testing` artifact; tests use real stores on temp paths.
 
-`:store:secure` is implemented (change `add-store-secure`), published as `bksd-store-secure`: `SecureStorage` (suspend get/put/remove, String secrets, `Outcome` + sealed `SecureStoreFault`) with named-store factories `secureStorage(...)`. Android encrypts with an AndroidKeyStore AES-GCM key and keeps ciphertext in a private SharedPreferences file; iOS uses Keychain generic passwords (data-protection keychain, AfterFirstUnlockThisDeviceOnly). The engine is common and host-tested over internal cipher seams. `bksd-store-secure-testing` ships `FakeSecureStorage`. Deferred before 0.1: real-device verification of the Keystore and Keychain adapters (the simulator test executable has no app identity, so the Keychain is unavailable there). All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
+`:store:secure` is implemented (change `add-store-secure`), published as `bksd-store-secure`: `SecureStorage` (suspend get/put/remove, String secrets, `Outcome` + sealed `SecureStoreFault`) with named-store factories `secureStorage(...)`. Android encrypts with an AndroidKeyStore AES-GCM key and keeps ciphertext in a private SharedPreferences file; iOS uses Keychain generic passwords (data-protection keychain, AfterFirstUnlockThisDeviceOnly). The engine is common and host-tested over internal cipher seams. `bksd-store-secure-testing` ships `FakeSecureStorage`. Deferred before 0.1: real-device verification of the Keystore and Keychain adapters (the simulator test executable has no app identity, so the Keychain is unavailable there).
+
+`:state` is implemented (change `add-state`), published as `bksd-state`, on AppState 1.0.0-alpha03 used directly: the five shared `@Serializable` keys (session, theme_mode, locale, onboarding_completed, pending_deep_link — all persisted; session carries non-secret identity only), `appStateStore(...)` wiring with platform conveniences, and `screenState(...)` injecting `DispatcherProvider` into transform. `:store:prefs` gained the typed `dataStore(path, serializer)` factory and public `defaultDataStoreDirectory`; a new `compose.runtime` convention carries the Compose compiler without UI dependencies, and `kmp.library` host tests run with `isReturnDefaultValues` (Compose's Recomposer touches `android.os.Trace`). Known AppState constraints, recorded in the change: wire exactly one StateStore per file (a freshly wired store writes registered defaults back when restore finds nothing), upstream sync skips null values on save (clearing nullable keys is a deferred M4 decision), and its sync dispatchers are internal — persistence tests poll real time. The M1 criterion is met at module level; the sample demonstrates it when it wires `:state`.
+
+The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
 
@@ -75,6 +79,9 @@ build-logic/              convention plugins
 :components               token-only UI components
 :navigation               Route, Navigator, root trees, deep links, guards, typed results
 :navigation-ui            NavDisplay host, decorators, transitions, overlay routes
+:permissions              runtime permissions on both platforms (planned, M5)
+:notifications            local and push notifications (planned, M5)
+:monetization             purchases and subscription entitlements (planned, M5)
 :bom                      version alignment
 :sample:composeApp        KMP library with the sample's App(), wiring and screens
 :sample:androidApp        thin Android shell
