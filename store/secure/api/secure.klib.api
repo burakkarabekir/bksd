@@ -1,0 +1,40 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:secure>
+abstract interface com.bksd.store.secure/SecureStorage { // com.bksd.store.secure/SecureStorage|null[0]
+    abstract suspend fun get(kotlin/String): com.bksd.foundation/Outcome<kotlin/String?, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure/SecureStorage.get|get(kotlin.String){}[0]
+    abstract suspend fun put(kotlin/String, kotlin/String): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure/SecureStorage.put|put(kotlin.String;kotlin.String){}[0]
+    abstract suspend fun remove(kotlin/String): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure/SecureStorage.remove|remove(kotlin.String){}[0]
+}
+
+sealed interface com.bksd.store.secure/SecureStoreFault : com.bksd.foundation/Fault { // com.bksd.store.secure/SecureStoreFault|null[0]
+    final class Unknown : com.bksd.store.secure/SecureStoreFault { // com.bksd.store.secure/SecureStoreFault.Unknown|null[0]
+        constructor <init>(kotlin/Int?) // com.bksd.store.secure/SecureStoreFault.Unknown.<init>|<init>(kotlin.Int?){}[0]
+
+        final val code // com.bksd.store.secure/SecureStoreFault.Unknown.code|{}code[0]
+            final fun <get-code>(): kotlin/Int? // com.bksd.store.secure/SecureStoreFault.Unknown.code.<get-code>|<get-code>(){}[0]
+
+        final fun component1(): kotlin/Int? // com.bksd.store.secure/SecureStoreFault.Unknown.component1|component1(){}[0]
+        final fun copy(kotlin/Int? = ...): com.bksd.store.secure/SecureStoreFault.Unknown // com.bksd.store.secure/SecureStoreFault.Unknown.copy|copy(kotlin.Int?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.store.secure/SecureStoreFault.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.store.secure/SecureStoreFault.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.store.secure/SecureStoreFault.Unknown.toString|toString(){}[0]
+    }
+
+    final object Corrupted : com.bksd.store.secure/SecureStoreFault { // com.bksd.store.secure/SecureStoreFault.Corrupted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.store.secure/SecureStoreFault.Corrupted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.store.secure/SecureStoreFault.Corrupted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.store.secure/SecureStoreFault.Corrupted.toString|toString(){}[0]
+    }
+
+    final object Unavailable : com.bksd.store.secure/SecureStoreFault { // com.bksd.store.secure/SecureStoreFault.Unavailable|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.store.secure/SecureStoreFault.Unavailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.store.secure/SecureStoreFault.Unavailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.store.secure/SecureStoreFault.Unavailable.toString|toString(){}[0]
+    }
+}
