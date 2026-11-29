@@ -36,10 +36,11 @@ description: Design tokens and UI components in bksd - the token contract, themi
 - Don't convey state by color alone.
 - Respect the system font scale. Don't clamp text size.
 
-## Previews
+## Composable structure and previews
 
-- Previews live in `commonMain` next to the composable, in files ending in `Preview.kt`.
-- Each component has a preview per variant, wrapped in a preview theme, in light and dark.
+- Every composable lives in its own file, named after it, and that file carries its own `private` @Preview at the bottom — including internal helpers. (Changed from separate Preview.kt files, decided in add-components.)
+- Exception — the `XxxRoot` / `XxxScreen` skeleton: the stateful `XxxRoot` (wires StateStore / screenState, no preview) pairs with the stateless `XxxScreen` (state + callbacks in), which gets the @Preview.
+- Reads without a ProvideTheme resolve to the baseline theme, so simple previews need no wrapper; wrap in a specific theme only when the preview is about theming.
 - Previews are not part of the public API. Mark them `private` or `internal`.
 
 ## Performance

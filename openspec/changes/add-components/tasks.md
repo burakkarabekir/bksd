@@ -28,9 +28,9 @@
 
 ## 5. Sample catalog and conventions
 
-- [ ] 5.1 Add `sampleThemeA` and `sampleThemeB` throwaway themes and `CatalogRoot`/`CatalogScreen` in `:sample:composeApp` rendering every component with theme + light/dark SegmentedControl switching; `App()` shows the catalog
-- [ ] 5.2 Update `.claude/skills/bksd-components/SKILL.md`: same-file previews and the Root+Screen skeleton
-- [ ] 5.3 Verify M2 visually: build the sample on Android and link the iOS framework; the catalog renders under both themes in light and dark
+- [x] 5.1 Add `sampleThemeA` and `sampleThemeB` throwaway themes and `CatalogRoot`/`CatalogScreen` in `:sample:composeApp` rendering every component with theme + light/dark SegmentedControl switching; `App()` shows the catalog
+- [x] 5.2 Update `.claude/skills/bksd-components/SKILL.md`: same-file previews and the Root+Screen skeleton
+- [x] 5.3 Verify M2 visually: build the sample on Android and link the iOS framework; the catalog renders under both themes in light and dark
 
 ## 6. Documentation and integration
 

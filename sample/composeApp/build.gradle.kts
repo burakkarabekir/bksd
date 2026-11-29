@@ -4,3 +4,11 @@ plugins {
     alias(libs.plugins.convention.detekt)
     alias(libs.plugins.convention.kover)
 }
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.components)
+        }
+    }
+}
