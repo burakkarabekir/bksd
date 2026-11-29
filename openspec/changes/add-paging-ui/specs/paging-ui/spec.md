@@ -1,0 +1,50 @@
+# Spec Delta
+
+## Purpose
+
+How paged data renders in bksd apps: switching full-screen load states to the components' feedback views, inline append rows, unwrapping typed faults into wording, and pull-to-refresh wiring.
+
+## ADDED Requirements
+
+### Requirement: Paged column switches refresh states
+The paging-ui module SHALL offer a one-call paged column over lazy paging items that renders the loading view while the first page loads, the error view with a retry action when the first page fails, the empty view when loading settles with no items, and the item list otherwise.
+
+#### Scenario: First page loading
+- **WHEN** the refresh load is in progress and no items are present
+- **THEN** the loading view fills the content area
+
+#### Scenario: First page failure retries
+- **WHEN** the refresh load failed with no items present and the error view's action is invoked
+- **THEN** the paged items retry
+
+#### Scenario: Settled and empty
+- **WHEN** loading settles with zero items and pagination has ended
+- **THEN** the empty view renders
+
+### Requirement: Append rows render inline
+While more items load, the list SHALL show a compact inline loading row after the last item; when an append fails, it SHALL show a compact inline row with a retry action instead, and retrying resumes appending. Append failures never replace the already-loaded list.
+
+#### Scenario: Append failure shows inline retry
+- **WHEN** items are on screen and the next page fails to load
+- **THEN** the list keeps its items and ends with a retry row whose action retries the load
+
+### Requirement: Wording defaults with fault mapping
+Default empty, error and append wording SHALL come from the module's overridable string resources, and every error surface SHALL accept an optional mapper from the unwrapped fault to custom wording, falling back to the resource default when the mapper returns null.
+
+#### Scenario: Fault reaches the mapper
+- **WHEN** a load fails with a load error carrying a fault through the foundation bridge and a mapper is provided
+- **THEN** the mapper receives exactly that fault and its non-null result is the shown title
+
+### Requirement: Granular helpers compose into custom lists
+The module SHALL offer lazy-list-scope helpers that render paged items and the append-state row inside a consumer-owned lazy column, so custom layouts reuse the same append behavior without the one-call column.
+
+#### Scenario: Append row in a custom list
+- **WHEN** a consumer list uses the paged-items and append-state helpers and an append is in progress
+- **THEN** the same inline loading row renders as in the one-call column
+
+### Requirement: Pull-to-refresh refreshes the paged list
+When refresh is enabled on the paged column, a pull gesture past the threshold SHALL trigger a paged refresh, the indicator SHALL remain visible while the refresh load is in progress with items present, and the already-loaded list stays on screen during that refresh.
+
+#### Scenario: Pull triggers refresh
+- **WHEN** items are on screen and the user pulls past the threshold and releases
+- **THEN** the paged items refresh and the indicator spins until the refresh settles
