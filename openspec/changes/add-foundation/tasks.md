@@ -16,11 +16,11 @@
 
 ## 3. Logging
 
-- [ ] 3.1 Add `LogLevel`, `LogSink` (with `isLoggable` defaulting true) and `Logger` with the `Logger(tag, sinks)` factory in `com.bksd.foundation.logging`
-- [ ] 3.2 Add `expect fun consoleLogSink(minLevel)` with the Logcat actual in androidMain and the os_log actual in iosMain (NSLog fallback only if the os_log bindings are uncallable, per design)
-- [ ] 3.3 Write commonTests with an in-test recording sink: fan-out order, lazy message evaluation when no sink is loggable, throwable pass-through, per-sink level filtering; verify both test gates pass
-- [ ] 3.4 Verify the console sink on each platform: a host test asserts the Android sink forwards to Logcat at the mapped priority (or robolectric-free seam equivalent), and an iosTest calls the sink and asserts no crash with entries visible via simulator logs
-- [ ] 3.5 Run `updateLegacyAbi` and commit the updated dumps with the code
+- [x] 3.1 Add `LogLevel`, `LogSink` (with `isLoggable` defaulting true) and `Logger` with the `Logger(tag, sinks)` factory in `com.bksd.foundation.logging`
+- [x] 3.2 Add `expect fun consoleLogSink(minLevel)` with the Logcat actual in androidMain and the os_log actual in iosMain (NSLog fallback only if the os_log bindings are uncallable, per design)
+- [x] 3.3 Write commonTests with an in-test recording sink: fan-out order, lazy message evaluation when no sink is loggable, throwable pass-through, per-sink level filtering; verify both test gates pass
+- [x] 3.4 Verify the console sink on each platform: a host test asserts the Android sink forwards to Logcat at the mapped priority (or robolectric-free seam equivalent), and an iosTest calls the sink and asserts no crash with entries visible via simulator logs
+- [x] 3.5 Run `updateLegacyAbi` and commit the updated dumps with the code
 
 ## 4. Testing artifact
 

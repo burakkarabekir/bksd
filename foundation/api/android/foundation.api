@@ -48,3 +48,45 @@ public final class com/bksd/foundation/coroutines/DispatcherProviderKt {
 	public static final fun DispatcherProvider ()Lcom/bksd/foundation/coroutines/DispatcherProvider;
 }
 
+public final class com/bksd/foundation/logging/ConsoleLogSink_androidKt {
+	public static final fun consoleLogSink (Lcom/bksd/foundation/logging/LogLevel;)Lcom/bksd/foundation/logging/LogSink;
+	public static synthetic fun consoleLogSink$default (Lcom/bksd/foundation/logging/LogLevel;ILjava/lang/Object;)Lcom/bksd/foundation/logging/LogSink;
+}
+
+public final class com/bksd/foundation/logging/LogLevel : java/lang/Enum {
+	public static final field DEBUG Lcom/bksd/foundation/logging/LogLevel;
+	public static final field ERROR Lcom/bksd/foundation/logging/LogLevel;
+	public static final field INFO Lcom/bksd/foundation/logging/LogLevel;
+	public static final field WARN Lcom/bksd/foundation/logging/LogLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/foundation/logging/LogLevel;
+	public static fun values ()[Lcom/bksd/foundation/logging/LogLevel;
+}
+
+public abstract interface class com/bksd/foundation/logging/LogSink {
+	public fun isLoggable (Lcom/bksd/foundation/logging/LogLevel;)Z
+	public abstract fun log (Lcom/bksd/foundation/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public final class com/bksd/foundation/logging/LogSink$DefaultImpls {
+	public static fun isLoggable (Lcom/bksd/foundation/logging/LogSink;Lcom/bksd/foundation/logging/LogLevel;)Z
+}
+
+public abstract interface class com/bksd/foundation/logging/Logger {
+	public abstract fun debug (Lkotlin/jvm/functions/Function0;)V
+	public abstract fun error (Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun error$default (Lcom/bksd/foundation/logging/Logger;Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public abstract fun info (Lkotlin/jvm/functions/Function0;)V
+	public abstract fun warn (Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun warn$default (Lcom/bksd/foundation/logging/Logger;Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+}
+
+public final class com/bksd/foundation/logging/Logger$DefaultImpls {
+	public static synthetic fun error$default (Lcom/bksd/foundation/logging/Logger;Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public static synthetic fun warn$default (Lcom/bksd/foundation/logging/Logger;Ljava/lang/Throwable;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+}
+
+public final class com/bksd/foundation/logging/LoggerKt {
+	public static final fun Logger (Ljava/lang/String;Ljava/util/List;)Lcom/bksd/foundation/logging/Logger;
+}
+

@@ -6,6 +6,19 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:foundation>
+final enum class com.bksd.foundation.logging/LogLevel : kotlin/Enum<com.bksd.foundation.logging/LogLevel> { // com.bksd.foundation.logging/LogLevel|null[0]
+    enum entry DEBUG // com.bksd.foundation.logging/LogLevel.DEBUG|null[0]
+    enum entry ERROR // com.bksd.foundation.logging/LogLevel.ERROR|null[0]
+    enum entry INFO // com.bksd.foundation.logging/LogLevel.INFO|null[0]
+    enum entry WARN // com.bksd.foundation.logging/LogLevel.WARN|null[0]
+
+    final val entries // com.bksd.foundation.logging/LogLevel.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.foundation.logging/LogLevel> // com.bksd.foundation.logging/LogLevel.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.foundation.logging/LogLevel // com.bksd.foundation.logging/LogLevel.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.foundation.logging/LogLevel> // com.bksd.foundation.logging/LogLevel.values|values#static(){}[0]
+}
+
 abstract interface com.bksd.foundation.coroutines/DispatcherProvider { // com.bksd.foundation.coroutines/DispatcherProvider|null[0]
     abstract val default // com.bksd.foundation.coroutines/DispatcherProvider.default|{}default[0]
         abstract fun <get-default>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.default.<get-default>|<get-default>(){}[0]
@@ -13,6 +26,18 @@ abstract interface com.bksd.foundation.coroutines/DispatcherProvider { // com.bk
         abstract fun <get-io>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.io.<get-io>|<get-io>(){}[0]
     abstract val main // com.bksd.foundation.coroutines/DispatcherProvider.main|{}main[0]
         abstract fun <get-main>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.main.<get-main>|<get-main>(){}[0]
+}
+
+abstract interface com.bksd.foundation.logging/LogSink { // com.bksd.foundation.logging/LogSink|null[0]
+    abstract fun log(com.bksd.foundation.logging/LogLevel, kotlin/String, kotlin/String, kotlin/Throwable?) // com.bksd.foundation.logging/LogSink.log|log(com.bksd.foundation.logging.LogLevel;kotlin.String;kotlin.String;kotlin.Throwable?){}[0]
+    open fun isLoggable(com.bksd.foundation.logging/LogLevel): kotlin/Boolean // com.bksd.foundation.logging/LogSink.isLoggable|isLoggable(com.bksd.foundation.logging.LogLevel){}[0]
+}
+
+abstract interface com.bksd.foundation.logging/Logger { // com.bksd.foundation.logging/Logger|null[0]
+    abstract fun debug(kotlin/Function0<kotlin/String>) // com.bksd.foundation.logging/Logger.debug|debug(kotlin.Function0<kotlin.String>){}[0]
+    abstract fun error(kotlin/Throwable? = ..., kotlin/Function0<kotlin/String>) // com.bksd.foundation.logging/Logger.error|error(kotlin.Throwable?;kotlin.Function0<kotlin.String>){}[0]
+    abstract fun info(kotlin/Function0<kotlin/String>) // com.bksd.foundation.logging/Logger.info|info(kotlin.Function0<kotlin.String>){}[0]
+    abstract fun warn(kotlin/Throwable? = ..., kotlin/Function0<kotlin/String>) // com.bksd.foundation.logging/Logger.warn|warn(kotlin.Throwable?;kotlin.Function0<kotlin.String>){}[0]
 }
 
 abstract interface com.bksd.foundation/Fault // com.bksd.foundation/Fault|null[0]
@@ -47,6 +72,8 @@ sealed interface <#A: out kotlin/Any?, #B: out com.bksd.foundation/Fault> com.bk
 
 final fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/getOrNull(): #A? // com.bksd.foundation/getOrNull|getOrNull@com.bksd.foundation.Outcome<0:0,0:1>(){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
 final fun com.bksd.foundation.coroutines/DispatcherProvider(): com.bksd.foundation.coroutines/DispatcherProvider // com.bksd.foundation.coroutines/DispatcherProvider|DispatcherProvider(){}[0]
+final fun com.bksd.foundation.logging/Logger(kotlin/String, kotlin.collections/List<com.bksd.foundation.logging/LogSink>): com.bksd.foundation.logging/Logger // com.bksd.foundation.logging/Logger|Logger(kotlin.String;kotlin.collections.List<com.bksd.foundation.logging.LogSink>){}[0]
+final fun com.bksd.foundation.logging/consoleLogSink(com.bksd.foundation.logging/LogLevel = ...): com.bksd.foundation.logging/LogSink // com.bksd.foundation.logging/consoleLogSink|consoleLogSink(com.bksd.foundation.logging.LogLevel){}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/mapError(kotlin/Function1<#B, #C>): com.bksd.foundation/Outcome<#A, #C> // com.bksd.foundation/mapError|mapError@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<com.bksd.foundation.Fault>}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/flatMap(kotlin/Function1<#A, com.bksd.foundation/Outcome<#C, #B>>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/flatMap|flatMap@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,com.bksd.foundation.Outcome<0:2,0:1>>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/map(kotlin/Function1<#A, #C>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/map|map@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]
