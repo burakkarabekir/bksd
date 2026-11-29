@@ -12,6 +12,7 @@ M3 closes when the sample pages a dummyjson list with loading, empty and error s
   - Wording from paging-ui's own overridable string resources, with an optional `(Fault?) -> String?` mapper over the unwrapped `FaultException` fault (D2)
   - Append failure renders an inline retry row calling `retry()`; appending renders an inline loading row (D3)
 - `:components` gains `PullToRefreshBox(refreshing, onRefresh, content)` — a token-styled, nested-scroll pull-to-refresh container, no Material dependency (D4)
+- `:paging` offset source fix: refresh and prepend keys keep the loaded window contiguous (found verifying the sample on device)
 - Catalog: `androidx-paging-compose` 3.5.3 (D5)
 - Sample: a paged dummyjson list demo proving M3's acceptance
 
@@ -23,7 +24,8 @@ No **BREAKING** changes (D5).
 - `paging-ui`: how paged data renders — load-state switching, append-row behavior, fault unwrapping to wording, and pull-to-refresh wiring.
 
 ### Modified Capabilities
-- `components`: adds the pull-to-refresh container requirement. All deltas are ADDED.
+- `components`: adds the pull-to-refresh container requirement.
+- `paging`: adds the contiguous-window requirement for offset sources. All deltas are ADDED.
 
 ## Impact
 

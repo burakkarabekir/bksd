@@ -11,13 +11,19 @@ import com.bksd.design.tokens.ProvideTheme
 internal fun CatalogRoot() {
     var themeIndex by rememberSaveable { mutableStateOf(0) }
     var darkIndex by rememberSaveable { mutableStateOf(0) }
+    var pagedListOpen by rememberSaveable { mutableStateOf(false) }
     val theme = if (themeIndex == 0) sampleThemeA else sampleThemeB
     ProvideTheme(theme = theme, useDark = darkIndex == 1) {
-        CatalogScreen(
-            themeIndex = themeIndex,
-            onThemeSelect = { themeIndex = it },
-            darkIndex = darkIndex,
-            onDarkSelect = { darkIndex = it },
-        )
+        if (pagedListOpen) {
+            ProductsRoot(onBack = { pagedListOpen = false })
+        } else {
+            CatalogScreen(
+                themeIndex = themeIndex,
+                onThemeSelect = { themeIndex = it },
+                darkIndex = darkIndex,
+                onDarkSelect = { darkIndex = it },
+                onOpenPagedList = { pagedListOpen = true },
+            )
+        }
     }
 }

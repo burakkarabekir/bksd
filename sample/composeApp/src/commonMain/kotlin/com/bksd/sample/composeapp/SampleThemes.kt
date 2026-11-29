@@ -6,7 +6,10 @@ import com.bksd.design.tokens.DesignTokens
 import com.bksd.design.tokens.Theme
 import com.bksd.design.tokens.baselineTheme
 
-private fun tokensWith(colors: ColorTokens, base: DesignTokens): DesignTokens =
+private fun tokensWith(
+    colors: ColorTokens,
+    base: DesignTokens,
+): DesignTokens =
     DesignTokens(
         colors = colors,
         typography = base.typography,

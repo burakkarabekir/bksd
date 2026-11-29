@@ -91,3 +91,15 @@ Catalog gains a "Paged list" entry: dummyjson `/products` via `:network` `httpCl
 - `:components` (Android UI test, `*UiTest` excluded from host tests): PullToRefreshBox threshold fires once / short pull cancels — driven by `performTouchInput` swipes on a scrollable child.
 - `:paging-ui` commonTest + Android UI test: state switching (loading/error/empty/list) using `collectAsLazyPagingItems` over controlled `PagingData` flows; append rows via a fake PagingSource that fails the second page; fault-mapper receives the exact fault.
 - ABI dumps for `:components` and `:paging-ui` via `updateLegacyAbi`.
+
+## Apply-time fix: offset source keys (:paging)
+
+On-device verification of the sample exposed two bugs in `OffsetPagingSource`: `getRefreshKey` subtracted `pageSize` from the first page's `nextKey`, but that page held `initialLoadSize` items, so a refresh from the top restarted at offset 40; and `prevKey = offset - limit` used the current load's size, so a later prepend skipped items. Fix: a prepend key now means the exclusive end offset (`fetch(max(0, key - loadSize), key - start)`), `prevKey` is the page's own start offset, and the refresh key is the anchored page's start offset. Private class, no ABI change; delta spec `paging` records the contiguity guarantee.
+
+## Apply-time fix: indicator at rest
+
+The indicator's elevation shadow bled below the top edge at rest, so `PullToRefreshBox` composes the indicator only while pulled or refreshing.
+
+## Apply-time note: resource escapes
+
+Compose resources keep `\'` literally; strings use a bare apostrophe.
