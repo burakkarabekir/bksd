@@ -7,6 +7,7 @@ dependencies {
     constraints {
         api(projects.foundation)
         api(projects.foundation.testing)
+        api(projects.state)
         api(projects.store.prefs)
         api(projects.store.secure)
         api(projects.store.secure.testing)

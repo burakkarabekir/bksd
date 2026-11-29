@@ -46,12 +46,12 @@ The session key SHALL distinguish logged-out from logged-in-with-user-identity e
 - **WHEN** a consumer matches on the session value
 - **THEN** the compiler requires exactly the logged-out and logged-in cases
 
-### Requirement: Injectable persistence wiring
-Wiring the store SHALL take a coroutine scope and a dispatcher provider, run persistence work on the provider's io dispatcher, and stop persisting when the scope is cancelled. A test-controlled provider therefore controls when restoration and saves run.
+### Requirement: Scoped persistence wiring
+Wiring the store SHALL take a coroutine scope and a dispatcher provider, host the persistence loop in that scope on the provider's io dispatcher, and stop persisting when the scope is cancelled. (The underlying library hops to its own internal dispatchers for restore and save work; the provider governs only the hosting coroutine.)
 
-#### Scenario: Test provider gates restoration
-- **WHEN** the store is wired with a provider backed by a test dispatcher
-- **THEN** restoration completes only once the test dispatcher runs its queued work
+#### Scenario: Cancelled scope stops persistence
+- **WHEN** a value is persisted, the wiring scope is cancelled, and another value is written afterwards
+- **THEN** a store rewired on the same file restores the first value but not the one written after cancellation
 
 ### Requirement: Screen state from an injected dispatcher
 The state module SHALL produce screen state from a composable computation with the dispatcher supplied by a dispatcher provider, never a hardcoded global dispatcher. The produced state updates when its inputs change.

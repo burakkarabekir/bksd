@@ -36,6 +36,7 @@ include(":bom")
 include(":foundation")
 include(":foundation:testing")
 include(":store:prefs")
+include(":state")
 include(":store:secure")
 include(":store:secure:testing")
 

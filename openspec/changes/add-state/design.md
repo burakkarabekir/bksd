@@ -145,6 +145,8 @@ See proposal.md — Why. Built on: `:store:prefs` (typed factory lands here), `:
 
 ## Risks / Trade-offs
 
+- [Upstream sync hardcodes its dispatchers] → `syncToDataStore` is `listener { ... }` on `Dispatchers.Default` with saves on an internal io dispatcher (read from its sources). The injected provider governs only the hosting coroutine, so persistence tests poll with real time instead of a virtual scheduler; the spec's wiring requirement states the hosting-only guarantee.
+- [Upstream sync skips null values on save] → clearing a nullable persisted key (pending deep link, locale) does not persist; recorded as a deferred decision before the M4 navigation design.
 - [AppState is alpha; signatures may shift at the next bump] → version pinned; every signature recorded with its source; bumping is its own change (standing rule).
 - [All persisted keys serialize into one file on each update] → upstream behavior; keys are small scalars, and the guide's "keep persisted keys lightweight" guidance is met.
 - [Unchecked cast on typed-cache hit] → documented one-type-per-path contract; a wrong-type hit fails fast at first read in tests.

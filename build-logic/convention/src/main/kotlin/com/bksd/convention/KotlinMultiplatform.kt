@@ -27,7 +27,9 @@ internal fun Project.configureKotlinMultiplatform() {
                 jvmTarget.set(JvmTarget.JVM_17)
             }
 
-            withHostTestBuilder {}.configure {}
+            withHostTestBuilder {}.configure {
+                isReturnDefaultValues = true
+            }
             withDeviceTestBuilder {
                 sourceSetTreeName = "test"
             }.configure {

@@ -92,3 +92,4 @@ Confirmed with Burak on 2026-11-29.
 
 - Exact API shape of :permissions, :notifications, :monetization - settle before: each module's own proposal (M5)
 - Whether `screenState` also needs a `listener` counterpart - settle before: the M4 navigation design (first real side-effect consumer)
+- Clearing a nullable persisted key: upstream syncToDataStore skips null values on save (found in its sources during apply), so setting pending_deep_link or locale back to null does not persist the clear - settle before: the M4 navigation design (deep-link replay must clear the stored link; options: sentinel value, non-null wrapper type, or an upstream fix by then)

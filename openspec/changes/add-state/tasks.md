@@ -14,11 +14,11 @@
 
 ## 3. State module: keys and wiring
 
-- [ ] 3.1 Create the `:state` module (compose.runtime, serialization, publish, ktlint, detekt, kover conventions; api on store:prefs, statestore, statestore-datastore, transform), register it in `settings.gradle.kts` and `:bom`; verify `./gradlew :state:publishToMavenLocal` produces `com.bksd:bksd-state`
-- [ ] 3.2 Add `Session`, `ThemeMode` and the five key objects with their contract names and serializers per the design
-- [ ] 3.3 Implement `appStateStore(dataStore, scope, dispatcherProvider)` plus the Android (`Context`) and iOS platform conveniences on `statestore.preferences_pb` in the default store directory
-- [ ] 3.4 Write commonTests: fresh-install defaults for all five keys, write-updates-observer, theme and logged-in-session round trip across rewiring on the same file (cancel the wiring scope, rewire, read), defaults observed before a gated restore completes (TestDispatcherProvider), and a serialization round trip for every key value type; verify both test gates pass
-- [ ] 3.5 Run `updateLegacyAbi` for :state and commit the dumps with the code
+- [x] 3.1 Create the `:state` module (compose.runtime, serialization, publish, ktlint, detekt, kover conventions; api on store:prefs, statestore, statestore-datastore, transform), register it in `settings.gradle.kts` and `:bom`; verify `./gradlew :state:publishToMavenLocal` produces `com.bksd:bksd-state`
+- [x] 3.2 Add `Session`, `ThemeMode` and the five key objects with their contract names and serializers per the design
+- [x] 3.3 Implement `appStateStore(dataStore, scope, dispatcherProvider)` plus the Android (`Context`) and iOS platform conveniences on `statestore.preferences_pb` in the default store directory
+- [x] 3.4 Write commonTests: fresh-install defaults for all five keys, write-updates-observer, theme and logged-in-session round trip across rewiring on the same file (cancel the wiring scope, rewire, read), defaults observed before a gated restore completes (TestDispatcherProvider), and a serialization round trip for every key value type; verify both test gates pass
+- [x] 3.5 Run `updateLegacyAbi` for :state and commit the dumps with the code
 
 ## 4. Screen-state helper
 
