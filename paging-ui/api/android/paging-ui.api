@@ -1,0 +1,29 @@
+public final class com/bksd/paging/ui/ComposableSingletons$PagedColumnKt {
+	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedColumnKt;
+	public fun <init> ()V
+	public final fun getLambda$965454437$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/bksd/paging/ui/ComposableSingletons$PagedContentKt {
+	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedContentKt;
+	public fun <init> ()V
+	public final fun getLambda$-152541292$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/bksd/paging/ui/ComposableSingletons$PagedItemsKt {
+	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedItemsKt;
+	public fun <init> ()V
+	public final fun getLambda$1674234634$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/bksd/paging/ui/PagedColumnKt {
+	public static final fun PagedColumn (Landroidx/paging/compose/LazyPagingItems;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/paging/ui/PagedItemsKt {
+	public static final fun appendStateItem (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun appendStateItem$default (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun pagedItems (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun pagedItems$default (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+

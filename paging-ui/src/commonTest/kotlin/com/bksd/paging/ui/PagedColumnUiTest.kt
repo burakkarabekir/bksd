@@ -1,0 +1,157 @@
+package com.bksd.paging.ui
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.swipeDown
+import androidx.paging.compose.collectAsLazyPagingItems
+import assertk.assertThat
+import assertk.assertions.isEqualTo
+import assertk.assertions.isSameInstanceAs
+import com.bksd.components.ListItem
+import com.bksd.foundation.Fault
+import com.bksd.foundation.Outcome
+import com.bksd.paging.OffsetPage
+import com.bksd.paging.offsetPager
+import kotlinx.coroutines.awaitCancellation
+import kotlin.test.Test
+
+private data object ListFault : Fault
+
+@OptIn(ExperimentalTestApi::class)
+class PagedColumnUiTest {
+    private fun rows(
+        from: Int,
+        count: Int,
+    ): List<String> = (from until from + count).map { "item-$it" }
+
+    private fun ComposeUiTest.awaitText(text: String) {
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun ComposeUiTest.awaitTag(tag: String) {
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun ComposeUiTest.setPagedColumn(
+        refreshable: Boolean = false,
+        errorTitle: ((Fault?) -> String?)? = null,
+        fetch: suspend (offset: Int, limit: Int) -> Outcome<OffsetPage<String>, Fault>,
+    ) {
+        setContent {
+            val items = remember { offsetPager(pageSize = 2, fetch = fetch) }.collectAsLazyPagingItems()
+            PagedColumn(
+                items = items,
+                modifier = Modifier.fillMaxSize().testTag("paged"),
+                refreshable = refreshable,
+                errorTitle = errorTitle,
+            ) { row -> ListItem(headline = row) }
+        }
+    }
+
+    @Test
+    fun `first page loading fills the screen`() =
+        runComposeUiTest {
+            setPagedColumn { _, _ -> awaitCancellation() }
+            awaitTag(REFRESH_LOADING_TAG)
+            onNodeWithTag(REFRESH_LOADING_TAG).assertExists()
+        }
+
+    @Test
+    fun `first page failure shows the error view and retries`() =
+        runComposeUiTest {
+            var calls = 0
+            setPagedColumn { _, _ ->
+                calls++
+                Outcome.Failure(ListFault)
+            }
+            awaitText("Something went wrong")
+            onNodeWithText("Retry").performClick()
+            waitUntil(timeoutMillis = 5_000) { calls == 2 }
+            assertThat(calls).isEqualTo(2)
+        }
+
+    @Test
+    fun `fault mapper receives the exact fault`() =
+        runComposeUiTest {
+            var received: Fault? = null
+            setPagedColumn(
+                errorTitle = { fault ->
+                    received = fault
+                    "Custom failure"
+                },
+            ) { _, _ -> Outcome.Failure(ListFault) }
+            awaitText("Custom failure")
+            assertThat(received).isSameInstanceAs(ListFault)
+        }
+
+    @Test
+    fun `settled empty list shows the empty view`() =
+        runComposeUiTest {
+            setPagedColumn { _, _ -> Outcome.Success(OffsetPage(emptyList())) }
+            awaitText("Nothing here yet")
+        }
+
+    @Test
+    fun `append failure keeps items and retries inline`() =
+        runComposeUiTest {
+            var appendCalls = 0
+            setPagedColumn { offset, limit ->
+                if (offset == 0) {
+                    Outcome.Success(OffsetPage(rows(offset, limit)))
+                } else {
+                    appendCalls++
+                    Outcome.Failure(ListFault)
+                }
+            }
+            awaitText("Couldn't load more")
+            onNodeWithText("item-0").assertExists()
+            onNodeWithText("Retry").performClick()
+            waitUntil(timeoutMillis = 5_000) { appendCalls == 2 }
+            assertThat(appendCalls).isEqualTo(2)
+        }
+
+    @Test
+    fun `pull to refresh reloads from the first page`() =
+        runComposeUiTest {
+            var firstPageCalls = 0
+            setPagedColumn(refreshable = true) { offset, limit ->
+                if (offset == 0) firstPageCalls++
+                Outcome.Success(OffsetPage(rows(offset, limit), total = 6))
+            }
+            awaitText("item-0")
+            onNodeWithTag("paged").performTouchInput { swipeDown() }
+            waitUntil(timeoutMillis = 5_000) { firstPageCalls == 2 }
+            assertThat(firstPageCalls).isEqualTo(2)
+        }
+
+    @Test
+    fun `append helpers render inside a custom list`() =
+        runComposeUiTest {
+            setContent {
+                val items =
+                    remember {
+                        offsetPager(pageSize = 2) { offset, limit ->
+                            if (offset == 0) Outcome.Success(OffsetPage(rows(offset, limit))) else awaitCancellation()
+                        }
+                    }.collectAsLazyPagingItems()
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    pagedItems(items = items) { row -> ListItem(headline = row) }
+                    appendStateItem(items = items)
+                }
+            }
+            awaitText("item-0")
+            awaitTag(APPEND_LOADING_TAG)
+        }
+}

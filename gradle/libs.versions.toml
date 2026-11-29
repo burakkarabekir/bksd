@@ -60,6 +60,7 @@ androidx-appstate-transform = { module = "androidx.appstate.transform:transform"
 androidx-appstate-transform-testing = { module = "androidx.appstate.transform:transform-testing", version.ref = "androidx-appstate" }
 androidx-datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "androidx-datastore" }
 androidx-paging-common = { module = "androidx.paging:paging-common", version.ref = "androidx-paging" }
+androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging" }
 androidx-savedstate = { module = "androidx.savedstate:savedstate", version.ref = "androidx-savedstate" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
