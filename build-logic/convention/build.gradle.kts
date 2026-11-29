@@ -19,6 +19,7 @@ dependencies {
     compileOnly(libs.kover.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
     compileOnly(libs.ktlint.gradlePlugin)
+    compileOnly(libs.room3.gradlePlugin)
 }
 
 // A lambda written directly in the script would capture the script object, which the configuration cache rejects.
@@ -115,6 +116,13 @@ gradlePlugin {
                     .get()
                     .pluginId
             implementationClass = "CmpApplicationConventionPlugin"
+        }
+        register("room") {
+            id =
+                libs.plugins.convention.room
+                    .get()
+                    .pluginId
+            implementationClass = "RoomConventionPlugin"
         }
         register("androidApplication") {
             id =

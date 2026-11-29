@@ -51,6 +51,7 @@ internal fun Project.configureKotlinMultiplatform() {
     tasks.withType<Test>().configureEach {
         filter {
             excludeTestsMatching("*UiTest")
+            excludeTestsMatching("*DeviceTest")
             isFailOnNoMatchingTests = false
         }
     }

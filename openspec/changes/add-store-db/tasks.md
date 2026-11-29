@@ -8,8 +8,8 @@
 
 ## 2. Room toolchain
 
-- [ ] 2.1 Add catalog entries (room3, sqlite-bundled, ksp, plugins), load KSP and Room plugins in the root build, write `RoomConventionPlugin`; prove it by compiling a minimal `@Database` for Android and iosSimulatorArm64 in a scratch module, confirming the Room extension and KSP configuration names; delete the scratch module
-- [ ] 2.2 Extend the kmp.library host-test filter to exclude `*DeviceTest`
+- [x] 2.1 Add catalog entries (room3, sqlite-bundled, ksp, plugins), load KSP and Room plugins in the root build, write `RoomConventionPlugin`; prove it by compiling a minimal `@Database` for Android and iosSimulatorArm64 in a scratch module, confirming the Room extension and KSP configuration names; delete the scratch module
+- [x] 2.2 Extend the kmp.library host-test filter to exclude `*DeviceTest`
 
 ## 3. store:db module
 
