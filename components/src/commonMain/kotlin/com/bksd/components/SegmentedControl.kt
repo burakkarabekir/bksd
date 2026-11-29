@@ -52,8 +52,7 @@ public fun SegmentedControl(
                         .background(if (selected) colors.accent else Color.Transparent)
                         .rippleClickable(enabled = enabled && !selected, role = Role.RadioButton) {
                             onSelect(index)
-                        }
-                        .semantics { this.selected = selected },
+                        }.semantics { this.selected = selected },
                 contentAlignment = Alignment.Center,
             ) {
                 BasicText(

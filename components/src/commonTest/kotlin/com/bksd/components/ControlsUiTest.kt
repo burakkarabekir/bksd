@@ -10,12 +10,11 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue
-import kotlin.test.Test
 import kotlinx.collections.immutable.persistentListOf
+import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
 class ControlsUiTest {
-
     @Test
     fun `loading button does not invoke clicks`() =
         runComposeUiTest {

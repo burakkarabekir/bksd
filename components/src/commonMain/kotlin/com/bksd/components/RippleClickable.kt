@@ -21,12 +21,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bksd.design.tokens.Tokens
 
-private val rippleAlpha = RippleAlpha(
-    draggedAlpha = 0.16f,
-    focusedAlpha = 0.10f,
-    hoveredAlpha = 0.08f,
-    pressedAlpha = 0.12f,
-)
+private val rippleAlpha =
+    RippleAlpha(
+        draggedAlpha = 0.16f,
+        focusedAlpha = 0.10f,
+        hoveredAlpha = 0.08f,
+        pressedAlpha = 0.12f,
+    )
 
 private class TokenRipple(
     private val color: Color,

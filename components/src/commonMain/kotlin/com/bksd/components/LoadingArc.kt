@@ -23,7 +23,11 @@ import com.bksd.design.tokens.Tokens
 internal fun Modifier.fixedSize(size: Dp): Modifier =
     layout { measurable, _ ->
         val px = size.roundToPx()
-        val placeable = measurable.measure(androidx.compose.ui.unit.Constraints.fixed(px, px))
+        val placeable =
+            measurable.measure(
+                androidx.compose.ui.unit.Constraints
+                    .fixed(px, px),
+            )
         layout(px, px) { placeable.place(0, 0) }
     }
 

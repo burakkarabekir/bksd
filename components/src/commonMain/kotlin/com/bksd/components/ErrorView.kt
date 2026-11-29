@@ -3,9 +3,9 @@ package com.bksd.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.bksd.design.tokens.Tokens
 import com.bksd.components.generated.resources.Res
 import com.bksd.components.generated.resources.retry
+import com.bksd.design.tokens.Tokens
 import org.jetbrains.compose.resources.stringResource
 
 /** Error-state view. With an action and no label, the label defaults to the retry resource. */

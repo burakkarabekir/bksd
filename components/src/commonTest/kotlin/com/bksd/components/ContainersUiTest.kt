@@ -12,7 +12,6 @@ import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
 class ContainersUiTest {
-
     @Test
     fun `alert dialog confirm and dismiss fire`() =
         runComposeUiTest {

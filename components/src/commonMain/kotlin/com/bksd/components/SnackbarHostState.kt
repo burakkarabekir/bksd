@@ -16,7 +16,6 @@ internal class SnackbarMessage(
  * one. Use from the composition's thread.
  */
 public class SnackbarHostState {
-
     private var counter: Long = 0
 
     internal var current: SnackbarMessage? by mutableStateOf(null)

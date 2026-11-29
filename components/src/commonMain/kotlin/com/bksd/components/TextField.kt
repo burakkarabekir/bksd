@@ -68,8 +68,7 @@ public fun TextField(
                         width = 1.dp,
                         color = if (hasError) colors.error else colors.outline,
                         shape = Tokens.shapes.small,
-                    )
-                    .padding(horizontal = Tokens.spacing.space3, vertical = Tokens.spacing.space2),
+                    ).padding(horizontal = Tokens.spacing.space3, vertical = Tokens.spacing.space2),
             contentAlignment = Alignment.CenterStart,
         ) {
             BasicTextField(

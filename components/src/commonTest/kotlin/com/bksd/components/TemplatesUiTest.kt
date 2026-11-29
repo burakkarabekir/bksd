@@ -6,12 +6,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import assertk.assertThat
 import assertk.assertions.isTrue
-import kotlin.test.Test
 import kotlinx.collections.immutable.persistentListOf
+import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
 class TemplatesUiTest {
-
     private val onboardingPages =
         persistentListOf(
             OnboardingPage(title = "Welcome", description = "First page"),
