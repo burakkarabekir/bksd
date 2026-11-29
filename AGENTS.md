@@ -26,6 +26,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:network` is implemented (change `add-network`), published as `bksd-network`: `httpClient(baseUrl, tokenProvider?, logger?, configure)` over OkHttp/Darwin with JSON negotiation, bearer auth (one refresh-and-replay on 401), retries (max 2, backoff, GET/HEAD, connection/timeout/502-504), 10s/30s timeouts and redacted optional wire logging; the status-grouped `NetworkFault`; and `safeCall<T>` mapping everything to `Outcome` (cancellation rethrown). ktor-client-core is `api`. No `-testing` artifact — consumers test with Ktor MockEngine. The sample's data source is dummyjson.com (plan open item 3 settled).
 
+`:paging` is implemented (change `add-paging`), published as `bksd-paging`: `offsetPagingSource`/`cursorPagingSource` over `OffsetPage(items, total?)` and `CursorPage(items, nextCursor?)`, plus one-call `offsetPager`/`cursorPager` returning `Flow<PagingData<T>>` (placeholders off, prefetch = pageSize). Fetch callbacks return `Outcome<_, Fault>`; failures surface as `LoadResult.Error(FaultException(fault))` via the new `FaultException` bridge in `:foundation` (additive). androidx paging-common 3.5.3 is `api` (bumped from the plan's 3.5.0 per its own check-for-newer note).
+
 The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---

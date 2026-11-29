@@ -14,8 +14,8 @@
 
 ## 3. Documentation and integration
 
-- [ ] 3.1 Update AGENTS.md "Current state" for `:paging` and the foundation bridge
-- [ ] 3.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 3.1 Update AGENTS.md "Current state" for `:paging` and the foundation bridge
+- [x] 3.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
