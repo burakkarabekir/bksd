@@ -1,0 +1,99 @@
+public abstract interface class com/bksd/network/NetworkFault : com/bksd/foundation/Fault {
+}
+
+public final class com/bksd/network/NetworkFault$Client : com/bksd/network/NetworkFault {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcom/bksd/network/NetworkFault$Client;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$Client;ILjava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$Client;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Forbidden : com/bksd/network/NetworkFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/network/NetworkFault$Forbidden;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$Forbidden;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$Forbidden;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$NoConnection : com/bksd/network/NetworkFault {
+	public static final field INSTANCE Lcom/bksd/network/NetworkFault$NoConnection;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$NotFound : com/bksd/network/NetworkFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/network/NetworkFault$NotFound;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$NotFound;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$NotFound;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Serialization : com/bksd/network/NetworkFault {
+	public static final field INSTANCE Lcom/bksd/network/NetworkFault$Serialization;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Server : com/bksd/network/NetworkFault {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcom/bksd/network/NetworkFault$Server;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$Server;ILjava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$Server;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Timeout : com/bksd/network/NetworkFault {
+	public static final field INSTANCE Lcom/bksd/network/NetworkFault$Timeout;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Unauthorized : com/bksd/network/NetworkFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/network/NetworkFault$Unauthorized;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$Unauthorized;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$Unauthorized;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/NetworkFault$Unknown : com/bksd/network/NetworkFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/network/NetworkFault$Unknown;
+	public static synthetic fun copy$default (Lcom/bksd/network/NetworkFault$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/network/NetworkFault$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/network/SafeCallKt {
+	public static final fun isSuccessValue (Lio/ktor/http/HttpStatusCode;)Z
+	public static final fun safeCallWith (Lio/ktor/util/reflect/TypeInfo;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

@@ -9,6 +9,7 @@ dependencies {
         api(projects.designTokens)
         api(projects.foundation)
         api(projects.foundation.testing)
+        api(projects.network)
         api(projects.state)
         api(projects.store.prefs)
         api(projects.store.secure)

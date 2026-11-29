@@ -2,14 +2,14 @@
 
 ## 1. Module scaffold
 
-- [ ] 1.1 Add catalog entries: ktor-client-core, ktor-client-content-negotiation, ktor-serialization-kotlinx-json, ktor-client-auth, ktor-client-logging, ktor-client-okhttp, ktor-client-darwin, ktor-client-mock (version ref ktor)
-- [ ] 1.2 Create `network/build.gradle.kts` (kmp.library, serialization, publish, ktlint, detekt, kover; api foundation + ktor-client-core; implementation plugins; androidMain okhttp, iosMain darwin; commonTest ktor-client-mock), register `:network` in `settings.gradle.kts` and `:bom`; verify `./gradlew :network:publishToMavenLocal` produces `com.bksd:bksd-network`
+- [x] 1.1 Add catalog entries: ktor-client-core, ktor-client-content-negotiation, ktor-serialization-kotlinx-json, ktor-client-auth, ktor-client-logging, ktor-client-okhttp, ktor-client-darwin, ktor-client-mock (version ref ktor)
+- [x] 1.2 Create `network/build.gradle.kts` (kmp.library, serialization, publish, ktlint, detekt, kover; api foundation + ktor-client-core; implementation plugins; androidMain okhttp, iosMain darwin; commonTest ktor-client-mock), register `:network` in `settings.gradle.kts` and `:bom`; verify `./gradlew :network:publishToMavenLocal` produces `com.bksd:bksd-network`
 
 ## 2. Faults and safe call
 
-- [ ] 2.1 Implement `NetworkFault` and `safeCall` with the boundary mapping per the design (status groups, error-body code parsing, transport exceptions, cancellation rethrow)
-- [ ] 2.2 Write commonTests with MockEngine: 2xx parse success, malformed 2xx body → Serialization, 401/403/404/422/500 mapping with and without a body code, cancellation propagation; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
-- [ ] 2.3 Run `updateLegacyAbi` and commit the dumps with the code
+- [x] 2.1 Implement `NetworkFault` and `safeCall` with the boundary mapping per the design (status groups, error-body code parsing, transport exceptions, cancellation rethrow)
+- [x] 2.2 Write commonTests with MockEngine: 2xx parse success, malformed 2xx body → Serialization, 401/403/404/422/500 mapping with and without a body code, cancellation propagation; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
+- [x] 2.3 Run `updateLegacyAbi` and commit the dumps with the code
 
 ## 3. Client factory
 

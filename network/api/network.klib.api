@@ -1,0 +1,115 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:network>
+sealed interface com.bksd.network/NetworkFault : com.bksd.foundation/Fault { // com.bksd.network/NetworkFault|null[0]
+    final class Client : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Client|null[0]
+        constructor <init>(kotlin/Int, kotlin/String?) // com.bksd.network/NetworkFault.Client.<init>|<init>(kotlin.Int;kotlin.String?){}[0]
+
+        final val code // com.bksd.network/NetworkFault.Client.code|{}code[0]
+            final fun <get-code>(): kotlin/String? // com.bksd.network/NetworkFault.Client.code.<get-code>|<get-code>(){}[0]
+        final val status // com.bksd.network/NetworkFault.Client.status|{}status[0]
+            final fun <get-status>(): kotlin/Int // com.bksd.network/NetworkFault.Client.status.<get-status>|<get-status>(){}[0]
+
+        final fun component1(): kotlin/Int // com.bksd.network/NetworkFault.Client.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.bksd.network/NetworkFault.Client.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/String? = ...): com.bksd.network/NetworkFault.Client // com.bksd.network/NetworkFault.Client.copy|copy(kotlin.Int;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Client.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Client.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Client.toString|toString(){}[0]
+    }
+
+    final class Forbidden : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Forbidden|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.network/NetworkFault.Forbidden.<init>|<init>(kotlin.String?){}[0]
+
+        final val code // com.bksd.network/NetworkFault.Forbidden.code|{}code[0]
+            final fun <get-code>(): kotlin/String? // com.bksd.network/NetworkFault.Forbidden.code.<get-code>|<get-code>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.network/NetworkFault.Forbidden.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.network/NetworkFault.Forbidden // com.bksd.network/NetworkFault.Forbidden.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Forbidden.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Forbidden.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Forbidden.toString|toString(){}[0]
+    }
+
+    final class NotFound : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.NotFound|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.network/NetworkFault.NotFound.<init>|<init>(kotlin.String?){}[0]
+
+        final val code // com.bksd.network/NetworkFault.NotFound.code|{}code[0]
+            final fun <get-code>(): kotlin/String? // com.bksd.network/NetworkFault.NotFound.code.<get-code>|<get-code>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.network/NetworkFault.NotFound.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.network/NetworkFault.NotFound // com.bksd.network/NetworkFault.NotFound.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.NotFound.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.NotFound.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.NotFound.toString|toString(){}[0]
+    }
+
+    final class Server : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Server|null[0]
+        constructor <init>(kotlin/Int, kotlin/String?) // com.bksd.network/NetworkFault.Server.<init>|<init>(kotlin.Int;kotlin.String?){}[0]
+
+        final val code // com.bksd.network/NetworkFault.Server.code|{}code[0]
+            final fun <get-code>(): kotlin/String? // com.bksd.network/NetworkFault.Server.code.<get-code>|<get-code>(){}[0]
+        final val status // com.bksd.network/NetworkFault.Server.status|{}status[0]
+            final fun <get-status>(): kotlin/Int // com.bksd.network/NetworkFault.Server.status.<get-status>|<get-status>(){}[0]
+
+        final fun component1(): kotlin/Int // com.bksd.network/NetworkFault.Server.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.bksd.network/NetworkFault.Server.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/String? = ...): com.bksd.network/NetworkFault.Server // com.bksd.network/NetworkFault.Server.copy|copy(kotlin.Int;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Server.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Server.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Server.toString|toString(){}[0]
+    }
+
+    final class Unauthorized : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Unauthorized|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.network/NetworkFault.Unauthorized.<init>|<init>(kotlin.String?){}[0]
+
+        final val code // com.bksd.network/NetworkFault.Unauthorized.code|{}code[0]
+            final fun <get-code>(): kotlin/String? // com.bksd.network/NetworkFault.Unauthorized.code.<get-code>|<get-code>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.network/NetworkFault.Unauthorized.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.network/NetworkFault.Unauthorized // com.bksd.network/NetworkFault.Unauthorized.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Unauthorized.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Unauthorized.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Unauthorized.toString|toString(){}[0]
+    }
+
+    final class Unknown : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Unknown|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.network/NetworkFault.Unknown.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.network/NetworkFault.Unknown.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.network/NetworkFault.Unknown.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.network/NetworkFault.Unknown.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.network/NetworkFault.Unknown // com.bksd.network/NetworkFault.Unknown.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Unknown.toString|toString(){}[0]
+    }
+
+    final object NoConnection : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.NoConnection|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.NoConnection.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.NoConnection.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.NoConnection.toString|toString(){}[0]
+    }
+
+    final object Serialization : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Serialization|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Serialization.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Serialization.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Serialization.toString|toString(){}[0]
+    }
+
+    final object Timeout : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Timeout|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.network/NetworkFault.Timeout.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.network/NetworkFault.Timeout.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.network/NetworkFault.Timeout.toString|toString(){}[0]
+    }
+}
+
+final fun (io.ktor.http/HttpStatusCode).com.bksd.network/isSuccessValue(): kotlin/Boolean // com.bksd.network/isSuccessValue|isSuccessValue@io.ktor.http.HttpStatusCode(){}[0]
+final suspend fun <#A: kotlin/Any?> com.bksd.network/safeCallWith(io.ktor.util.reflect/TypeInfo, kotlin.coroutines/SuspendFunction0<io.ktor.client.statement/HttpResponse>): com.bksd.foundation/Outcome<#A, com.bksd.network/NetworkFault> // com.bksd.network/safeCallWith|safeCallWith(io.ktor.util.reflect.TypeInfo;kotlin.coroutines.SuspendFunction0<io.ktor.client.statement.HttpResponse>){0§<kotlin.Any?>}[0]
+final suspend inline fun <#A: reified kotlin/Any?> com.bksd.network/safeCall(crossinline kotlin.coroutines/SuspendFunction0<io.ktor.client.statement/HttpResponse>): com.bksd.foundation/Outcome<#A, com.bksd.network/NetworkFault> // com.bksd.network/safeCall|safeCall(kotlin.coroutines.SuspendFunction0<io.ktor.client.statement.HttpResponse>){0§<kotlin.Any?>}[0]
