@@ -41,6 +41,11 @@ public final class com/bksd/state/PendingDeepLinkKey : androidx/appstate/statest
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class com/bksd/state/ScreenStateKt {
+	public static final fun screenState (Ljava/lang/Object;Lkotlinx/coroutines/CoroutineScope;Lcom/bksd/foundation/coroutines/DispatcherProvider;Landroidx/savedstate/SavedStateContainer;Lkotlin/jvm/functions/Function3;)Landroidx/compose/runtime/State;
+	public static synthetic fun screenState$default (Ljava/lang/Object;Lkotlinx/coroutines/CoroutineScope;Lcom/bksd/foundation/coroutines/DispatcherProvider;Landroidx/savedstate/SavedStateContainer;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)Landroidx/compose/runtime/State;
+}
+
 public abstract interface class com/bksd/state/Session {
 	public static final field Companion Lcom/bksd/state/Session$Companion;
 }

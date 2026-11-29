@@ -22,9 +22,9 @@
 
 ## 4. Screen-state helper
 
-- [ ] 4.1 Implement `screenState(...)` forwarding to transform with `dispatcherProvider.default`
-- [ ] 4.2 Write transformTest-based commonTests: produced state follows an observable input, and updates compute only when the test dispatcher runs; verify both test gates pass
-- [ ] 4.3 Run `updateLegacyAbi` and commit the updated dumps with the code
+- [x] 4.1 Implement `screenState(...)` forwarding to transform with `dispatcherProvider.default`
+- [x] 4.2 Write transformTest-based commonTests: produced state follows an observable input, and updates compute only when the test dispatcher runs; verify both test gates pass
+- [x] 4.3 Run `updateLegacyAbi` and commit the updated dumps with the code
 
 ## 5. Documentation and integration
 

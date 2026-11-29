@@ -15,7 +15,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okio.Path
@@ -49,7 +48,7 @@ class AppStateStoreTest {
 
     @Test
     fun `shared state survives rewiring on the same file`() =
-        runTest {
+        blockingTest {
             val path = tempDir / "statestore.preferences_pb"
             val fileStore = dataStore(path, StateStoreSerializer)
             val first = wire(fileStore)
@@ -74,7 +73,7 @@ class AppStateStoreTest {
 
     @Test
     fun `a value written after the wiring scope is cancelled is not persisted`() =
-        runTest {
+        blockingTest {
             val path = tempDir / "cancelled.preferences_pb"
             val fileStore = dataStore(path, StateStoreSerializer)
             val first = wire(fileStore)

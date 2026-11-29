@@ -14,6 +14,7 @@ kotlin {
             api(libs.androidx.appstate.statestore)
             api(libs.androidx.appstate.statestore.datastore)
             api(libs.androidx.appstate.transform)
+            api(libs.androidx.savedstate)
         }
         commonTest.dependencies {
             implementation(projects.foundation.testing)
