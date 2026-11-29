@@ -14,7 +14,7 @@ class FakeSecureStorageTest {
     private val fake = FakeSecureStorage()
 
     @Test
-    fun `honors round trip, missing-key and remove semantics`() =
+    fun `honors round trip and missing-key and remove semantics`() =
         runTest {
             assertThat(fake.get("token")).isEqualTo(Outcome.Success(null))
             assertThat(fake.remove("token")).isEqualTo(Outcome.Success(Unit))
