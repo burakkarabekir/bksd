@@ -1,0 +1,40 @@
+public abstract interface class com/bksd/foundation/Fault {
+}
+
+public abstract interface class com/bksd/foundation/Outcome {
+}
+
+public final class com/bksd/foundation/Outcome$Failure : com/bksd/foundation/Outcome {
+	public fun <init> (Lcom/bksd/foundation/Fault;)V
+	public final fun component1 ()Lcom/bksd/foundation/Fault;
+	public final fun copy (Lcom/bksd/foundation/Fault;)Lcom/bksd/foundation/Outcome$Failure;
+	public static synthetic fun copy$default (Lcom/bksd/foundation/Outcome$Failure;Lcom/bksd/foundation/Fault;ILjava/lang/Object;)Lcom/bksd/foundation/Outcome$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lcom/bksd/foundation/Fault;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/foundation/Outcome$Success : com/bksd/foundation/Outcome {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lcom/bksd/foundation/Outcome$Success;
+	public static synthetic fun copy$default (Lcom/bksd/foundation/Outcome$Success;Ljava/lang/Object;ILjava/lang/Object;)Lcom/bksd/foundation/Outcome$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/foundation/OutcomesKt {
+	public static final fun flatMap (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun getOrElse (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun getOrNull (Lcom/bksd/foundation/Outcome;)Ljava/lang/Object;
+	public static final fun map (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun mapError (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun onFailure (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun onSuccess (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun recover (Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function1;)Lcom/bksd/foundation/Outcome;
+	public static final fun zip (Lcom/bksd/foundation/Outcome;Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function2;)Lcom/bksd/foundation/Outcome;
+}
+

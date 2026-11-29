@@ -2,11 +2,11 @@
 
 ## 1. Result and error model
 
-- [ ] 1.1 Add the `kotlinx-coroutines-core` library entry to `gradle/libs.versions.toml` and declare it as `api` in `foundation/build.gradle.kts`; verify `./gradlew :foundation:compileAndroidMain` resolves it
-- [ ] 1.2 Add `Fault`, `Outcome` (Success/Failure) and `EmptyOutcome` in `com.bksd.foundation`, delete the `FoundationModule` placeholder and its test; verify the module compiles for Android and iOS (`compileAndroidMain`, `compileKotlinIosSimulatorArm64`)
-- [ ] 1.3 Add the helper extensions (`map`, `mapError`, `flatMap`, `recover`, `zip`, `onSuccess`, `onFailure`, `getOrNull`, `getOrElse`) matching the design signatures
-- [ ] 1.4 Write commonTests covering every spec scenario of the result requirements, including exception propagation through helper lambdas; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
-- [ ] 1.5 Run `updateLegacyAbi` and commit the regenerated foundation dumps with the code
+- [x] 1.1 Add the `kotlinx-coroutines-core` library entry to `gradle/libs.versions.toml` and declare it as `api` in `foundation/build.gradle.kts`; verify `./gradlew :foundation:compileAndroidMain` resolves it
+- [x] 1.2 Add `Fault`, `Outcome` (Success/Failure) and `EmptyOutcome` in `com.bksd.foundation`, delete the `FoundationModule` placeholder and its test; verify the module compiles for Android and iOS (`compileAndroidMain`, `compileKotlinIosSimulatorArm64`)
+- [x] 1.3 Add the helper extensions (`map`, `mapError`, `flatMap`, `recover`, `zip`, `onSuccess`, `onFailure`, `getOrNull`, `getOrElse`) matching the design signatures
+- [x] 1.4 Write commonTests covering every spec scenario of the result requirements, including exception propagation through helper lambdas; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
+- [x] 1.5 Run `updateLegacyAbi` and commit the regenerated foundation dumps with the code
 
 ## 2. Dispatchers
 

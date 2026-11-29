@@ -5,3 +5,11 @@ plugins {
     alias(libs.plugins.convention.detekt)
     alias(libs.plugins.convention.kover)
 }
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.kotlinx.coroutines.core)
+        }
+    }
+}

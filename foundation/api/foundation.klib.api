@@ -6,3 +6,42 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:foundation>
+abstract interface com.bksd.foundation/Fault // com.bksd.foundation/Fault|null[0]
+
+sealed interface <#A: out kotlin/Any?, #B: out com.bksd.foundation/Fault> com.bksd.foundation/Outcome { // com.bksd.foundation/Outcome|null[0]
+    final class <#A1: out com.bksd.foundation/Fault> Failure : com.bksd.foundation/Outcome<kotlin/Nothing, #A1> { // com.bksd.foundation/Outcome.Failure|null[0]
+        constructor <init>(#A1) // com.bksd.foundation/Outcome.Failure.<init>|<init>(1:0){}[0]
+
+        final val error // com.bksd.foundation/Outcome.Failure.error|{}error[0]
+            final fun <get-error>(): #A1 // com.bksd.foundation/Outcome.Failure.error.<get-error>|<get-error>(){}[0]
+
+        final fun component1(): #A1 // com.bksd.foundation/Outcome.Failure.component1|component1(){}[0]
+        final fun copy(#A1 = ...): com.bksd.foundation/Outcome.Failure<#A1> // com.bksd.foundation/Outcome.Failure.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.foundation/Outcome.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.foundation/Outcome.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.foundation/Outcome.Failure.toString|toString(){}[0]
+    }
+
+    final class <#A1: out kotlin/Any?> Success : com.bksd.foundation/Outcome<#A1, kotlin/Nothing> { // com.bksd.foundation/Outcome.Success|null[0]
+        constructor <init>(#A1) // com.bksd.foundation/Outcome.Success.<init>|<init>(1:0){}[0]
+
+        final val value // com.bksd.foundation/Outcome.Success.value|{}value[0]
+            final fun <get-value>(): #A1 // com.bksd.foundation/Outcome.Success.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): #A1 // com.bksd.foundation/Outcome.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): com.bksd.foundation/Outcome.Success<#A1> // com.bksd.foundation/Outcome.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.foundation/Outcome.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.foundation/Outcome.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.foundation/Outcome.Success.toString|toString(){}[0]
+    }
+}
+
+final fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/getOrNull(): #A? // com.bksd.foundation/getOrNull|getOrNull@com.bksd.foundation.Outcome<0:0,0:1>(){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/mapError(kotlin/Function1<#B, #C>): com.bksd.foundation/Outcome<#A, #C> // com.bksd.foundation/mapError|mapError@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/flatMap(kotlin/Function1<#A, com.bksd.foundation/Outcome<#C, #B>>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/flatMap|flatMap@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,com.bksd.foundation.Outcome<0:2,0:1>>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/map(kotlin/Function1<#A, #C>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/map|map@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/getOrElse(kotlin/Function1<#B, #A>): #A // com.bksd.foundation/getOrElse|getOrElse@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,0:0>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/onFailure(kotlin/Function1<#B, kotlin/Unit>): com.bksd.foundation/Outcome<#A, #B> // com.bksd.foundation/onFailure|onFailure@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,kotlin.Unit>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/onSuccess(kotlin/Function1<#A, kotlin/Unit>): com.bksd.foundation/Outcome<#A, #B> // com.bksd.foundation/onSuccess|onSuccess@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,kotlin.Unit>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/recover(kotlin/Function1<#B, #A>): com.bksd.foundation/Outcome<#A, kotlin/Nothing> // com.bksd.foundation/recover|recover@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,0:0>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final inline fun <#A: kotlin/Any?, #B: kotlin/Any?, #C: com.bksd.foundation/Fault, #D: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #C>).com.bksd.foundation/zip(com.bksd.foundation/Outcome<#B, #C>, kotlin/Function2<#A, #B, #D>): com.bksd.foundation/Outcome<#D, #C> // com.bksd.foundation/zip|zip@com.bksd.foundation.Outcome<0:0,0:2>(com.bksd.foundation.Outcome<0:1,0:2>;kotlin.Function2<0:0,0:1,0:3>){0§<kotlin.Any?>;1§<kotlin.Any?>;2§<com.bksd.foundation.Fault>;3§<kotlin.Any?>}[0]
