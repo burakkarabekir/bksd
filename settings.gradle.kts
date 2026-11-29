@@ -33,6 +33,7 @@ dependencyResolutionManagement {
 }
 
 include(":bom")
+include(":design-tokens")
 include(":foundation")
 include(":foundation:testing")
 include(":store:prefs")
