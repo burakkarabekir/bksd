@@ -6,6 +6,7 @@ plugins {
 dependencies {
     constraints {
         api(projects.foundation)
+        api(projects.foundation.testing)
     }
 }
 

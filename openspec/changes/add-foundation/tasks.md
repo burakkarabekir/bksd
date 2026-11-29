@@ -24,10 +24,10 @@
 
 ## 4. Testing artifact
 
-- [ ] 4.1 Create the `:foundation:testing` module (kmp.library + publish + ktlint + detekt conventions, `api(projects.foundation)`), register it in `settings.gradle.kts` and add its constraint to `:bom`; verify `./gradlew :foundation:testing:publishToMavenLocal` produces `com.bksd:bksd-foundation-testing`
-- [ ] 4.2 Implement `TestDispatcherProvider` and `RecordingLogSink` per the design signatures
-- [ ] 4.3 Write commonTests: the provider routes main/io/default to the supplied dispatcher, the sink records entries in order with all fields; verify both test gates pass
-- [ ] 4.4 Run `updateLegacyAbi` for the new module and commit its dumps
+- [x] 4.1 Create the `:foundation:testing` module (kmp.library + publish + ktlint + detekt conventions, `api(projects.foundation)`), register it in `settings.gradle.kts` and add its constraint to `:bom`; verify `./gradlew :foundation:testing:publishToMavenLocal` produces `com.bksd:bksd-foundation-testing`
+- [x] 4.2 Implement `TestDispatcherProvider` and `RecordingLogSink` per the design signatures
+- [x] 4.3 Write commonTests: the provider routes main/io/default to the supplied dispatcher, the sink records entries in order with all fields; verify both test gates pass
+- [x] 4.4 Run `updateLegacyAbi` for the new module and commit its dumps
 
 ## 5. Documentation and integration
 

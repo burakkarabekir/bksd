@@ -34,6 +34,7 @@ dependencyResolutionManagement {
 
 include(":bom")
 include(":foundation")
+include(":foundation:testing")
 
 include(":sample:composeApp")
 include(":sample:androidApp")

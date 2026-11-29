@@ -1,0 +1,42 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:testing>
+final class com.bksd.foundation.testing/RecordingLogSink : com.bksd.foundation.logging/LogSink { // com.bksd.foundation.testing/RecordingLogSink|null[0]
+    constructor <init>() // com.bksd.foundation.testing/RecordingLogSink.<init>|<init>(){}[0]
+
+    final val entries // com.bksd.foundation.testing/RecordingLogSink.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.bksd.foundation.testing/RecordingLogSink.Entry> // com.bksd.foundation.testing/RecordingLogSink.entries.<get-entries>|<get-entries>(){}[0]
+
+    final fun log(com.bksd.foundation.logging/LogLevel, kotlin/String, kotlin/String, kotlin/Throwable?) // com.bksd.foundation.testing/RecordingLogSink.log|log(com.bksd.foundation.logging.LogLevel;kotlin.String;kotlin.String;kotlin.Throwable?){}[0]
+
+    final class Entry { // com.bksd.foundation.testing/RecordingLogSink.Entry|null[0]
+        constructor <init>(com.bksd.foundation.logging/LogLevel, kotlin/String, kotlin/String, kotlin/Throwable?) // com.bksd.foundation.testing/RecordingLogSink.Entry.<init>|<init>(com.bksd.foundation.logging.LogLevel;kotlin.String;kotlin.String;kotlin.Throwable?){}[0]
+
+        final val level // com.bksd.foundation.testing/RecordingLogSink.Entry.level|{}level[0]
+            final fun <get-level>(): com.bksd.foundation.logging/LogLevel // com.bksd.foundation.testing/RecordingLogSink.Entry.level.<get-level>|<get-level>(){}[0]
+        final val message // com.bksd.foundation.testing/RecordingLogSink.Entry.message|{}message[0]
+            final fun <get-message>(): kotlin/String // com.bksd.foundation.testing/RecordingLogSink.Entry.message.<get-message>|<get-message>(){}[0]
+        final val tag // com.bksd.foundation.testing/RecordingLogSink.Entry.tag|{}tag[0]
+            final fun <get-tag>(): kotlin/String // com.bksd.foundation.testing/RecordingLogSink.Entry.tag.<get-tag>|<get-tag>(){}[0]
+        final val throwable // com.bksd.foundation.testing/RecordingLogSink.Entry.throwable|{}throwable[0]
+            final fun <get-throwable>(): kotlin/Throwable? // com.bksd.foundation.testing/RecordingLogSink.Entry.throwable.<get-throwable>|<get-throwable>(){}[0]
+    }
+}
+
+final class com.bksd.foundation.testing/TestDispatcherProvider : com.bksd.foundation.coroutines/DispatcherProvider { // com.bksd.foundation.testing/TestDispatcherProvider|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineDispatcher) // com.bksd.foundation.testing/TestDispatcherProvider.<init>|<init>(kotlinx.coroutines.CoroutineDispatcher){}[0]
+
+    final val default // com.bksd.foundation.testing/TestDispatcherProvider.default|{}default[0]
+        final fun <get-default>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.testing/TestDispatcherProvider.default.<get-default>|<get-default>(){}[0]
+    final val dispatcher // com.bksd.foundation.testing/TestDispatcherProvider.dispatcher|{}dispatcher[0]
+        final fun <get-dispatcher>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.testing/TestDispatcherProvider.dispatcher.<get-dispatcher>|<get-dispatcher>(){}[0]
+    final val io // com.bksd.foundation.testing/TestDispatcherProvider.io|{}io[0]
+        final fun <get-io>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.testing/TestDispatcherProvider.io.<get-io>|<get-io>(){}[0]
+    final val main // com.bksd.foundation.testing/TestDispatcherProvider.main|{}main[0]
+        final fun <get-main>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.testing/TestDispatcherProvider.main.<get-main>|<get-main>(){}[0]
+}

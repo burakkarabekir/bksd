@@ -1,0 +1,23 @@
+public final class com/bksd/foundation/testing/RecordingLogSink : com/bksd/foundation/logging/LogSink {
+	public fun <init> ()V
+	public final fun getEntries ()Ljava/util/List;
+	public fun isLoggable (Lcom/bksd/foundation/logging/LogLevel;)Z
+	public fun log (Lcom/bksd/foundation/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public final class com/bksd/foundation/testing/RecordingLogSink$Entry {
+	public fun <init> (Lcom/bksd/foundation/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public final fun getLevel ()Lcom/bksd/foundation/logging/LogLevel;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getThrowable ()Ljava/lang/Throwable;
+}
+
+public final class com/bksd/foundation/testing/TestDispatcherProvider : com/bksd/foundation/coroutines/DispatcherProvider {
+	public fun <init> (Lkotlinx/coroutines/CoroutineDispatcher;)V
+	public fun getDefault ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public final fun getDispatcher ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun getIo ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun getMain ()Lkotlinx/coroutines/CoroutineDispatcher;
+}
+
