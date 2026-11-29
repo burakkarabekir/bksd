@@ -34,8 +34,8 @@
 
 ## 6. Documentation and integration
 
-- [ ] 6.1 Update AGENTS.md "Current state" for `:components` and M2
-- [ ] 6.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 6.1 Update AGENTS.md "Current state" for `:components` and M2
+- [x] 6.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
