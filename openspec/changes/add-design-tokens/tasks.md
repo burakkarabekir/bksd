@@ -20,8 +20,8 @@
 
 ## 4. Documentation and integration
 
-- [ ] 4.1 Update AGENTS.md "Current state" for `:design-tokens`
-- [ ] 4.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 4.1 Update AGENTS.md "Current state" for `:design-tokens`
+- [x] 4.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
