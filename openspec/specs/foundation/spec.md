@@ -145,3 +145,10 @@ Foundation SHALL publish a testing artifact with a dispatcher provider that rout
 #### Scenario: Recording sink exposes entries
 - **WHEN** a logger backed by the recording sink logs two entries
 - **THEN** the sink exposes both entries with level, tag, message and throwable in logging order
+
+### Requirement: Fault bridge for exception transports
+Foundation SHALL provide an exception type carrying a Fault, for APIs that transport errors as exceptions. Wrapping and unwrapping preserve the fault value.
+
+#### Scenario: Bridge preserves the fault
+- **WHEN** a fault is wrapped in the bridge exception and read back
+- **THEN** it is the same fault value
