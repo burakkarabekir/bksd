@@ -20,8 +20,8 @@
 
 ## 4. Documentation and integration
 
-- [ ] 4.1 Update AGENTS.md "Current state" for `:store:prefs`; verify it names the new artifact and the deferred items stay accurate
-- [ ] 4.2 Run every gate from AGENTS.md (`:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, `:sample:composeApp:linkDebugFrameworkIosSimulatorArm64`, `checkLegacyAbi`) plus `openspec validate --strict`; all pass
+- [x] 4.1 Update AGENTS.md "Current state" for `:store:prefs`; verify it names the new artifact and the deferred items stay accurate
+- [x] 4.2 Run every gate from AGENTS.md (`:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, `:sample:composeApp:linkDebugFrameworkIosSimulatorArm64`, `checkLegacyAbi`) plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

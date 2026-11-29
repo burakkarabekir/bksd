@@ -12,7 +12,9 @@ This file is the project's system prompt. The skills in `.claude/skills/` hold t
 
 M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins (`kmp.library`, `cmp.library`, `serialization`, `publish`, `ktlint`, `detekt`, `kover`, `cmp.application`, `android.application`), the version catalog, `:bom`, and the empty sample (`:sample:composeApp`, `:sample:androidApp`, `sample/iosApp` SwiftUI shell). AppState 1.0.0-alpha03 and Navigation 3 UI 1.2.0 were verified to resolve and compile for Android and iOS, then removed again. The `room` convention plugin arrives with `:store:db`.
 
-`:foundation` is implemented (change `add-foundation`): the `Outcome`/`Fault` result model with helpers, `DispatcherProvider`, and tag-scoped `Logger` with `LogSink`s and platform console sinks (Logcat / os_log). `:foundation:testing` publishes `bksd-foundation-testing` with `TestDispatcherProvider` and `RecordingLogSink`. Connectivity is deferred to the `:network` change. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
+`:foundation` is implemented (change `add-foundation`): the `Outcome`/`Fault` result model with helpers, `DispatcherProvider`, and tag-scoped `Logger` with `LogSink`s and platform console sinks (Logcat / os_log). `:foundation:testing` publishes `bksd-foundation-testing` with `TestDispatcherProvider` and `RecordingLogSink`. Connectivity is deferred to the `:network` change.
+
+`:store:prefs` is implemented (change `add-store-prefs`), published as `bksd-store-prefs`: `preferencesStore(path)` in common code plus Android (`Context` + name) and iOS (name) conveniences, one cached instance per file path, stores running on an injected `DispatcherProvider`, corruption resetting to empty preferences. DataStore 1.3.0 and okio 3.17.0 are `api` dependencies. No `-testing` artifact; tests use real stores on temp paths. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
 
