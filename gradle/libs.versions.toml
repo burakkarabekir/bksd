@@ -6,7 +6,7 @@ projectMinSdkVersion = "26"
 projectTargetSdkVersion = "37"
 projectCompileSdkVersion = "37"
 
-agp = "9.1.1"
+agp = "9.5.3"
 androidx-activity = "1.13.0"
 assertk = "0.28.1"
 composeMultiplatform = "1.12.1"
