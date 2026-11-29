@@ -4,7 +4,7 @@ Confirmed with Burak on 2026-11-30 (standing rule: decisions recorded directly a
 
 ## Summary
 
-`:store:db` ships in 0.1 as thin Room 3 setup: a preconfigured `RoomDatabase.Builder` (bundled SQLite, DispatcherProvider io context, platform paths) with no silent destructive migrations. It earns its place through an offline cache in the sample: `:paging` gains a Room-agnostic `cachedOffsetPager` (internal RemoteMediator, always refreshes on open), and `PagedColumn` gains `onRefreshError` so apps can report a failed refresh while cached rows stay on screen.
+`:store:db` ships in 0.1 as thin Room 3 setup: a preconfigured `RoomDatabase.Builder` (bundled SQLite, DispatcherProvider io context, platform paths) with no silent destructive migrations. It earns its place through an offline cache in the sample: `:paging` gains a Room-agnostic `cachedOffsetPager` (internal RemoteMediator, always refreshes on open), and `PagedColumn` gains `onRefreshError` so apps can report a failed refresh while cached rows stay on screen. Every composable parameter must be inferred stable, enforced by a new `checkComposeStability` gate; `LazyPagingItems` and `SnackbarHostState`, the two current exceptions, are fixed.
 
 ## Decisions
 
@@ -56,7 +56,17 @@ Confirmed with Burak on 2026-11-30 (standing rule: decisions recorded directly a
 - **Alternatives**: Room 2.8.x; an overload to keep the old binary signature.
 - **Depends on**: D2, D7
 
+### D9 - Composable parameters are stable
+- **Question**: The stability report shows `PagedColumn(items: LazyPagingItems<T>)` (and `PagedContent`, the sample's `ProductsScreen`) and `SnackbarHost(state: SnackbarHostState)` with parameters the Compose compiler cannot prove stable. What is the rule, and how is it fixed and kept?
+- **Decision**: Project-wide rule: every parameter of every bksd composable is inferred stable in the Compose compiler report. Own types are made stable at the source (`@Stable`/`@Immutable`, immutable collections); external types are declared in one shared stability configuration file only after checking they meet the contract (identity- or value-consistent `equals`, every publicly observable change goes through snapshot state). Fixes now: `SnackbarHostState` gets `@Stable` (its only observed state is a `mutableStateOf`); `androidx.paging.compose.LazyPagingItems` goes in the config file (its `itemSnapshotList` and `loadState` are `mutableStateOf`, `equals` is identity). The `cmp.library` and `cmp.application` conventions apply the file and always write compiler reports; a new `checkComposeStability` task fails on any composable parameter not reported `stable`, and joins the gates. No wrapper type: the public API keeps Paging's own `LazyPagingItems`. Apps outside the repo that write composables taking `LazyPagingItems` add the same config line (documented on `PagedColumn`).
+- **Alternatives**: A bksd `@Stable` wrapper around `LazyPagingItems` (API churn, and every consumer converts); relying on strong skipping's identity comparison without a stability guarantee; a report reviewed by hand instead of a gate.
+- **Depends on**: D7
+
 ## Facts
+
+- The Compose compiler report (2026-11-30, all cmp modules) lists every parameter stable except `LazyPagingItems` in `PagedColumn`, `PagedContent`, `ProductsScreen` and `SnackbarHostState` in `SnackbarHost` - source: `composeCompiler` reports via a throwaway init script
+- `LazyPagingItems` 3.5.3 backs `itemSnapshotList` and `loadState` with `mutableStateOf` and does not override `equals` - source: paging-compose 3.5.3 sources jar
+- `SnackbarHostState`'s only composition-observed property is the `mutableStateOf`-backed `current` - source: `components/.../SnackbarHostState.kt`
 
 - Room 3 latest stable is 3.0.3 with iosArm64 and iosSimulatorArm64 variants; it depends on androidx.sqlite 2.7.1 - source: dl.google.com androidx.room3 group index and room3-runtime 3.0.3 module metadata (2026-11-30)
 - sqlite-bundled latest stable is 2.7.1 - source: dl.google.com androidx.sqlite group index

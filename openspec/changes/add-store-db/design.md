@@ -61,6 +61,18 @@ public val defaultDatabaseDirectory: String   // NSApplicationSupportDirectory, 
 
 No destructive fallback call anywhere (D4). KDoc on the builder says: build once, hold the instance (DI or a singleton), add migrations before `build()`.
 
+## Compose stability (D9)
+
+- `build-logic/convention/compose-stability.conf` (one fully-qualified class per line, each with a reason in the change log, never in the file):
+  ```
+  androidx.paging.compose.LazyPagingItems
+  ```
+- `CmpLibraryConventionPlugin` and `CmpApplicationConventionPlugin` configure `composeCompiler`: `stabilityConfigurationFiles.add(<root>/build-logic/convention/compose-stability.conf)`, `reportsDestination` and `metricsDestination` = `build/compose_reports`. Reports are written on every compile; the cost is a few small text files.
+- `checkComposeStability` (registered by both cmp conventions, `group = "verification"`): depends on `compileAndroidMain`, reads `build/compose_reports/*-composables.txt`, and fails listing `Composable(param: Type)` for every parameter line whose first token is not `stable` (lines marked `unused` are skipped). `compileAndroidMain` suffices: stability inference is common-code analysis, identical per target. The root project gets an aggregate `checkComposeStability` via the task name, so `./gradlew checkComposeStability` runs it everywhere.
+- `SnackbarHostState` gains `@Stable`; no other API change.
+- `PagedColumn` KDoc notes that apps writing their own composables with a `LazyPagingItems` parameter add `androidx.paging.compose.LazyPagingItems` to their own Compose stability configuration.
+- AGENTS.md: the gate list gains `checkComposeStability`; the Compose conventions gain the rule "every composable parameter is inferred stable; fix own types at the source, external types only via `compose-stability.conf` after checking the contract". The `bksd-components` skill's "Parameters are stable types" line points at the gate.
+
 ## `cachedOffsetPager` in `:paging`
 
 ```kotlin
@@ -105,6 +117,7 @@ Android host tests run on the desktop JVM, where the Android build of sqlite-bun
 
 - `:store:db` `*DeviceTest` (commonTest, test `@Database` with KSP on `kspIosSimulatorArm64Test`/`kspIosArm64Test`, and `kspAndroidHostTest` so the host compile still succeeds): round trip across rebuild on a temp path; missing migration fails and keeps rows; queries run on an injected dispatcher (a recording dispatcher wrapping a real one).
 - `:paging` commonTest drives `OffsetRemoteMediator.load` directly with a fake in-memory cache and `PagingState`: refresh replaces, append uses cached count, end rule, failure keeps cache and carries the fault, prepend ends, initialize launches refresh. Host + iOS.
+- Stability gate: run once with a deliberately unstable throwaway composable to see it fail with the composable and parameter named, then remove it; afterwards `checkComposeStability` passes on every cmp module.
 - `:paging-ui` `PagedColumnUiTest`: onRefreshError fires once with the fault while items stay; not fired when the list is empty (the full-screen error shows instead).
 
 ## Risks

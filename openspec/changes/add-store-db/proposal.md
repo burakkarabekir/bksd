@@ -13,13 +13,14 @@ M3's last module. Every bksd app that keeps structured local data repeats the sa
 - New convention plugin `com.bksd.convention.room`: KSP + Room 3 Gradle plugin, room3-compiler for Android and both iOS targets, schema directory (D8)
 - `:paging` gains `cachedOffsetPager(pageSize, fetch, cachedCount, writePage, cachedPagingSource)` over an internal RemoteMediator that refreshes on every open (D5, D6)
 - `:paging-ui` `PagedColumn` gains optional `onRefreshError: (Fault?) -> Unit`, fired when a refresh fails while items are on screen (D7). **BREAKING** (binary only): the function's JVM/klib signature changes; source-compatible; nothing is published yet (D8)
+- Compose stability rule (D9): `SnackbarHostState` becomes `@Stable`; a shared stability config declares `LazyPagingItems` stable; the cmp conventions apply it and always write compiler reports; a new `checkComposeStability` gate fails on any composable parameter not inferred stable
 - Catalog: room3 3.0.3, sqlite-bundled 2.7.1, KSP 2.3.14 (D8)
 - Sample: the product list pages from a Room cache filled from dummyjson, works offline, and shows a snackbar when a refresh fails over cached rows (D1)
 
 ## Capabilities
 
 ### New Capabilities
-None.
+- `build-logic`: shared build rules — the composable-stability gate and Room code generation (the M0 build setup predates OpenSpec and gains its first requirements here).
 
 ### Modified Capabilities
 - `store`: adds database builder creation, driver and dispatch defaults, platform paths, and migration safety.
@@ -28,7 +29,8 @@ None.
 
 ## Impact
 
-- Code: new `store/db/` module, `build-logic` (room plugin), `paging/`, `paging-ui/`, `settings.gradle.kts`, `:bom`, catalog, sample (Android + iOS glue), AGENTS.md, docs/plan.md (open item 4)
-- Published artifacts: `bksd-store-db` (new), `bksd-paging` (additive), `bksd-paging-ui` (binary-changed `PagedColumn`), `bksd-bom`
+- Code: new `store/db/` module, `build-logic` (room plugin, stability config and check), `components/` (SnackbarHostState), `paging/`, `paging-ui/`, `settings.gradle.kts`, `:bom`, catalog, sample (Android + iOS glue), AGENTS.md, docs/plan.md (open item 4)
+- Published artifacts: `bksd-store-db` (new), `bksd-paging` (additive), `bksd-paging-ui` (binary-changed `PagedColumn`), `bksd-components` (annotation only), `bksd-bom`
+- Gates: `checkComposeStability` joins the AGENTS.md gate list
 - Dependencies: androidx.room3 runtime 3.0.3 (api), androidx.sqlite bundled 2.7.1 (api), `:foundation` (api); KSP + room3-compiler at build time for Room consumers
 - Consumers: the sample's cached product list
