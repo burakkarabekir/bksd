@@ -38,3 +38,13 @@ public final class com/bksd/foundation/OutcomesKt {
 	public static final fun zip (Lcom/bksd/foundation/Outcome;Lcom/bksd/foundation/Outcome;Lkotlin/jvm/functions/Function2;)Lcom/bksd/foundation/Outcome;
 }
 
+public abstract interface class com/bksd/foundation/coroutines/DispatcherProvider {
+	public abstract fun getDefault ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public abstract fun getIo ()Lkotlinx/coroutines/CoroutineDispatcher;
+	public abstract fun getMain ()Lkotlinx/coroutines/CoroutineDispatcher;
+}
+
+public final class com/bksd/foundation/coroutines/DispatcherProviderKt {
+	public static final fun DispatcherProvider ()Lcom/bksd/foundation/coroutines/DispatcherProvider;
+}
+

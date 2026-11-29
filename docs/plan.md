@@ -237,7 +237,7 @@ M0 is set up by hand from this plan. From M1 on, each module is one OpenSpec cha
 ## 12. Open items
 
 1. Remote repository for M5: GitHub Packages (group `com.bksd` as-is) or Maven Central (needs `bksd.com`, or the `io.github.burakkarabekir` group).
-2. Repo name and visibility.
+2. ~~Repo name~~ Settled 2026-11-29: `github.com/burakkarabekir/bksd`. Visibility still open.
 3. Data source for the `sample` list: a public test API or a small Supabase project.
 4. Whether `bksd-store-db` stays in 0.1 if the `sample` flow ends up not needing a database (rule 6).
 5. Whether Kotlin 2.4.20 and Compose Multiplatform 1.12.1 work with AppState alpha03, or the pins move.

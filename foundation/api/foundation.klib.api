@@ -6,6 +6,15 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:foundation>
+abstract interface com.bksd.foundation.coroutines/DispatcherProvider { // com.bksd.foundation.coroutines/DispatcherProvider|null[0]
+    abstract val default // com.bksd.foundation.coroutines/DispatcherProvider.default|{}default[0]
+        abstract fun <get-default>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.default.<get-default>|<get-default>(){}[0]
+    abstract val io // com.bksd.foundation.coroutines/DispatcherProvider.io|{}io[0]
+        abstract fun <get-io>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.io.<get-io>|<get-io>(){}[0]
+    abstract val main // com.bksd.foundation.coroutines/DispatcherProvider.main|{}main[0]
+        abstract fun <get-main>(): kotlinx.coroutines/CoroutineDispatcher // com.bksd.foundation.coroutines/DispatcherProvider.main.<get-main>|<get-main>(){}[0]
+}
+
 abstract interface com.bksd.foundation/Fault // com.bksd.foundation/Fault|null[0]
 
 sealed interface <#A: out kotlin/Any?, #B: out com.bksd.foundation/Fault> com.bksd.foundation/Outcome { // com.bksd.foundation/Outcome|null[0]
@@ -37,6 +46,7 @@ sealed interface <#A: out kotlin/Any?, #B: out com.bksd.foundation/Fault> com.bk
 }
 
 final fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/getOrNull(): #A? // com.bksd.foundation/getOrNull|getOrNull@com.bksd.foundation.Outcome<0:0,0:1>(){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
+final fun com.bksd.foundation.coroutines/DispatcherProvider(): com.bksd.foundation.coroutines/DispatcherProvider // com.bksd.foundation.coroutines/DispatcherProvider|DispatcherProvider(){}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/mapError(kotlin/Function1<#B, #C>): com.bksd.foundation/Outcome<#A, #C> // com.bksd.foundation/mapError|mapError@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:1,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<com.bksd.foundation.Fault>}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/flatMap(kotlin/Function1<#A, com.bksd.foundation/Outcome<#C, #B>>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/flatMap|flatMap@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,com.bksd.foundation.Outcome<0:2,0:1>>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault, #C: kotlin/Any?> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/map(kotlin/Function1<#A, #C>): com.bksd.foundation/Outcome<#C, #B> // com.bksd.foundation/map|map@com.bksd.foundation.Outcome<0:0,0:1>(kotlin.Function1<0:0,0:2>){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>;2§<kotlin.Any?>}[0]

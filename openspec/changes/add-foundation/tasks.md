@@ -10,9 +10,9 @@
 
 ## 2. Dispatchers
 
-- [ ] 2.1 Add `DispatcherProvider` and its commonMain default factory in `com.bksd.foundation.coroutines`
-- [ ] 2.2 Write commonTests: the default provider returns distinct main/io/default dispatchers, and a provider backed by a test dispatcher controls dispatched work; verify both test gates pass
-- [ ] 2.3 Run `updateLegacyAbi` and commit the updated dumps with the code
+- [x] 2.1 Add `DispatcherProvider` and its commonMain default factory in `com.bksd.foundation.coroutines`
+- [x] 2.2 Write commonTests: the default provider returns distinct main/io/default dispatchers, and a provider backed by a test dispatcher controls dispatched work; verify both test gates pass
+- [x] 2.3 Run `updateLegacyAbi` and commit the updated dumps with the code
 
 ## 3. Logging
 
