@@ -21,10 +21,10 @@
 
 ## 4. Templates
 
-- [ ] 4.1 Implement OnboardingPage/OnboardingScreen (pager, indicator, skip/next/done) and SplashScreen per the design
-- [ ] 4.2 Implement ConsentPage/ConsentScreen with rememberSaveable visited tracking gating accept
-- [ ] 4.3 Write UiTests: onboarding done fires past the last page, skip fires, consent accept stays disabled until all pages visited then enables, decline fires; verify `iosSimulatorArm64Test` passes
-- [ ] 4.4 Run `updateLegacyAbi` and commit the dumps with the code
+- [x] 4.1 Implement OnboardingPage/OnboardingScreen (pager, indicator, skip/next/done) and SplashScreen per the design
+- [x] 4.2 Implement ConsentPage/ConsentScreen with rememberSaveable visited tracking gating accept
+- [x] 4.3 Write UiTests: onboarding done fires past the last page, skip fires, consent accept stays disabled until all pages visited then enables, decline fires; verify `iosSimulatorArm64Test` passes
+- [x] 4.4 Run `updateLegacyAbi` and commit the dumps with the code
 
 ## 5. Sample catalog and conventions
 

@@ -205,7 +205,7 @@ See proposal.md — Why, and the delta spec for behavior. Constraints: the compo
 - **Stable collections**: public list parameters use `kotlinx.collections.immutable.ImmutableList` per the skill's performance rule; the library (kotlinx-collections-immutable) becomes an `api` dependency — the one new third-party artifact, pinned in the catalog.
 - **Ripple via material-ripple only** (`implementation`): `ripple()` supplies press feedback through `LocalIndication`-style usage inside components; no Material components or theme.
 - **Dialog on `androidx.compose.ui.window.Dialog`** (common in CMP); the scrim color comes from the scrim token.
-- **Pager**: foundation's `HorizontalPager` drives OnboardingScreen and ConsentScreen; visited-page tracking is `rememberSaveable` state inside ConsentScreen.
+- **Pager**: foundation's `HorizontalPager` drives OnboardingScreen and ConsentScreen; visited-page tracking is `rememberSaveable` state inside ConsentScreen. ConsentScreen also shows a Next button until the last page (found during apply: swipe-only paging is inaccessible and untestable deterministically); Accept appears on the last page, still gated on all pages visited.
 - **SnackbarHostState is snapshot-backed** (`mutableStateOf` current message); `show` replaces, auto-dismiss via `LaunchedEffect(current)` with `displayMillis`; enter/exit animation uses motion tokens.
 - **Loading button indicator** is a small token-colored circular arc drawn with foundation Canvas; no Material progress indicator.
 - **Skill update**: `.claude/skills/bksd-components/SKILL.md` preview section changes to same-file previews and documents the Root+Screen skeleton (D7, D7b).
