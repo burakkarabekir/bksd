@@ -34,16 +34,10 @@ private class OffsetPagingSource<T : Any>(
 
             is Outcome.Success -> {
                 val page = outcome.value
-                val nextOffset = offset + page.items.size
-                val ended =
-                    when (val total = page.total) {
-                        null -> page.items.size < limit
-                        else -> nextOffset >= total
-                    }
                 LoadResult.Page(
                     data = page.items,
                     prevKey = if (offset == 0) null else offset,
-                    nextKey = if (ended) null else nextOffset,
+                    nextKey = if (page.isLast(offset, limit)) null else offset + page.items.size,
                 )
             }
         }

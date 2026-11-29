@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -21,6 +24,8 @@ import kotlinx.coroutines.flow.flowOf
  * empty views while nothing is loaded, then the items with an inline append footer.
  * [refreshable] adds pull-to-refresh. [errorTitle] maps a failure's fault to wording;
  * null falls back to the library resource, as does a null [emptyTitle].
+ * [onRefreshError] fires once per failed refresh while items stay on screen (for example
+ * cached rows while offline), with the failure's fault; presentation is the caller's.
  */
 @Composable
 public fun <T : Any> PagedColumn(
@@ -33,8 +38,16 @@ public fun <T : Any> PagedColumn(
     emptyTitle: String? = null,
     errorTitle: ((Fault?) -> String?)? = null,
     key: ((T) -> Any)? = null,
+    onRefreshError: ((Fault?) -> Unit)? = null,
     itemContent: @Composable (T) -> Unit,
 ) {
+    val refresh = items.loadState.refresh
+    val currentOnRefreshError by rememberUpdatedState(onRefreshError)
+    LaunchedEffect(refresh) {
+        if (refresh is LoadState.Error && items.itemCount > 0) {
+            currentOnRefreshError?.invoke(refresh.faultOrNull())
+        }
+    }
     val content: @Composable () -> Unit = {
         PagedContent(
             items = items,
@@ -49,7 +62,7 @@ public fun <T : Any> PagedColumn(
     }
     if (refreshable) {
         PullToRefreshBox(
-            refreshing = items.loadState.refresh is LoadState.Loading && items.itemCount > 0,
+            refreshing = refresh is LoadState.Loading && items.itemCount > 0,
             onRefresh = items::refresh,
             modifier = modifier,
         ) { content() }

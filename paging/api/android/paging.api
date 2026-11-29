@@ -20,6 +20,7 @@ public final class com/bksd/paging/OffsetPagingSourceKt {
 }
 
 public final class com/bksd/paging/PagersKt {
+	public static final fun cachedOffsetPager (ILkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun cursorPager (ILkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
 	public static final fun offsetPager (ILkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
 }

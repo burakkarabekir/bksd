@@ -1,7 +1,7 @@
 public final class com/bksd/paging/ui/ComposableSingletons$PagedColumnKt {
 	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedColumnKt;
 	public fun <init> ()V
-	public final fun getLambda$965454437$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2001478379$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/bksd/paging/ui/ComposableSingletons$PagedContentKt {
@@ -17,7 +17,7 @@ public final class com/bksd/paging/ui/ComposableSingletons$PagedListScopeKt {
 }
 
 public final class com/bksd/paging/ui/PagedColumnKt {
-	public static final fun PagedColumn (Lcom/bksd/paging/ui/PagedItems;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PagedColumn (Lcom/bksd/paging/ui/PagedItems;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/bksd/paging/ui/PagedItems {

@@ -20,10 +20,10 @@
 
 ## 4. Cached pager
 
-- [ ] 4.1 Extract the shared end-of-pagination rule, implement `OffsetRemoteMediator` and `cachedOffsetPager` in `:paging` per the design
-- [ ] 4.2 Mediator tests over a fake cache: refresh replaces, append from cached count, end rule, failure keeps cache with the fault, prepend ends, initialize launches refresh; host + iOS pass
-- [ ] 4.3 Add `onRefreshError` to `PagedColumn` with UI tests (fires once with the fault while items stay; silent when empty)
-- [ ] 4.4 Run `updateLegacyAbi` for :paging and :paging-ui and commit the dumps with the code
+- [x] 4.1 Extract the shared end-of-pagination rule, implement `OffsetRemoteMediator` and `cachedOffsetPager` in `:paging` per the design
+- [x] 4.2 Mediator tests over a fake cache: refresh replaces, append from cached count, end rule, failure keeps cache with the fault, prepend ends, initialize launches refresh; host + iOS pass
+- [x] 4.3 Add `onRefreshError` to `PagedColumn` with UI tests (fires once with the fault while items stay; silent when empty)
+- [x] 4.4 Run `updateLegacyAbi` for :paging and :paging-ui and commit the dumps with the code
 
 ## 5. Sample offline cache
 

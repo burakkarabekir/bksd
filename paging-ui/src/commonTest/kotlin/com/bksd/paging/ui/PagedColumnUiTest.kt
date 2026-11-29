@@ -16,6 +16,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.swipeDown
 import assertk.assertThat
+import assertk.assertions.containsExactly
+import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isSameInstanceAs
 import com.bksd.components.ListItem
@@ -46,6 +48,7 @@ class PagedColumnUiTest {
     private fun ComposeUiTest.setPagedColumn(
         refreshable: Boolean = false,
         errorTitle: ((Fault?) -> String?)? = null,
+        onRefreshError: ((Fault?) -> Unit)? = null,
         fetch: suspend (offset: Int, limit: Int) -> Outcome<OffsetPage<String>, Fault>,
     ) {
         setContent {
@@ -55,6 +58,7 @@ class PagedColumnUiTest {
                 modifier = Modifier.fillMaxSize().testTag("paged"),
                 refreshable = refreshable,
                 errorTitle = errorTitle,
+                onRefreshError = onRefreshError,
             ) { row -> ListItem(headline = row) }
         }
     }
@@ -152,5 +156,37 @@ class PagedColumnUiTest {
             }
             awaitText("item-0")
             awaitTag(APPEND_LOADING_TAG)
+        }
+
+    @Test
+    fun `refresh failure over shown items reports the fault once`() =
+        runComposeUiTest {
+            var firstPageCalls = 0
+            val reported = mutableListOf<Fault?>()
+            setPagedColumn(refreshable = true, onRefreshError = { reported += it }) { offset, limit ->
+                if (offset == 0) firstPageCalls++
+                if (firstPageCalls >
+                    1
+                ) {
+                    Outcome.Failure(ListFault)
+                } else {
+                    Outcome.Success(OffsetPage(rows(offset, limit), total = 6))
+                }
+            }
+            awaitText("item-0")
+            onNodeWithTag("paged").performTouchInput { swipeDown() }
+            waitUntil(timeoutMillis = 5_000) { reported.isNotEmpty() }
+            waitForIdle()
+            assertThat(reported).containsExactly(ListFault)
+            onNodeWithText("item-0").assertExists()
+        }
+
+    @Test
+    fun `refresh failure with nothing shown stays silent`() =
+        runComposeUiTest {
+            val reported = mutableListOf<Fault?>()
+            setPagedColumn(onRefreshError = { reported += it }) { _, _ -> Outcome.Failure(ListFault) }
+            awaitText("Something went wrong")
+            assertThat(reported).isEmpty()
         }
 }
