@@ -13,10 +13,10 @@
 
 ## 3. Platform conveniences
 
-- [ ] 3.1 Implement the Android `preferencesStore(context, name, dispatcherProvider)` with the `filesDir/datastore/<name>.preferences_pb` default path, with the path computation in an internal function testable without a real Context
-- [ ] 3.2 Implement the iOS `preferencesStore(name, dispatcherProvider)` with the Application Support default path, creating the directory when missing
-- [ ] 3.3 Write the platform tests: an androidHostTest asserting the default-path computation, and an iosTest creating a store by name, writing and reading a value at the expected location; verify both test gates pass
-- [ ] 3.4 Run `updateLegacyAbi` and commit the updated dumps with the code
+- [x] 3.1 Implement the Android `preferencesStore(context, name, dispatcherProvider)` with the `filesDir/datastore/<name>.preferences_pb` default path, with the path computation in an internal function testable without a real Context
+- [x] 3.2 Implement the iOS `preferencesStore(name, dispatcherProvider)` with the Application Support default path, creating the directory when missing
+- [x] 3.3 Write the platform tests: an androidHostTest asserting the default-path computation, and an iosTest creating a store by name, writing and reading a value at the expected location; verify both test gates pass
+- [x] 3.4 Run `updateLegacyAbi` and commit the updated dumps with the code
 
 ## 4. Documentation and integration
 
