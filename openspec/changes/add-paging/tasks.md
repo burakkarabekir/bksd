@@ -2,8 +2,8 @@
 
 ## 1. Foundation bridge
 
-- [ ] 1.1 Add `FaultException` to `:foundation` per the design, with a commonTest proving the fault round-trips; verify both test gates pass
-- [ ] 1.2 Run `updateLegacyAbi` for :foundation and commit the dumps with the code
+- [x] 1.1 Add `FaultException` to `:foundation` per the design, with a commonTest proving the fault round-trips; verify both test gates pass
+- [x] 1.2 Run `updateLegacyAbi` for :foundation and commit the dumps with the code
 
 ## 2. Paging module
 

@@ -70,6 +70,13 @@ sealed interface <#A: out kotlin/Any?, #B: out com.bksd.foundation/Fault> com.bk
     }
 }
 
+final class com.bksd.foundation/FaultException : kotlin/Exception { // com.bksd.foundation/FaultException|null[0]
+    constructor <init>(com.bksd.foundation/Fault) // com.bksd.foundation/FaultException.<init>|<init>(com.bksd.foundation.Fault){}[0]
+
+    final val fault // com.bksd.foundation/FaultException.fault|{}fault[0]
+        final fun <get-fault>(): com.bksd.foundation/Fault // com.bksd.foundation/FaultException.fault.<get-fault>|<get-fault>(){}[0]
+}
+
 final fun <#A: kotlin/Any?, #B: com.bksd.foundation/Fault> (com.bksd.foundation/Outcome<#A, #B>).com.bksd.foundation/getOrNull(): #A? // com.bksd.foundation/getOrNull|getOrNull@com.bksd.foundation.Outcome<0:0,0:1>(){0§<kotlin.Any?>;1§<com.bksd.foundation.Fault>}[0]
 final fun com.bksd.foundation.coroutines/DispatcherProvider(): com.bksd.foundation.coroutines/DispatcherProvider // com.bksd.foundation.coroutines/DispatcherProvider|DispatcherProvider(){}[0]
 final fun com.bksd.foundation.logging/Logger(kotlin/String, kotlin.collections/List<com.bksd.foundation.logging/LogSink>): com.bksd.foundation.logging/Logger // com.bksd.foundation.logging/Logger|Logger(kotlin.String;kotlin.collections.List<com.bksd.foundation.logging.LogSink>){}[0]

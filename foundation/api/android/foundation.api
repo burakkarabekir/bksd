@@ -1,6 +1,11 @@
 public abstract interface class com/bksd/foundation/Fault {
 }
 
+public final class com/bksd/foundation/FaultException : java/lang/Exception {
+	public fun <init> (Lcom/bksd/foundation/Fault;)V
+	public final fun getFault ()Lcom/bksd/foundation/Fault;
+}
+
 public abstract interface class com/bksd/foundation/Outcome {
 }
 
