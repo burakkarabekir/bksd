@@ -14,9 +14,9 @@
 
 ## 3. Provision and access
 
-- [ ] 3.1 Implement the per-group static CompositionLocals, `ProvideTheme(theme, useDark, content)` and the `Tokens` accessor object per the design
-- [ ] 3.2 Write `ThemeProvisionUiTest` with `runComposeUiTest`: dark flag selects the dark set, light the light set, reads reflect a custom provided theme, and reads without a provider equal the baseline light set; verify it runs on `iosSimulatorArm64Test` and is excluded from the host run
-- [ ] 3.3 Run `updateLegacyAbi` and commit the updated dumps with the code
+- [x] 3.1 Implement the per-group static CompositionLocals, `ProvideTheme(theme, useDark, content)` and the `Tokens` accessor object per the design
+- [x] 3.2 Write `ThemeProvisionUiTest` with `runComposeUiTest`: dark flag selects the dark set, light the light set, reads reflect a custom provided theme, and reads without a provider equal the baseline light set; verify it runs on `iosSimulatorArm64Test` and is excluded from the host run
+- [x] 3.3 Run `updateLegacyAbi` and commit the updated dumps with the code
 
 ## 4. Documentation and integration
 

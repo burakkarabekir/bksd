@@ -70,6 +70,20 @@ public final class com/bksd/design/tokens/Theme {
 	public final fun getLight ()Lcom/bksd/design/tokens/DesignTokens;
 }
 
+public final class com/bksd/design/tokens/Tokens {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/design/tokens/Tokens;
+	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ColorTokens;
+	public final fun getMotion (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/MotionTokens;
+	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ShapeTokens;
+	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/SpacingTokens;
+	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/TypographyTokens;
+}
+
+public final class com/bksd/design/tokens/TokensKt {
+	public static final fun ProvideTheme (Lcom/bksd/design/tokens/Theme;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+
 public final class com/bksd/design/tokens/TypographyTokens {
 	public static final field $stable I
 	public fun <init> (Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/TextStyle;)V

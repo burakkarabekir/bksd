@@ -147,6 +147,19 @@ final class com.bksd.design.tokens/TypographyTokens { // com.bksd.design.tokens/
         final fun <get-titleSmall>(): androidx.compose.ui.text/TextStyle // com.bksd.design.tokens/TypographyTokens.titleSmall.<get-titleSmall>|<get-titleSmall>(){}[0]
 }
 
+final object com.bksd.design.tokens/Tokens { // com.bksd.design.tokens/Tokens|null[0]
+    final val colors // com.bksd.design.tokens/Tokens.colors|{}colors[0]
+        final fun <get-colors>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/ColorTokens // com.bksd.design.tokens/Tokens.colors.<get-colors>|<get-colors>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final val motion // com.bksd.design.tokens/Tokens.motion|{}motion[0]
+        final fun <get-motion>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/MotionTokens // com.bksd.design.tokens/Tokens.motion.<get-motion>|<get-motion>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final val shapes // com.bksd.design.tokens/Tokens.shapes|{}shapes[0]
+        final fun <get-shapes>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/ShapeTokens // com.bksd.design.tokens/Tokens.shapes.<get-shapes>|<get-shapes>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final val spacing // com.bksd.design.tokens/Tokens.spacing|{}spacing[0]
+        final fun <get-spacing>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/SpacingTokens // com.bksd.design.tokens/Tokens.spacing.<get-spacing>|<get-spacing>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final val typography // com.bksd.design.tokens/Tokens.typography|{}typography[0]
+        final fun <get-typography>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/TypographyTokens // com.bksd.design.tokens/Tokens.typography.<get-typography>|<get-typography>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
 final val com.bksd.design.tokens/baselineTheme // com.bksd.design.tokens/baselineTheme|{}baselineTheme[0]
     final fun <get-baselineTheme>(): com.bksd.design.tokens/Theme // com.bksd.design.tokens/baselineTheme.<get-baselineTheme>|<get-baselineTheme>(){}[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop|#static{}com_bksd_design_tokens_ColorTokens$stableprop[0]
@@ -155,6 +168,7 @@ final val com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop 
 final val com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop|#static{}com_bksd_design_tokens_ShapeTokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_SpacingTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_SpacingTokens$stableprop|#static{}com_bksd_design_tokens_SpacingTokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_Theme$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_Theme$stableprop|#static{}com_bksd_design_tokens_Theme$stableprop[0]
+final val com.bksd.design.tokens/com_bksd_design_tokens_Tokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_Tokens$stableprop|#static{}com_bksd_design_tokens_Tokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_TypographyTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_TypographyTokens$stableprop|#static{}com_bksd_design_tokens_TypographyTokens$stableprop[0]
 final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_array$stableprop // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_array$stableprop|#static{}com_bksd_design_tokens_generated_resources_Res_array$stableprop[0]
 final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_drawable$stableprop // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_drawable$stableprop|#static{}com_bksd_design_tokens_generated_resources_Res_drawable$stableprop[0]
@@ -162,12 +176,14 @@ final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_gene
 final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_plurals$stableprop // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_plurals$stableprop|#static{}com_bksd_design_tokens_generated_resources_Res_plurals$stableprop[0]
 final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_string$stableprop // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_string$stableprop|#static{}com_bksd_design_tokens_generated_resources_Res_string$stableprop[0]
 
+final fun com.bksd.design.tokens/ProvideTheme(com.bksd.design.tokens/Theme, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // com.bksd.design.tokens/ProvideTheme|ProvideTheme(com.bksd.design.tokens.Theme;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop_getter|com_bksd_design_tokens_ColorTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop_getter|com_bksd_design_tokens_DesignTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop_getter|com_bksd_design_tokens_MotionTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop_getter|com_bksd_design_tokens_ShapeTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_SpacingTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_SpacingTokens$stableprop_getter|com_bksd_design_tokens_SpacingTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_Theme$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_Theme$stableprop_getter|com_bksd_design_tokens_Theme$stableprop_getter(){}[0]
+final fun com.bksd.design.tokens/com_bksd_design_tokens_Tokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_Tokens$stableprop_getter|com_bksd_design_tokens_Tokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_TypographyTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_TypographyTokens$stableprop_getter|com_bksd_design_tokens_TypographyTokens$stableprop_getter(){}[0]
 final fun com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_array$stableprop_getter(): kotlin/Int // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_array$stableprop_getter|com_bksd_design_tokens_generated_resources_Res_array$stableprop_getter(){}[0]
 final fun com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_generated_resources_Res_drawable$stableprop_getter|com_bksd_design_tokens_generated_resources_Res_drawable$stableprop_getter(){}[0]
