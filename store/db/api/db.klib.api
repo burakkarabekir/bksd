@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:db>
+final fun <#A: androidx.room3/RoomDatabase> (androidx.room3/RoomDatabase.Builder<#A>).com.bksd.store.db/withStoreDefaults(com.bksd.foundation.coroutines/DispatcherProvider): androidx.room3/RoomDatabase.Builder<#A> // com.bksd.store.db/withStoreDefaults|withStoreDefaults@androidx.room3.RoomDatabase.Builder<0:0>(com.bksd.foundation.coroutines.DispatcherProvider){0§<androidx.room3.RoomDatabase>}[0]
+final fun com.bksd.store.db/databasePath(kotlin/String): kotlin/String // com.bksd.store.db/databasePath|databasePath(kotlin.String){}[0]
+final inline fun <#A: reified androidx.room3/RoomDatabase> com.bksd.store.db/roomDatabaseBuilder(kotlin/String, noinline kotlin/Function0<#A>, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.room3/RoomDatabase.Builder<#A> // com.bksd.store.db/roomDatabaseBuilder|roomDatabaseBuilder(kotlin.String;kotlin.Function0<0:0>;com.bksd.foundation.coroutines.DispatcherProvider){0§<androidx.room3.RoomDatabase>}[0]

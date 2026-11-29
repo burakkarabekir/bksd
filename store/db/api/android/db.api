@@ -1,0 +1,4 @@
+public final class com/bksd/store/db/BuilderDefaultsKt {
+	public static final fun withStoreDefaults (Landroidx/room3/RoomDatabase$Builder;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/room3/RoomDatabase$Builder;
+}
+

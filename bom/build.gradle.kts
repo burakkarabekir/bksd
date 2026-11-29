@@ -13,6 +13,7 @@ dependencies {
         api(projects.paging)
         api(projects.pagingUi)
         api(projects.state)
+        api(projects.store.db)
         api(projects.store.prefs)
         api(projects.store.secure)
         api(projects.store.secure.testing)

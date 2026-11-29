@@ -13,10 +13,10 @@
 
 ## 3. store:db module
 
-- [ ] 3.1 Create `store/db/build.gradle.kts` (kmp.library, room, publish, ktlint, detekt, kover; api foundation + room3-runtime + sqlite-bundled), register `:store:db` in settings and `:bom`; verify `publishToMavenLocal` produces `com.bksd:bksd-store-db`
-- [ ] 3.2 Implement the common `roomDatabaseBuilder`, the Android `Context` overload and the iOS name overload with `defaultDatabaseDirectory`, per the design
-- [ ] 3.3 Device tests with a test `@Database`: round trip across rebuild, missing migration fails and keeps rows, queries on the injected dispatcher; verify `iosSimulatorArm64Test` passes and `testAndroidHostTest` still compiles and passes
-- [ ] 3.4 Run `updateLegacyAbi` for :store:db and commit the dumps with the code
+- [x] 3.1 Create `store/db/build.gradle.kts` (kmp.library, room, publish, ktlint, detekt, kover; api foundation + room3-runtime + sqlite-bundled), register `:store:db` in settings and `:bom`; verify `publishToMavenLocal` produces `com.bksd:bksd-store-db`
+- [x] 3.2 Implement the common `roomDatabaseBuilder`, the Android `Context` overload and the iOS name overload with `defaultDatabaseDirectory`, per the design
+- [x] 3.3 Device tests with a test `@Database`: round trip across rebuild, missing migration fails and keeps rows, queries on the injected dispatcher; verify `iosSimulatorArm64Test` passes and `testAndroidHostTest` still compiles and passes
+- [x] 3.4 Run `updateLegacyAbi` for :store:db and commit the dumps with the code
 
 ## 4. Cached pager
 

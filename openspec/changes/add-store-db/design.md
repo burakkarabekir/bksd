@@ -121,3 +121,9 @@ Android host tests run on the desktop JVM, where the Android build of sqlite-bun
 
 - **KSP 2.3.14 with Kotlin 2.4.20** is unproven: task 1.1 compiles a minimal Room database first. Fallback: the newest KSP that works, recorded in the catalog with the reason.
 - **KSP on KMP test source sets** under AGP's KMP library plugin: if `kspIosSimulatorArm64Test` cannot be wired, store:db's device tests move into the sample-adjacent path (a test-only database compiled in `sample/composeApp`'s test set) and the design is amended.
+
+## Apply-time refinements (store:db API)
+
+- `Room.databaseBuilder(name, factory)` is not in Room's common metadata (Android and native declare it separately), so `roomDatabaseBuilder(path, factory, dispatcherProvider)` is an `expect inline` with Android and iOS `actual`s; both apply the shared `@PublishedApi internal withStoreDefaults` (bundled driver + io context).
+- `factory` is required (`() -> T`, the generated `…Constructor::initialize`): Room's common builder demands it, and it keeps Android reflection-free too.
+- The iOS name overload would clash with the common path function (same signature), so iOS offers `databasePath(name): String` (Application Support, created if missing) instead of a builder overload and instead of a public `defaultDatabaseDirectory`. Android keeps `roomDatabaseBuilder(context, name, factory, dispatcherProvider)`.
