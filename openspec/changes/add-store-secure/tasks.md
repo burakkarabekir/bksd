@@ -27,15 +27,15 @@
 
 ## 5. Testing artifact
 
-- [ ] 5.1 Create the `:store:secure:testing` module (kmp.library, publish, ktlint, detekt, kover; `api(projects.store.secure)`), register it in `settings.gradle.kts`, add the `:bom` constraint; verify `./gradlew :store:secure:testing:publishToMavenLocal` produces `com.bksd:bksd-store-secure-testing`
-- [ ] 5.2 Implement `FakeSecureStorage` per the design (full contract, `failNextWith` affecting exactly one operation, `stored` view)
-- [ ] 5.3 Write commonTests: fake honors round-trip/missing-key/remove semantics and fails exactly the next operation with the configured fault; verify both test gates pass
-- [ ] 5.4 Run `updateLegacyAbi` for the new module and commit its dumps
+- [x] 5.1 Create the `:store:secure:testing` module (kmp.library, publish, ktlint, detekt, kover; `api(projects.store.secure)`), register it in `settings.gradle.kts`, add the `:bom` constraint; verify `./gradlew :store:secure:testing:publishToMavenLocal` produces `com.bksd:bksd-store-secure-testing`
+- [x] 5.2 Implement `FakeSecureStorage` per the design (full contract, `failNextWith` affecting exactly one operation, `stored` view)
+- [x] 5.3 Write commonTests: fake honors round-trip/missing-key/remove semantics and fails exactly the next operation with the configured fault; verify both test gates pass
+- [x] 5.4 Run `updateLegacyAbi` for the new module and commit its dumps
 
 ## 6. Documentation and integration
 
-- [ ] 6.1 Update AGENTS.md: module list gains `:store:secure` and `:store:secure:testing`, "Current state" records the module and the deferred device verification
-- [ ] 6.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 6.1 Update AGENTS.md: module list gains `:store:secure` and `:store:secure:testing`, "Current state" records the module and the deferred device verification
+- [x] 6.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

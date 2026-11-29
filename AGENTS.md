@@ -14,7 +14,9 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:foundation` is implemented (change `add-foundation`): the `Outcome`/`Fault` result model with helpers, `DispatcherProvider`, and tag-scoped `Logger` with `LogSink`s and platform console sinks (Logcat / os_log). `:foundation:testing` publishes `bksd-foundation-testing` with `TestDispatcherProvider` and `RecordingLogSink`. Connectivity is deferred to the `:network` change.
 
-`:store:prefs` is implemented (change `add-store-prefs`), published as `bksd-store-prefs`: `preferencesStore(path)` in common code plus Android (`Context` + name) and iOS (name) conveniences, one cached instance per file path, stores running on an injected `DispatcherProvider`, corruption resetting to empty preferences. DataStore 1.3.0 and okio 3.17.0 are `api` dependencies. No `-testing` artifact; tests use real stores on temp paths. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
+`:store:prefs` is implemented (change `add-store-prefs`), published as `bksd-store-prefs`: `preferencesStore(path)` in common code plus Android (`Context` + name) and iOS (name) conveniences, one cached instance per file path, stores running on an injected `DispatcherProvider`, corruption resetting to empty preferences. DataStore 1.3.0 and okio 3.17.0 are `api` dependencies. No `-testing` artifact; tests use real stores on temp paths.
+
+`:store:secure` is implemented (change `add-store-secure`), published as `bksd-store-secure`: `SecureStorage` (suspend get/put/remove, String secrets, `Outcome` + sealed `SecureStoreFault`) with named-store factories `secureStorage(...)`. Android encrypts with an AndroidKeyStore AES-GCM key and keeps ciphertext in a private SharedPreferences file; iOS uses Keychain generic passwords (data-protection keychain, AfterFirstUnlockThisDeviceOnly). The engine is common and host-tested over internal cipher seams. `bksd-store-secure-testing` ships `FakeSecureStorage`. Deferred before 0.1: real-device verification of the Keystore and Keychain adapters (the simulator test executable has no app identity, so the Keychain is unavailable there). All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
 
@@ -62,7 +64,8 @@ build-logic/              convention plugins
 :foundation               result and error model, dispatchers, logging, connectivity
 :foundation:testing       published fakes for foundation (bksd-foundation-testing)
 :store:prefs              platform DataStore factory
-:store:secure             expect/actual secure storage (Keystore, Keychain)
+:store:secure             expect-free secure storage (Keystore, Keychain)
+:store:secure:testing     published fake for secure storage (bksd-store-secure-testing)
 :store:db                 Room 3 setup helpers
 :state                    StateStore keys, DataStore persistence, Transform helpers
 :network                  Ktor client factory, auth-token provider, retry, error mapping
