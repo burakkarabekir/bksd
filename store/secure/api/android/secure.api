@@ -4,6 +4,11 @@ public abstract interface class com/bksd/store/secure/SecureStorage {
 	public abstract fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/bksd/store/secure/SecureStorage_androidKt {
+	public static final fun secureStorage (Landroid/content/Context;Ljava/lang/String;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Lcom/bksd/store/secure/SecureStorage;
+	public static synthetic fun secureStorage$default (Landroid/content/Context;Ljava/lang/String;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Lcom/bksd/store/secure/SecureStorage;
+}
+
 public abstract interface class com/bksd/store/secure/SecureStoreFault : com/bksd/foundation/Fault {
 }
 
