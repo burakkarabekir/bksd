@@ -91,5 +91,5 @@ Confirmed with Burak on 2026-11-29.
 
 ## Deferred
 
-- Real-device verification of the Android Keystore adapter - settle before: tagging 0.1
+- Real-device verification of the Android Keystore adapter and the iOS Keychain adapter (the simulator test executable has no app identity, so the Keychain reports errSecNotAvailable there; found during apply) - settle before: tagging 0.1
 - Robolectric adoption if the device pass finds gaps - settle before: a dedicated follow-up change

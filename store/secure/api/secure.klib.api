@@ -38,3 +38,5 @@ sealed interface com.bksd.store.secure/SecureStoreFault : com.bksd.foundation/Fa
         final fun toString(): kotlin/String // com.bksd.store.secure/SecureStoreFault.Unavailable.toString|toString(){}[0]
     }
 }
+
+final fun com.bksd.store.secure/secureStorage(kotlin/String, com.bksd.foundation.coroutines/DispatcherProvider = ...): com.bksd.store.secure/SecureStorage // com.bksd.store.secure/secureStorage|secureStorage(kotlin.String;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
