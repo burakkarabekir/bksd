@@ -2,14 +2,14 @@
 
 ## 1. Module scaffold
 
-- [ ] 1.1 Add catalog entries: `androidx-datastore-preferences-core` (1.3.0) and `okio`, pinned to the okio version `datastore-core-okio:1.3.0` declares in its POM; verify both resolve with `./gradlew :store:prefs:compileAndroidMain` once the module exists
-- [ ] 1.2 Create `store/prefs/build.gradle.kts` (kmp.library, publish, ktlint, detekt, kover; `api(projects.foundation)`, `api(libs.androidx.datastore.preferences.core)`, `api(libs.okio)`), register `:store:prefs` in `settings.gradle.kts`, add the `:bom` constraint; verify `./gradlew :store:prefs:publishToMavenLocal` produces `com.bksd:bksd-store-prefs`
+- [x] 1.1 Add catalog entries: `androidx-datastore-preferences-core` (1.3.0) and `okio`, pinned to the okio version `datastore-core-okio:1.3.0` declares in its POM; verify both resolve with `./gradlew :store:prefs:compileAndroidMain` once the module exists
+- [x] 1.2 Create `store/prefs/build.gradle.kts` (kmp.library, publish, ktlint, detekt, kover; `api(projects.foundation)`, `api(libs.androidx.datastore.preferences.core)`, `api(libs.okio)`), register `:store:prefs` in `settings.gradle.kts`, add the `:bom` constraint; verify `./gradlew :store:prefs:publishToMavenLocal` produces `com.bksd:bksd-store-prefs`
 
 ## 2. Common factory
 
-- [ ] 2.1 Implement the common `preferencesStore(path, dispatcherProvider)` per the design: `createWithPath`, corruption handler to empty preferences, scope on the provider's io dispatcher, path-normalized copy-on-write cache, internal test-only cache clear
-- [ ] 2.2 Write commonTests on temp paths covering: explicit-path creation, cached instance on repeated calls, distinct instances for distinct paths, fresh store serves defaults, round trip across re-creation (via the internal cache clear), corrupted bytes reset to empty preferences and writes work after, and a TestDispatcherProvider-gated read; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
-- [ ] 2.3 Run `updateLegacyAbi` and commit the new dumps with the code
+- [x] 2.1 Implement the common `preferencesStore(path, dispatcherProvider)` per the design: `createWithPath`, corruption handler to empty preferences, scope on the provider's io dispatcher, path-normalized copy-on-write cache, internal test-only cache clear
+- [x] 2.2 Write commonTests on temp paths covering: explicit-path creation, cached instance on repeated calls, distinct instances for distinct paths, fresh store serves defaults, round trip across re-creation (via the internal cache clear), corrupted bytes reset to empty preferences and writes work after, and a TestDispatcherProvider-gated read; verify `testAndroidHostTest` and `iosSimulatorArm64Test` pass
+- [x] 2.3 Run `updateLegacyAbi` and commit the new dumps with the code
 
 ## 3. Platform conveniences
 

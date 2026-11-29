@@ -100,7 +100,7 @@ Layout follows the reference repo: an included build `build-logic/` with a `conv
 | Tool | Version |
 |---|---|
 | Kotlin | 2.4.20 |
-| AGP | 9.1.1 |
+| AGP | 9.5.3 |
 | Compose Multiplatform | 1.12.1 |
 | Ktor | 3.6.1 |
 | kotlinx-coroutines / serialization | 1.11.0 / 1.13.0 |

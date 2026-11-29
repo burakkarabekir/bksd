@@ -1,0 +1,5 @@
+public final class com/bksd/store/prefs/PreferencesStoreKt {
+	public static final fun preferencesStore (Lokio/Path;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun preferencesStore$default (Lokio/Path;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+}
+

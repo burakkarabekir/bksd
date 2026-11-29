@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:prefs>
+final fun com.bksd.store.prefs/preferencesStore(okio/Path, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<androidx.datastore.preferences.core/Preferences> // com.bksd.store.prefs/preferencesStore|preferencesStore(okio.Path;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
