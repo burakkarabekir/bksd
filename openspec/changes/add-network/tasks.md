@@ -19,8 +19,8 @@
 
 ## 4. Documentation and integration
 
-- [ ] 4.1 Mark plan open item 3 settled (dummyjson.com) in docs/plan.md and update AGENTS.md "Current state" for `:network`
-- [ ] 4.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
+- [x] 4.1 Mark plan open item 3 settled (dummyjson.com) in docs/plan.md and update AGENTS.md "Current state" for `:network`
+- [x] 4.2 Run every gate from AGENTS.md plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
