@@ -45,5 +45,5 @@ description: Design tokens and UI components in bksd - the token contract, themi
 
 ## Performance
 
-- Parameters are stable types. Use immutable collections for lists in public signatures.
+- Every parameter of a restartable composable is inferred stable; `./gradlew checkComposeStability` (a gate) enforces it. Fix own types with `@Stable`/`@Immutable` at the source; use immutable collections of stable elements; wrap Compose-compiled external types (e.g. `LazyPagingItems` → `PagedItems`) in a bksd `@Stable` type; list other external types in `build-logic/convention/compose-stability.conf` only after checking their source meets the contract.
 - Don't read state that changes often high in the tree. Pass lambdas that read it where it is drawn.

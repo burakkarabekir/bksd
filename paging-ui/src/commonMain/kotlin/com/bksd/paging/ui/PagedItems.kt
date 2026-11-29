@@ -1,52 +1,52 @@
 package com.bksd.paging.ui
 
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
-import androidx.paging.LoadState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.remember
+import androidx.paging.CombinedLoadStates
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
-import com.bksd.foundation.Fault
-import com.bksd.paging.ui.generated.resources.Res
-import com.bksd.paging.ui.generated.resources.paged_append_error
-import org.jetbrains.compose.resources.stringResource
+import androidx.paging.compose.collectAsLazyPagingItems
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.flow.Flow
 
-/** Emits one lazy item per loaded entry of [items]; placeholder slots are skipped. */
-public fun <T : Any> LazyListScope.pagedItems(
-    items: LazyPagingItems<T>,
-    key: ((T) -> Any)? = null,
-    itemContent: @Composable (T) -> Unit,
+/**
+ * Paged items collected for composition. Every observable property is backed by
+ * snapshot state, so composables taking it skip and recompose correctly.
+ */
+@Stable
+public class PagedItems<T : Any> internal constructor(
+    private val delegate: LazyPagingItems<T>,
 ) {
-    items(
-        count = items.itemCount,
-        key = key?.let { keyOf -> { index -> items.peek(index)?.let(keyOf) ?: index } },
-    ) { index ->
-        items[index]?.let { item -> itemContent(item) }
+    /** The number of items currently loaded. */
+    public val itemCount: Int get() = delegate.itemCount
+
+    /** The current load states of the refresh, prepend and append loads. */
+    public val loadState: CombinedLoadStates get() = delegate.loadState
+
+    /** Returns the item at [index], triggering loads near the edges; null for a placeholder. */
+    public operator fun get(index: Int): T? = delegate[index]
+
+    /** Returns the item at [index] without triggering loads; null for a placeholder. */
+    public fun peek(index: Int): T? = delegate.peek(index)
+
+    /** Reloads the data from the start. */
+    public fun refresh() {
+        delegate.refresh()
+    }
+
+    /** Retries the last failed load. */
+    public fun retry() {
+        delegate.retry()
     }
 }
 
-/**
- * Emits the append footer for [items]: an inline loading row while the next page loads,
- * an inline retry row when it failed, nothing otherwise. [errorMessage] maps the failure's
- * fault to wording; null falls back to the library resource.
- */
-public fun LazyListScope.appendStateItem(
-    items: LazyPagingItems<*>,
-    errorMessage: ((Fault?) -> String?)? = null,
-) {
-    when (val append = items.loadState.append) {
-        is LoadState.Loading -> {
-            item(key = APPEND_LOADING_TAG) { AppendLoadingRow() }
-        }
-
-        is LoadState.Error -> {
-            item(key = "paging_append_error") {
-                AppendErrorRow(
-                    message =
-                        errorMessage?.invoke(append.faultOrNull()) ?: stringResource(Res.string.paged_append_error),
-                    onRetry = items::retry,
-                )
-            }
-        }
-
-        is LoadState.NotLoading -> {}
-    }
+/** Collects this flow into [PagedItems] for the current composition. */
+@Composable
+public fun <T : Any> Flow<PagingData<T>>.collectAsPagedItems(
+    context: CoroutineContext = EmptyCoroutineContext,
+): PagedItems<T> {
+    val lazyItems = collectAsLazyPagingItems(context)
+    return remember(lazyItems) { PagedItems(lazyItems) }
 }

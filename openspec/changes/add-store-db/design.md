@@ -63,15 +63,12 @@ No destructive fallback call anywhere (D4). KDoc on the builder says: build once
 
 ## Compose stability (D9)
 
-- `build-logic/convention/compose-stability.conf` (one fully-qualified class per line, each with a reason in the change log, never in the file):
-  ```
-  androidx.paging.compose.LazyPagingItems
-  ```
-- `CmpLibraryConventionPlugin` and `CmpApplicationConventionPlugin` configure `composeCompiler`: `stabilityConfigurationFiles.add(<root>/build-logic/convention/compose-stability.conf)`, `reportsDestination` and `metricsDestination` = `build/compose_reports`. Reports are written on every compile; the cost is a few small text files.
-- `checkComposeStability` (registered by both cmp conventions, `group = "verification"`): depends on `compileAndroidMain`, reads `build/compose_reports/*-composables.txt`, and fails listing `Composable(param: Type)` for every parameter line whose first token is not `stable` (lines marked `unused` are skipped). `compileAndroidMain` suffices: stability inference is common-code analysis, identical per target. The root project gets an aggregate `checkComposeStability` via the task name, so `./gradlew checkComposeStability` runs it everywhere.
-- `SnackbarHostState` gains `@Stable`; no other API change.
-- `PagedColumn` KDoc notes that apps writing their own composables with a `LazyPagingItems` parameter add `androidx.paging.compose.LazyPagingItems` to their own Compose stability configuration.
-- AGENTS.md: the gate list gains `checkComposeStability`; the Compose conventions gain the rule "every composable parameter is inferred stable; fix own types at the source, external types only via `compose-stability.conf` after checking the contract". The `bksd-components` skill's "Parameters are stable types" line points at the gate.
+- `build-logic/convention/compose-stability.conf`: shared Compose stability configuration, initially empty. Only for external classes not compiled by the Compose compiler (those with runtime-inferred stability ignore it — see D9 evidence).
+- `configureComposeStability()` (used by `cmp.library`, hence `cmp.application`, and by `compose.runtime`) sets `stabilityConfigurationFiles` and writes `reportsDestination`/`metricsDestination` to `build/compose_reports`.
+- `checkComposeStability` (`group = "verification"`) depends on `compileAndroidMain` and reads `*-composables.txt`. It checks **restartable** composables only (value-returning composables such as `collectAsPagedItems` are never skipped, so their parameter stability is moot) and fails listing `Composable(param: Type)` for every parameter whose first token is not `stable` (`unused` lines skipped). When the task is requested, `compileAndroidMain` runs non-incrementally into a cleared reports directory: incremental compiles leave stale or partial reports, which would make the gate lie. Running `./gradlew checkComposeStability` covers every Compose module.
+- `SnackbarHostState` gains `@Stable`.
+- `:paging-ui` gains `@Stable class PagedItems<T : Any>` (internal constructor over `LazyPagingItems`; `itemCount`, `loadState`, `get`, `peek`, `refresh`, `retry`) and `Flow<PagingData<T>>.collectAsPagedItems(context)`. `PagedColumn`, `pagedItems`, `appendStateItem` take `PagedItems`; paging-compose moves from `api` to `implementation`.
+- AGENTS.md: the gate list gains `checkComposeStability`; the Compose rules gain "every restartable composable's parameters are inferred stable; fix own types at the source; Compose-compiled external types get a bksd `@Stable` wrapper; other external types go in `compose-stability.conf` after checking the contract". The `bksd-components` skill's stable-parameters line points at the gate.
 
 ## `cachedOffsetPager` in `:paging`
 

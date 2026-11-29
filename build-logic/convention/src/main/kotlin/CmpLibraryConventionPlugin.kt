@@ -1,4 +1,5 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import com.bksd.convention.configureComposeStability
 import com.bksd.convention.library
 import com.bksd.convention.libs
 import com.bksd.convention.plugin
@@ -16,6 +17,8 @@ class CmpLibraryConventionPlugin : Plugin<Project> {
                 apply("org.jetbrains.kotlin.plugin.compose")
                 apply("org.jetbrains.compose")
             }
+
+            configureComposeStability()
 
             extensions.configure<KotlinMultiplatformExtension> {
                 extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {

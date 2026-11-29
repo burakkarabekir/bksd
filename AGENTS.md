@@ -139,6 +139,7 @@ Don't create a new module without asking.
 - `design-tokens` defines the token contract and a theme mechanism. An app supplies its own theme.
 - `components` reads only tokens: no hardcoded colors, sizes or durations, and no Material theme lookups.
 - The sample app ships two throwaway themes to prove theming works.
+- Every parameter of every restartable composable is inferred stable (gate: `checkComposeStability`). Own types get `@Stable`/`@Immutable` at the source; Compose-compiled external types get a bksd `@Stable` wrapper (the stability config cannot override their runtime-inferred stability); other external types go in `build-logic/convention/compose-stability.conf` after checking their source meets the contract. Decided in add-store-db D9.
 
 ### Scope
 
@@ -170,6 +171,7 @@ Don't create a new module without asking.
 | `./gradlew :sample:composeApp:linkDebugFrameworkIosSimulatorArm64` | Link the sample iOS framework |
 | `./gradlew publishToMavenLocal` | Publish every SDK module to Maven local |
 | `./gradlew checkLegacyAbi` | Check the current ABI against the committed dumps. A gate. |
+| `./gradlew checkComposeStability` | Fail when a restartable composable has a parameter the Compose compiler does not infer stable (full, non-incremental compile). A gate. |
 | `./gradlew updateLegacyAbi` | Regenerate the committed ABI dumps after an intended API change |
 | `./gradlew ktlintCheck` / `ktlintFormat` | Check or fix formatting. Not a gate. |
 | `./gradlew detekt` | Static analysis. Not a gate. |
@@ -178,7 +180,7 @@ Don't create a new module without asking.
 
 The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api` for iOS, `android/<name>.api` for Android). `checkLegacyAbi` and `updateLegacyAbi` delegate to `checkKotlinAbi` and `updateKotlinAbi`; both spellings work.
 
-**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link and the ABI check must all pass before a commit.
+**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check and `checkComposeStability` must all pass before a commit.
 
 ---
 

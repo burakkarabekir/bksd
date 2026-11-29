@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.swipeDown
-import androidx.paging.compose.collectAsLazyPagingItems
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isSameInstanceAs
@@ -50,7 +49,7 @@ class PagedColumnUiTest {
         fetch: suspend (offset: Int, limit: Int) -> Outcome<OffsetPage<String>, Fault>,
     ) {
         setContent {
-            val items = remember { offsetPager(pageSize = 2, fetch = fetch) }.collectAsLazyPagingItems()
+            val items = remember { offsetPager(pageSize = 2, fetch = fetch) }.collectAsPagedItems()
             PagedColumn(
                 items = items,
                 modifier = Modifier.fillMaxSize().testTag("paged"),
@@ -145,7 +144,7 @@ class PagedColumnUiTest {
                         offsetPager(pageSize = 2) { offset, limit ->
                             if (offset == 0) Outcome.Success(OffsetPage(rows(offset, limit))) else awaitCancellation()
                         }
-                    }.collectAsLazyPagingItems()
+                    }.collectAsPagedItems()
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
                     pagedItems(items = items) { row -> ListItem(headline = row) }
                     appendStateItem(items = items)

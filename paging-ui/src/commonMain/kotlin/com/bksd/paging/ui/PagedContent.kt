@@ -15,8 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.PagingData
-import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.collectAsLazyPagingItems
 import com.bksd.components.EmptyView
 import com.bksd.components.ErrorView
 import com.bksd.components.ListItem
@@ -32,7 +30,7 @@ internal const val REFRESH_LOADING_TAG = "paging_refresh_loading"
 
 @Composable
 internal fun <T : Any> PagedContent(
-    items: LazyPagingItems<T>,
+    items: PagedItems<T>,
     state: LazyListState,
     contentPadding: PaddingValues,
     verticalArrangement: Arrangement.Vertical,
@@ -85,7 +83,7 @@ internal fun <T : Any> PagedContent(
 @Composable
 private fun PagedContentPreview() {
     PagedContent(
-        items = flowOf(PagingData.from(List(6) { "Row ${it + 1}" })).collectAsLazyPagingItems(),
+        items = flowOf(PagingData.from(List(6) { "Row ${it + 1}" })).collectAsPagedItems(),
         state = rememberLazyListState(),
         contentPadding = PaddingValues(0.dp),
         verticalArrangement = Arrangement.Top,

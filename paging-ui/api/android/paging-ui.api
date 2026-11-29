@@ -10,20 +10,34 @@ public final class com/bksd/paging/ui/ComposableSingletons$PagedContentKt {
 	public final fun getLambda$-152541292$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
 }
 
-public final class com/bksd/paging/ui/ComposableSingletons$PagedItemsKt {
-	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedItemsKt;
+public final class com/bksd/paging/ui/ComposableSingletons$PagedListScopeKt {
+	public static final field INSTANCE Lcom/bksd/paging/ui/ComposableSingletons$PagedListScopeKt;
 	public fun <init> ()V
-	public final fun getLambda$1674234634$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1625538667$com_bksd_paging_ui ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/bksd/paging/ui/PagedColumnKt {
-	public static final fun PagedColumn (Landroidx/paging/compose/LazyPagingItems;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PagedColumn (Lcom/bksd/paging/ui/PagedItems;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/layout/Arrangement$Vertical;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/paging/ui/PagedItems {
+	public static final field $stable I
+	public final fun get (I)Ljava/lang/Object;
+	public final fun getItemCount ()I
+	public final fun getLoadState ()Landroidx/paging/CombinedLoadStates;
+	public final fun peek (I)Ljava/lang/Object;
+	public final fun refresh ()V
+	public final fun retry ()V
 }
 
 public final class com/bksd/paging/ui/PagedItemsKt {
-	public static final fun appendStateItem (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;)V
-	public static synthetic fun appendStateItem$default (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
-	public static final fun pagedItems (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
-	public static synthetic fun pagedItems$default (Landroidx/compose/foundation/lazy/LazyListScope;Landroidx/paging/compose/LazyPagingItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static final fun collectAsPagedItems (Lkotlinx/coroutines/flow/Flow;Lkotlin/coroutines/CoroutineContext;Landroidx/compose/runtime/Composer;II)Lcom/bksd/paging/ui/PagedItems;
+}
+
+public final class com/bksd/paging/ui/PagedListScopeKt {
+	public static final fun appendStateItem (Landroidx/compose/foundation/lazy/LazyListScope;Lcom/bksd/paging/ui/PagedItems;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun appendStateItem$default (Landroidx/compose/foundation/lazy/LazyListScope;Lcom/bksd/paging/ui/PagedItems;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun pagedItems (Landroidx/compose/foundation/lazy/LazyListScope;Lcom/bksd/paging/ui/PagedItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun pagedItems$default (Landroidx/compose/foundation/lazy/LazyListScope;Lcom/bksd/paging/ui/PagedItems;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
 }
 

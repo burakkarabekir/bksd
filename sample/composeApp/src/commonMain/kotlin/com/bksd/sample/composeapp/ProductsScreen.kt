@@ -5,8 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.paging.PagingData
-import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.collectAsLazyPagingItems
 import com.bksd.components.Button
 import com.bksd.components.ButtonStyle
 import com.bksd.components.ListItem
@@ -14,11 +12,13 @@ import com.bksd.components.Screen
 import com.bksd.components.TopBar
 import com.bksd.network.NetworkFault
 import com.bksd.paging.ui.PagedColumn
+import com.bksd.paging.ui.PagedItems
+import com.bksd.paging.ui.collectAsPagedItems
 import kotlinx.coroutines.flow.flowOf
 
 @Composable
 internal fun ProductsScreen(
-    products: LazyPagingItems<Product>,
+    products: PagedItems<Product>,
     onBack: () -> Unit,
 ) {
     Screen(
@@ -50,6 +50,6 @@ private fun ProductsScreenPreview() {
             PagingData.from(
                 List(5) { Product(id = it, title = "Product ${it + 1}", description = "A sample product") },
             ),
-        ).collectAsLazyPagingItems()
+        ).collectAsPagedItems()
     ProductsScreen(products = products, onBack = {})
 }

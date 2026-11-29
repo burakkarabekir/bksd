@@ -11,8 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.PagingData
-import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.collectAsLazyPagingItems
 import com.bksd.components.ListItem
 import com.bksd.components.PullToRefreshBox
 import com.bksd.foundation.Fault
@@ -26,7 +24,7 @@ import kotlinx.coroutines.flow.flowOf
  */
 @Composable
 public fun <T : Any> PagedColumn(
-    items: LazyPagingItems<T>,
+    items: PagedItems<T>,
     modifier: Modifier = Modifier,
     refreshable: Boolean = false,
     state: LazyListState = rememberLazyListState(),
@@ -63,6 +61,6 @@ public fun <T : Any> PagedColumn(
 @Preview
 @Composable
 private fun PagedColumnPreview() {
-    val items = flowOf(PagingData.from(List(12) { "Row ${it + 1}" })).collectAsLazyPagingItems()
+    val items = flowOf(PagingData.from(List(12) { "Row ${it + 1}" })).collectAsPagedItems()
     PagedColumn(items = items) { row -> ListItem(headline = row) }
 }

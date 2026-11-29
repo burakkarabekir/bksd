@@ -2,9 +2,9 @@
 
 ## 1. Compose stability
 
-- [ ] 1.1 Add `compose-stability.conf` (LazyPagingItems), configure stability config + always-on reports in both cmp conventions, mark `SnackbarHostState` `@Stable`
-- [ ] 1.2 Register `checkComposeStability` in both cmp conventions; prove it fails on a throwaway unstable parameter (naming composable and parameter), remove the throwaway, then pass it on every cmp module
-- [ ] 1.3 Update the components and paging-ui ABI dumps if the annotation changes them; add the gate and rule to AGENTS.md and point the bksd-components skill at it
+- [x] 1.1 Add `compose-stability.conf`, configure stability config + always-on reports in the cmp.library and compose.runtime conventions, mark `SnackbarHostState` `@Stable`, introduce `PagedItems` + `collectAsPagedItems` (paging-compose to implementation)
+- [x] 1.2 Register `checkComposeStability` in both cmp conventions; prove it fails on a throwaway unstable parameter (naming composable and parameter), remove the throwaway, then pass it on every cmp module
+- [x] 1.3 Update the components and paging-ui ABI dumps; add the gate and rule to AGENTS.md and point the bksd-components skill at it
 
 ## 2. Room toolchain
 

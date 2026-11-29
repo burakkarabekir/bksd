@@ -11,7 +11,7 @@ kotlin {
         commonMain.dependencies {
             api(projects.paging)
             api(projects.components)
-            api(libs.androidx.paging.compose)
+            implementation(libs.androidx.paging.compose)
         }
         commonTest.dependencies {
             implementation(libs.compose.uiTest)

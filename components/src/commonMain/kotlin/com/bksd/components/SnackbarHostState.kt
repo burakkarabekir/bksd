@@ -1,5 +1,6 @@
 package com.bksd.components
 
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,6 +16,7 @@ internal class SnackbarMessage(
  * Shows one snackbar message at a time; a new message replaces the current
  * one. Use from the composition's thread.
  */
+@Stable
 public class SnackbarHostState {
     private var counter: Long = 0
 
