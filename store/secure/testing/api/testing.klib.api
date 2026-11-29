@@ -1,0 +1,19 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:testing>
+final class com.bksd.store.secure.testing/FakeSecureStorage : com.bksd.store.secure/SecureStorage { // com.bksd.store.secure.testing/FakeSecureStorage|null[0]
+    constructor <init>() // com.bksd.store.secure.testing/FakeSecureStorage.<init>|<init>(){}[0]
+
+    final val stored // com.bksd.store.secure.testing/FakeSecureStorage.stored|{}stored[0]
+        final fun <get-stored>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.bksd.store.secure.testing/FakeSecureStorage.stored.<get-stored>|<get-stored>(){}[0]
+
+    final fun failNextWith(com.bksd.store.secure/SecureStoreFault) // com.bksd.store.secure.testing/FakeSecureStorage.failNextWith|failNextWith(com.bksd.store.secure.SecureStoreFault){}[0]
+    final suspend fun get(kotlin/String): com.bksd.foundation/Outcome<kotlin/String?, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure.testing/FakeSecureStorage.get|get(kotlin.String){}[0]
+    final suspend fun put(kotlin/String, kotlin/String): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure.testing/FakeSecureStorage.put|put(kotlin.String;kotlin.String){}[0]
+    final suspend fun remove(kotlin/String): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.store.secure/SecureStoreFault> // com.bksd.store.secure.testing/FakeSecureStorage.remove|remove(kotlin.String){}[0]
+}

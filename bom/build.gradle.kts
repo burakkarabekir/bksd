@@ -9,6 +9,7 @@ dependencies {
         api(projects.foundation.testing)
         api(projects.store.prefs)
         api(projects.store.secure)
+        api(projects.store.secure.testing)
     }
 }
 

@@ -37,6 +37,7 @@ include(":foundation")
 include(":foundation:testing")
 include(":store:prefs")
 include(":store:secure")
+include(":store:secure:testing")
 
 include(":sample:composeApp")
 include(":sample:androidApp")
