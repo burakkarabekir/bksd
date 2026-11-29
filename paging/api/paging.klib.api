@@ -1,0 +1,30 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:paging>
+final class <#A: kotlin/Any?> com.bksd.paging/CursorPage { // com.bksd.paging/CursorPage|null[0]
+    constructor <init>(kotlin.collections/List<#A>, kotlin/String?) // com.bksd.paging/CursorPage.<init>|<init>(kotlin.collections.List<1:0>;kotlin.String?){}[0]
+
+    final val items // com.bksd.paging/CursorPage.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<#A> // com.bksd.paging/CursorPage.items.<get-items>|<get-items>(){}[0]
+    final val nextCursor // com.bksd.paging/CursorPage.nextCursor|{}nextCursor[0]
+        final fun <get-nextCursor>(): kotlin/String? // com.bksd.paging/CursorPage.nextCursor.<get-nextCursor>|<get-nextCursor>(){}[0]
+}
+
+final class <#A: kotlin/Any?> com.bksd.paging/OffsetPage { // com.bksd.paging/OffsetPage|null[0]
+    constructor <init>(kotlin.collections/List<#A>, kotlin/Int? = ...) // com.bksd.paging/OffsetPage.<init>|<init>(kotlin.collections.List<1:0>;kotlin.Int?){}[0]
+
+    final val items // com.bksd.paging/OffsetPage.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<#A> // com.bksd.paging/OffsetPage.items.<get-items>|<get-items>(){}[0]
+    final val total // com.bksd.paging/OffsetPage.total|{}total[0]
+        final fun <get-total>(): kotlin/Int? // com.bksd.paging/OffsetPage.total.<get-total>|<get-total>(){}[0]
+}
+
+final fun <#A: kotlin/Any> com.bksd.paging/cursorPager(kotlin/Int, kotlin.coroutines/SuspendFunction1<kotlin/String?, com.bksd.foundation/Outcome<com.bksd.paging/CursorPage<#A>, com.bksd.foundation/Fault>>): kotlinx.coroutines.flow/Flow<androidx.paging/PagingData<#A>> // com.bksd.paging/cursorPager|cursorPager(kotlin.Int;kotlin.coroutines.SuspendFunction1<kotlin.String?,com.bksd.foundation.Outcome<com.bksd.paging.CursorPage<0:0>,com.bksd.foundation.Fault>>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.bksd.paging/cursorPagingSource(kotlin.coroutines/SuspendFunction1<kotlin/String?, com.bksd.foundation/Outcome<com.bksd.paging/CursorPage<#A>, com.bksd.foundation/Fault>>): androidx.paging/PagingSource<kotlin/String, #A> // com.bksd.paging/cursorPagingSource|cursorPagingSource(kotlin.coroutines.SuspendFunction1<kotlin.String?,com.bksd.foundation.Outcome<com.bksd.paging.CursorPage<0:0>,com.bksd.foundation.Fault>>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.bksd.paging/offsetPager(kotlin/Int, kotlin.coroutines/SuspendFunction2<kotlin/Int, kotlin/Int, com.bksd.foundation/Outcome<com.bksd.paging/OffsetPage<#A>, com.bksd.foundation/Fault>>): kotlinx.coroutines.flow/Flow<androidx.paging/PagingData<#A>> // com.bksd.paging/offsetPager|offsetPager(kotlin.Int;kotlin.coroutines.SuspendFunction2<kotlin.Int,kotlin.Int,com.bksd.foundation.Outcome<com.bksd.paging.OffsetPage<0:0>,com.bksd.foundation.Fault>>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.bksd.paging/offsetPagingSource(kotlin.coroutines/SuspendFunction2<kotlin/Int, kotlin/Int, com.bksd.foundation/Outcome<com.bksd.paging/OffsetPage<#A>, com.bksd.foundation/Fault>>): androidx.paging/PagingSource<kotlin/Int, #A> // com.bksd.paging/offsetPagingSource|offsetPagingSource(kotlin.coroutines.SuspendFunction2<kotlin.Int,kotlin.Int,com.bksd.foundation.Outcome<com.bksd.paging.OffsetPage<0:0>,com.bksd.foundation.Fault>>){0§<kotlin.Any>}[0]

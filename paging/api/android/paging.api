@@ -1,0 +1,26 @@
+public final class com/bksd/paging/CursorPage {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun getItems ()Ljava/util/List;
+	public final fun getNextCursor ()Ljava/lang/String;
+}
+
+public final class com/bksd/paging/CursorPagingSourceKt {
+	public static final fun cursorPagingSource (Lkotlin/jvm/functions/Function2;)Landroidx/paging/PagingSource;
+}
+
+public final class com/bksd/paging/OffsetPage {
+	public fun <init> (Ljava/util/List;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getItems ()Ljava/util/List;
+	public final fun getTotal ()Ljava/lang/Integer;
+}
+
+public final class com/bksd/paging/OffsetPagingSourceKt {
+	public static final fun offsetPagingSource (Lkotlin/jvm/functions/Function3;)Landroidx/paging/PagingSource;
+}
+
+public final class com/bksd/paging/PagersKt {
+	public static final fun cursorPager (ILkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun offsetPager (ILkotlin/jvm/functions/Function3;)Lkotlinx/coroutines/flow/Flow;
+}
+

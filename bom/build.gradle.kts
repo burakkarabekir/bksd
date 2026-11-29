@@ -10,6 +10,7 @@ dependencies {
         api(projects.foundation)
         api(projects.foundation.testing)
         api(projects.network)
+        api(projects.paging)
         api(projects.state)
         api(projects.store.prefs)
         api(projects.store.secure)
