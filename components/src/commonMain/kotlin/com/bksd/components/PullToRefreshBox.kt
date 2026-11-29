@@ -75,18 +75,17 @@ public fun PullToRefreshBox(
     }
     Box(modifier = modifier.clipToBounds().nestedScroll(connection)) {
         content()
-        val indicatorOffset =
-            with(density) {
-                (pull.value - IndicatorSize.toPx()).roundToInt()
-            }
-        PullIndicator(
-            progress = pull.value / thresholdPx,
-            refreshing = refreshing,
-            modifier =
-                Modifier
-                    .align(Alignment.TopCenter)
-                    .offset { IntOffset(x = 0, y = indicatorOffset) },
-        )
+        if (refreshing || pull.value > 0f) {
+            val indicatorSizePx = with(density) { IndicatorSize.toPx() }
+            PullIndicator(
+                progress = pull.value / thresholdPx,
+                refreshing = refreshing,
+                modifier =
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .offset { IntOffset(x = 0, y = (pull.value - indicatorSizePx).roundToInt()) },
+            )
+        }
     }
 }
 
