@@ -28,6 +28,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:paging` is implemented (change `add-paging`), published as `bksd-paging`: `offsetPagingSource`/`cursorPagingSource` over `OffsetPage(items, total?)` and `CursorPage(items, nextCursor?)`, plus one-call `offsetPager`/`cursorPager` returning `Flow<PagingData<T>>` (placeholders off, prefetch = pageSize). Fetch callbacks return `Outcome<_, Fault>`; failures surface as `LoadResult.Error(FaultException(fault))` via the new `FaultException` bridge in `:foundation` (additive). androidx paging-common 3.5.3 is `api` (bumped from the plan's 3.5.0 per its own check-for-newer note).
 
+`:paging-ui` is implemented (change `add-paging-ui`), published as `bksd-paging-ui` — **M3's paging half is done**: `PagedColumn(items, …)` owns the LazyColumn and switches full-screen Loading/Error(retry)/Empty views while nothing is loaded, then renders items with an inline append footer (loading row, or a retry row that never replaces loaded items); `refreshable = true` wraps it in pull-to-refresh. `LazyListScope.pagedItems`/`appendStateItem` serve custom lists. Wording comes from paging-ui's own overridable resources plus an optional `(Fault?) -> String?` mapper over the unwrapped `FaultException` fault. paging-compose 3.5.3, `:paging` and `:components` are `api`. `:components` gained the generic `PullToRefreshBox` (nested-scroll, token-styled, no Material). Verifying the sample on an emulator exposed a `:paging` offset-key bug (refresh from the top restarted at offset 40 and prepends skipped items); fixed so offset windows stay contiguous. The sample catalog opens a live dummyjson product list (ProductsRoot/ProductsScreen) proving M3's acceptance on Android: loading, append paging, offline error with retry, and pull-to-refresh. Compose resources keep `\'` literally — use a bare apostrophe. Pre-existing sample issue, not yet fixed: the TopBar draws under the status bar (no window insets).
+
 The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
@@ -43,7 +45,7 @@ The plan now carries three more core modules (added 2026-11-29): `:permissions`,
 | Navigation | Navigation 3 (`NavKey`, `NavBackStack`, `NavDisplay`), wrapped by the `navigation` modules |
 | Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
 | Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
-| Paging | AndroidX Paging (multiplatform `paging-common`) |
+| Paging | AndroidX Paging (multiplatform `paging-common`, `paging-compose` in `paging-ui`) |
 | DI | Metro (compiler-plugin DI), SDK-wide, applied from the first change that assembles an object graph (version pinned then). SDK public APIs stay constructor-injectable and expose no DI types. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
 | Lint / format | ktlint and detekt through convention plugins. On demand, not part of `check`. |
@@ -82,7 +84,7 @@ build-logic/              convention plugins
 :state                    StateStore keys, DataStore persistence, Transform helpers
 :network                  Ktor client factory, auth-token provider, retry, error mapping
 :paging                   paging source factories
-:paging-ui                load-state rows and list helpers
+:paging-ui                PagedColumn, load-state rows and list helpers
 :design-tokens            color roles, type scale, spacing, shape, motion, theme
 :components               token-only UI components
 :navigation               Route, Navigator, root trees, deep links, guards, typed results
@@ -184,7 +186,7 @@ The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api
 
 - Every change after M0 goes through OpenSpec with the `careful-planning` schema: decisions → proposal → specs → design → tasks.
 - `decisions.md` is written only by the `careful-planning` skill, after the user confirms the interview summary.
-- One capability per SDK module: `build-logic`, `foundation`, `store`, `state`, `network`, `paging`, `design-tokens`, `components`, `navigation`.
+- One capability per SDK module: `build-logic`, `foundation`, `store`, `state`, `network`, `paging`, `paging-ui`, `design-tokens`, `components`, `navigation`.
 - Archiving the change is part of done.
 
 ---

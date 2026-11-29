@@ -88,8 +88,8 @@ Catalog gains a "Paged list" entry: dummyjson `/products` via `:network` `httpCl
 
 ## Testing
 
-- `:components` (Android UI test, `*UiTest` excluded from host tests): PullToRefreshBox threshold fires once / short pull cancels — driven by `performTouchInput` swipes on a scrollable child.
-- `:paging-ui` commonTest + Android UI test: state switching (loading/error/empty/list) using `collectAsLazyPagingItems` over controlled `PagingData` flows; append rows via a fake PagingSource that fails the second page; fault-mapper receives the exact fault.
+- `:components` (common `*UiTest`, run on the iOS-simulator gate; host tests exclude `*UiTest`): PullToRefreshBox threshold fires once / short pull cancels — driven by `performTouchInput` swipes on a scrollable child.
+- `:paging-ui` common `*UiTest` on the iOS-simulator gate: state switching (loading/error/empty/list) using `collectAsLazyPagingItems` over controlled `PagingData` flows; append rows via a fake PagingSource that fails the second page; fault-mapper receives the exact fault.
 - ABI dumps for `:components` and `:paging-ui` via `updateLegacyAbi`.
 
 ## Apply-time fix: offset source keys (:paging)
