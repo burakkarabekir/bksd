@@ -1,0 +1,96 @@
+# components Specification
+
+## Purpose
+
+The token-only UI kit for bksd apps: controls, containers, feedback views, a snackbar, and screen templates, all styled exclusively by the design-tokens contract and accessible by default.
+
+## Requirements
+
+### Requirement: Components read only tokens
+Every component SHALL derive its colors, typography, spacing, shapes and animation timing from the provided theme's tokens. No hardcoded colors, sizes a token covers, or transition durations, and no Material theme lookups.
+
+#### Scenario: Theme swap restyles components
+- **WHEN** the provided theme changes above a composed component
+- **THEN** the component renders with the new theme's token values
+
+### Requirement: Button states
+The button SHALL render Primary, Secondary and Ghost styles from tokens, support enabled and loading as parameters, ignore clicks while disabled or loading, and show a progress indicator in place of its label while loading.
+
+#### Scenario: Loading blocks clicks
+- **WHEN** a button is loading and clicked
+- **THEN** the click callback is not invoked and a progress indicator is shown
+
+#### Scenario: Disabled blocks clicks
+- **WHEN** a button is disabled and clicked
+- **THEN** the click callback is not invoked
+
+### Requirement: Text field states
+The text field SHALL support a label, placeholder, error text and password masking as parameters, with hoisted value/onValueChange state. When error text is present it is announced with the field and rendered with the error tokens.
+
+#### Scenario: Error is shown with error tokens
+- **WHEN** a text field has error text
+- **THEN** the error text renders using the error color role and is associated with the field
+
+#### Scenario: Password masking
+- **WHEN** a text field is in password mode
+- **THEN** typed characters render masked
+
+### Requirement: Selection controls
+The segmented control SHALL render two or more options with exactly one selected, invoking a callback with the chosen option; the settings row SHALL render a title with optional supporting text and a trailing slot, clickable as one 48dp-minimum target.
+
+#### Scenario: Segmented selection
+- **WHEN** an unselected segment is clicked
+- **THEN** the selection callback is invoked with that option
+
+### Requirement: List item
+The list item SHALL render headline and optional supporting text with optional leading and trailing slots, as a single clickable row.
+
+#### Scenario: Row click
+- **WHEN** the row is clicked
+- **THEN** the click callback is invoked once
+
+### Requirement: Containers
+The card SHALL clip and style its content by shape and surface tokens; the top bar SHALL render a title with optional navigation and action slots; the screen scaffold SHALL place a top bar, content and a snackbar host; the sheet surface SHALL render a token-styled sheet visual (hosting and gestures arrive with navigation-ui); the alert dialog SHALL render title, message and confirm/optional-dismiss actions over a scrim and report dismiss requests.
+
+#### Scenario: Dialog confirm
+- **WHEN** the alert dialog's confirm action is clicked
+- **THEN** the confirm callback is invoked
+
+### Requirement: Feedback views
+LoadingView SHALL render an indeterminate indicator; EmptyView, ErrorView and SuccessView SHALL each render a title with optional description and optional action, styled by their semantic token roles, as distinct composables.
+
+#### Scenario: Error retry
+- **WHEN** ErrorView has an action and it is clicked
+- **THEN** the action callback is invoked
+
+### Requirement: Snackbar host
+The snackbar host SHALL show one message at a time with an optional action, dismissing automatically after a configurable duration (default 4 seconds) or when the action is invoked. A new message replaces the current one.
+
+#### Scenario: Action dismisses
+- **WHEN** the snackbar's action is clicked
+- **THEN** the action callback is invoked and the snackbar is dismissed
+
+### Requirement: Screen templates
+SplashScreen SHALL render logo and title slots with no timing logic. OnboardingScreen SHALL page through supplied pages with an indicator and skip/next/done callbacks, done firing on the last page. ConsentScreen SHALL page through consent sections and enable accept only after every page has been visited, with accept and decline callbacks.
+
+#### Scenario: Onboarding completes
+- **WHEN** the user advances past the last onboarding page
+- **THEN** the done callback is invoked
+
+#### Scenario: Consent gates accept
+- **WHEN** the consent screen opens with multiple pages
+- **THEN** accept stays disabled until every page has been visited, then enables
+
+### Requirement: Library strings are overridable resources
+Strings the library itself shows (retry, skip, next, done, accept, decline, close) SHALL come from the module's Compose Multiplatform resources and be overridable through parameters. Components never hardcode user-facing text.
+
+#### Scenario: Overriding a default label
+- **WHEN** a caller passes a custom action label
+- **THEN** the custom label renders instead of the resource default
+
+### Requirement: Accessible by default
+Interactive components SHALL have at least 48dp touch targets and expose a label or content description to accessibility services; state is never conveyed by color alone; system font scale is respected.
+
+#### Scenario: Touch target floor
+- **WHEN** any interactive component is measured
+- **THEN** its touch target is at least 48x48 dp
