@@ -13,11 +13,11 @@
 
 ## 3. Containers and feedback
 
-- [ ] 3.1 Implement Card, TopBar, Screen scaffold, SheetSurface and AlertDialog per the design, previews in-file
-- [ ] 3.2 Implement LoadingView, EmptyView, ErrorView, SuccessView over a shared internal message layout, and Snackbar + SnackbarHostState + SnackbarHost with motion-token animations
-- [ ] 3.3 Add the module's string resources (retry, skip, next, done, accept, decline, close) and wire the nullable label defaults
-- [ ] 3.4 Write UiTests: dialog confirm/dismiss, error-view action, snackbar show/replace/action-dismiss and auto-dismiss, scaffold slot placement; verify `iosSimulatorArm64Test` passes
-- [ ] 3.5 Run `updateLegacyAbi` and commit the dumps with the code
+- [x] 3.1 Implement Card, TopBar, Screen scaffold, SheetSurface and AlertDialog per the design, previews in-file
+- [x] 3.2 Implement LoadingView, EmptyView, ErrorView, SuccessView over a shared internal message layout, and Snackbar + SnackbarHostState + SnackbarHost with motion-token animations
+- [x] 3.3 Add the module's string resources (retry, skip, next, done, accept, decline, close) and wire the nullable label defaults
+- [x] 3.4 Write UiTests: dialog confirm/dismiss, error-view action, snackbar show/replace/action-dismiss and auto-dismiss, scaffold slot placement; verify `iosSimulatorArm64Test` passes
+- [x] 3.5 Run `updateLegacyAbi` and commit the dumps with the code
 
 ## 4. Templates
 

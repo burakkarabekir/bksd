@@ -1,0 +1,8 @@
+<resources>
+    <string name="retry">Retry</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="done">Done</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+</resources>
