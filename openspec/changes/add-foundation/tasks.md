@@ -31,8 +31,8 @@
 
 ## 5. Documentation and integration
 
-- [ ] 5.1 Update AGENTS.md: rewrite the DI row (Metro from the first object graph; SDK APIs stay constructor-injectable), add `:foundation:testing` to the module list, and refresh "Current state"; verify the file reflects decisions D12/D14
-- [ ] 5.2 Run every gate from AGENTS.md (`:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, `:sample:composeApp:linkDebugFrameworkIosSimulatorArm64`, `checkLegacyAbi`) plus `openspec validate --strict`; all pass
+- [x] 5.1 Update AGENTS.md: rewrite the DI row (Metro from the first object graph; SDK APIs stay constructor-injectable), add `:foundation:testing` to the module list, and refresh "Current state"; verify the file reflects decisions D12/D14
+- [x] 5.2 Run every gate from AGENTS.md (`:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, `:sample:composeApp:linkDebugFrameworkIosSimulatorArm64`, `checkLegacyAbi`) plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

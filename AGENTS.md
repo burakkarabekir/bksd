@@ -10,7 +10,9 @@ This file is the project's system prompt. The skills in `.claude/skills/` hold t
 
 ## Current state
 
-M0 is done. The repo builds with Gradle 9.5.1: `build-logic` with the convention plugins (`kmp.library`, `cmp.library`, `serialization`, `publish`, `ktlint`, `detekt`, `kover`, `cmp.application`, `android.application`), the version catalog with the plan's pins, `:foundation` (one internal declaration, one commonTest, committed ABI dumps, publishes as `com.bksd:bksd-foundation`), `:bom`, and the empty sample (`:sample:composeApp`, `:sample:androidApp`, `sample/iosApp` SwiftUI shell built from `iosApp.xcodeproj`). All gates pass. AppState 1.0.0-alpha03 and Navigation 3 UI 1.2.0 were verified to resolve and compile for Android and iOS, then removed again. The `room` convention plugin is still missing; it arrives with `:store:db`. From here on, every module is one OpenSpec change. Update this section at the end of every milestone.
+M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins (`kmp.library`, `cmp.library`, `serialization`, `publish`, `ktlint`, `detekt`, `kover`, `cmp.application`, `android.application`), the version catalog, `:bom`, and the empty sample (`:sample:composeApp`, `:sample:androidApp`, `sample/iosApp` SwiftUI shell). AppState 1.0.0-alpha03 and Navigation 3 UI 1.2.0 were verified to resolve and compile for Android and iOS, then removed again. The `room` convention plugin arrives with `:store:db`.
+
+`:foundation` is implemented (change `add-foundation`): the `Outcome`/`Fault` result model with helpers, `DispatcherProvider`, and tag-scoped `Logger` with `LogSink`s and platform console sinks (Logcat / os_log). `:foundation:testing` publishes `bksd-foundation-testing` with `TestDispatcherProvider` and `RecordingLogSink`. Connectivity is deferred to the `:network` change. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
 
@@ -26,7 +28,7 @@ M0 is done. The repo builds with Gradle 9.5.1: `build-logic` with the convention
 | Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
 | Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
 | Paging | AndroidX Paging (multiplatform `paging-common`) |
-| DI | None inside SDK modules. The sample app may use whatever it needs. |
+| DI | Metro (compiler-plugin DI), SDK-wide, applied from the first change that assembles an object graph (version pinned then). SDK public APIs stay constructor-injectable and expose no DI types. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
 | Lint / format | ktlint and detekt through convention plugins. On demand, not part of `check`. |
 | Coverage | Kover, on demand |
@@ -56,6 +58,7 @@ Public type names must not shadow Kotlin or Compose types that consumers import 
 ```
 build-logic/              convention plugins
 :foundation               result and error model, dispatchers, logging, connectivity
+:foundation:testing       published fakes for foundation (bksd-foundation-testing)
 :store:prefs              platform DataStore factory
 :store:secure             expect/actual secure storage (Keystore, Keychain)
 :store:db                 Room 3 setup helpers
