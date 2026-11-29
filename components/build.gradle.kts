@@ -1,0 +1,20 @@
+plugins {
+    alias(libs.plugins.convention.cmp.library)
+    alias(libs.plugins.convention.publish)
+    alias(libs.plugins.convention.ktlint)
+    alias(libs.plugins.convention.detekt)
+    alias(libs.plugins.convention.kover)
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.designTokens)
+            api(libs.kotlinx.collections.immutable)
+            implementation(libs.compose.materialRipple)
+        }
+        commonTest.dependencies {
+            implementation(libs.compose.uiTest)
+        }
+    }
+}

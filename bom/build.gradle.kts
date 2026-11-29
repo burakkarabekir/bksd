@@ -5,6 +5,7 @@ plugins {
 
 dependencies {
     constraints {
+        api(projects.components)
         api(projects.designTokens)
         api(projects.foundation)
         api(projects.foundation.testing)

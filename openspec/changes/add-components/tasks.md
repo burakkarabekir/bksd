@@ -2,14 +2,14 @@
 
 ## 1. Module scaffold
 
-- [ ] 1.1 Add catalog entries: `compose-materialRipple` (org.jetbrains.compose.material:material-ripple) and `kotlinx-collections-immutable`; verify they resolve once the module exists
-- [ ] 1.2 Create `components/build.gradle.kts` (cmp.library, publish, ktlint, detekt, kover; api designTokens + collections-immutable, implementation ripple, commonTest compose-uiTest), register `:components` in `settings.gradle.kts` and `:bom`; verify `./gradlew :components:publishToMavenLocal` produces `com.bksd:bksd-components`
+- [x] 1.1 Add catalog entries: `compose-materialRipple` (org.jetbrains.compose.material:material-ripple) and `kotlinx-collections-immutable`; verify they resolve once the module exists
+- [x] 1.2 Create `components/build.gradle.kts` (cmp.library, publish, ktlint, detekt, kover; api designTokens + collections-immutable, implementation ripple, commonTest compose-uiTest), register `:components` in `settings.gradle.kts` and `:bom`; verify `./gradlew :components:publishToMavenLocal` produces `com.bksd:bksd-components`
 
 ## 2. Controls
 
-- [ ] 2.1 Implement Button, TextField, SegmentedControl, SettingsRow and ListItem per the design signatures, each in its own file with its private same-file @Preview, reading only tokens, with ripple feedback and 48dp targets
-- [ ] 2.2 Write UiTests covering the control scenarios: loading/disabled buttons block clicks, error text renders with error tokens and password masks, segmented selection callback, settings-row and list-item clicks; verify `iosSimulatorArm64Test` passes
-- [ ] 2.3 Run `updateLegacyAbi` and commit the dumps with the code
+- [x] 2.1 Implement Button, TextField, SegmentedControl, SettingsRow and ListItem per the design signatures, each in its own file with its private same-file @Preview, reading only tokens, with ripple feedback and 48dp targets
+- [x] 2.2 Write UiTests covering the control scenarios: loading/disabled buttons block clicks, error text renders with error tokens and password masks, segmented selection callback, settings-row and list-item clicks; verify `iosSimulatorArm64Test` passes
+- [x] 2.3 Run `updateLegacyAbi` and commit the dumps with the code
 
 ## 3. Containers and feedback
 
