@@ -1,3 +1,13 @@
+public abstract interface class com/bksd/network/AuthTokenProvider {
+	public abstract fun accessToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun refreshToken (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/bksd/network/HttpClientFactoryKt {
+	public static final fun httpClient (Ljava/lang/String;Lcom/bksd/network/AuthTokenProvider;Lcom/bksd/foundation/logging/Logger;Lkotlin/jvm/functions/Function1;)Lio/ktor/client/HttpClient;
+	public static synthetic fun httpClient$default (Ljava/lang/String;Lcom/bksd/network/AuthTokenProvider;Lcom/bksd/foundation/logging/Logger;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/ktor/client/HttpClient;
+}
+
 public abstract interface class com/bksd/network/NetworkFault : com/bksd/foundation/Fault {
 }
 

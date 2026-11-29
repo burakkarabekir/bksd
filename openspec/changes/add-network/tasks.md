@@ -13,9 +13,9 @@
 
 ## 3. Client factory
 
-- [ ] 3.1 Implement `AuthTokenProvider`, the internal engine expect/actuals (OkHttp/Darwin) and `httpClient(...)` wiring negotiation, auth, retry, timeouts and the redacted logging bridge per the design
-- [ ] 3.2 Write commonTests with MockEngine: base-url resolution, configure-hatch override, bearer attach, 401 refresh-and-replay then Unauthorized, GET retries twice on 503 then succeeds, POST does not retry, Authorization never appears in a captured log sink; verify both test gates pass
-- [ ] 3.3 Run `updateLegacyAbi` and commit the dumps with the code
+- [x] 3.1 Implement `AuthTokenProvider`, the internal engine expect/actuals (OkHttp/Darwin) and `httpClient(...)` wiring negotiation, auth, retry, timeouts and the redacted logging bridge per the design
+- [x] 3.2 Write commonTests with MockEngine: base-url resolution, configure-hatch override, bearer attach, 401 refresh-and-replay then Unauthorized, GET retries twice on 503 then succeeds, POST does not retry, Authorization never appears in a captured log sink; verify both test gates pass
+- [x] 3.3 Run `updateLegacyAbi` and commit the dumps with the code
 
 ## 4. Documentation and integration
 

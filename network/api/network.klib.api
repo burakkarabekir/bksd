@@ -6,6 +6,11 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:network>
+abstract interface com.bksd.network/AuthTokenProvider { // com.bksd.network/AuthTokenProvider|null[0]
+    abstract suspend fun accessToken(): kotlin/String? // com.bksd.network/AuthTokenProvider.accessToken|accessToken(){}[0]
+    abstract suspend fun refreshToken(): kotlin/String? // com.bksd.network/AuthTokenProvider.refreshToken|refreshToken(){}[0]
+}
+
 sealed interface com.bksd.network/NetworkFault : com.bksd.foundation/Fault { // com.bksd.network/NetworkFault|null[0]
     final class Client : com.bksd.network/NetworkFault { // com.bksd.network/NetworkFault.Client|null[0]
         constructor <init>(kotlin/Int, kotlin/String?) // com.bksd.network/NetworkFault.Client.<init>|<init>(kotlin.Int;kotlin.String?){}[0]
@@ -111,5 +116,6 @@ sealed interface com.bksd.network/NetworkFault : com.bksd.foundation/Fault { // 
 }
 
 final fun (io.ktor.http/HttpStatusCode).com.bksd.network/isSuccessValue(): kotlin/Boolean // com.bksd.network/isSuccessValue|isSuccessValue@io.ktor.http.HttpStatusCode(){}[0]
+final fun com.bksd.network/httpClient(kotlin/String, com.bksd.network/AuthTokenProvider? = ..., com.bksd.foundation.logging/Logger? = ..., kotlin/Function1<io.ktor.client/HttpClientConfig<*>, kotlin/Unit> = ...): io.ktor.client/HttpClient // com.bksd.network/httpClient|httpClient(kotlin.String;com.bksd.network.AuthTokenProvider?;com.bksd.foundation.logging.Logger?;kotlin.Function1<io.ktor.client.HttpClientConfig<*>,kotlin.Unit>){}[0]
 final suspend fun <#A: kotlin/Any?> com.bksd.network/safeCallWith(io.ktor.util.reflect/TypeInfo, kotlin.coroutines/SuspendFunction0<io.ktor.client.statement/HttpResponse>): com.bksd.foundation/Outcome<#A, com.bksd.network/NetworkFault> // com.bksd.network/safeCallWith|safeCallWith(io.ktor.util.reflect.TypeInfo;kotlin.coroutines.SuspendFunction0<io.ktor.client.statement.HttpResponse>){0§<kotlin.Any?>}[0]
 final suspend inline fun <#A: reified kotlin/Any?> com.bksd.network/safeCall(crossinline kotlin.coroutines/SuspendFunction0<io.ktor.client.statement/HttpResponse>): com.bksd.foundation/Outcome<#A, com.bksd.network/NetworkFault> // com.bksd.network/safeCall|safeCall(kotlin.coroutines.SuspendFunction0<io.ktor.client.statement.HttpResponse>){0§<kotlin.Any?>}[0]
