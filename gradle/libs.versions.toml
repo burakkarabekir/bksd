@@ -8,6 +8,7 @@ projectCompileSdkVersion = "37"
 
 agp = "9.5.3"
 androidx-activity = "1.13.0"
+androidx-appstate = "1.0.0-alpha03"
 androidx-datastore = "1.3.0"
 assertk = "0.28.1"
 composeMultiplatform = "1.12.1"
@@ -46,6 +47,11 @@ compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.re
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-appstate-statestore = { module = "androidx.appstate.statestore:statestore", version.ref = "androidx-appstate" }
+androidx-appstate-statestore-datastore = { module = "androidx.appstate.statestore:statestore-datastore", version.ref = "androidx-appstate" }
+androidx-appstate-transform = { module = "androidx.appstate.transform:transform", version.ref = "androidx-appstate" }
+androidx-appstate-transform-testing = { module = "androidx.appstate.transform:transform-testing", version.ref = "androidx-appstate" }
+androidx-datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "androidx-datastore" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 
@@ -63,6 +69,7 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 convention-kmp-library = { id = "com.bksd.convention.kmp.library" }
 convention-cmp-library = { id = "com.bksd.convention.cmp.library" }
 convention-serialization = { id = "com.bksd.convention.serialization" }
+convention-compose-runtime = { id = "com.bksd.convention.compose.runtime" }
 convention-publish = { id = "com.bksd.convention.publish" }
 convention-ktlint = { id = "com.bksd.convention.ktlint" }
 convention-detekt = { id = "com.bksd.convention.detekt" }

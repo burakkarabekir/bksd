@@ -102,6 +102,13 @@ gradlePlugin {
                     .pluginId
             implementationClass = "KoverConventionPlugin"
         }
+        register("composeRuntime") {
+            id =
+                libs.plugins.convention.compose.runtime
+                    .get()
+                    .pluginId
+            implementationClass = "ComposeRuntimeConventionPlugin"
+        }
         register("cmpApplication") {
             id =
                 libs.plugins.convention.cmp.application
