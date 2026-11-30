@@ -16,7 +16,7 @@
 ## 3. Documentation and integration
 
 - [x] 3.1 AGENTS.md current state and module map
-- [ ] 3.2 Run every gate plus `openspec validate --strict`; all pass
+- [x] 3.2 Run every gate plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
