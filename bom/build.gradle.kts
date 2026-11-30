@@ -11,6 +11,7 @@ dependencies {
         api(projects.foundation.testing)
         api(projects.navigation)
         api(projects.navigation.testing)
+        api(projects.navigationUi)
         api(projects.network)
         api(projects.paging)
         api(projects.pagingUi)

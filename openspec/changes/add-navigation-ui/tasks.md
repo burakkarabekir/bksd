@@ -8,11 +8,11 @@
 
 ## 2. navigation-ui module
 
-- [ ] 2.1 Catalog entries, `navigation-ui/build.gradle.kts`, settings and `:bom` registration; confirm decorator and back-handler signatures from sources
-- [ ] 2.2 `NavHost` with per-tab decorated entries, token transitions, result bus and start-tab back handler
-- [ ] 2.3 `SheetSceneStrategy`, `SheetScene`, `SheetContainer` with enter/exit animation, scrim and drag-to-dismiss
-- [ ] 2.4 `TabBar`
-- [ ] 2.5 `NavHostUiTest` per the design; ABI dumps; `checkComposeStability`; `publishToMavenLocal`
+- [x] 2.1 Catalog entries, `navigation-ui/build.gradle.kts`, settings and `:bom` registration; confirm decorator and back-handler signatures from sources
+- [x] 2.2 `NavHost` with per-tab decorated entries, token transitions, result bus and start-tab back handler
+- [x] 2.3 `SheetSceneStrategy`, `SheetScene`, `SheetContainer` with enter/exit animation, scrim and drag-to-dismiss
+- [x] 2.4 `TabBar`
+- [x] 2.5 `NavHostUiTest` per the design; ABI dumps; `checkComposeStability`; `publishToMavenLocal`
 
 ## 3. Sample M4 flow
 

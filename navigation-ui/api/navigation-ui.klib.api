@@ -1,0 +1,33 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:navigation-ui>
+final class <#A: kotlin/Any> com.bksd.navigation.ui/SheetSceneStrategy : androidx.navigation3.scene/SceneStrategy<#A> { // com.bksd.navigation.ui/SheetSceneStrategy|null[0]
+    constructor <init>() // com.bksd.navigation.ui/SheetSceneStrategy.<init>|<init>(){}[0]
+
+    final fun (androidx.navigation3.scene/SceneStrategyScope<#A>).calculateScene(kotlin.collections/List<androidx.navigation3.runtime/NavEntry<#A>>): androidx.navigation3.scene/Scene<#A>? // com.bksd.navigation.ui/SheetSceneStrategy.calculateScene|calculateScene@androidx.navigation3.scene.SceneStrategyScope<1:0>(kotlin.collections.List<androidx.navigation3.runtime.NavEntry<1:0>>){}[0]
+
+    final object Companion { // com.bksd.navigation.ui/SheetSceneStrategy.Companion|null[0]
+        final fun sheet(): kotlin.collections/Map<kotlin/String, kotlin/Any> // com.bksd.navigation.ui/SheetSceneStrategy.Companion.sheet|sheet(){}[0]
+    }
+}
+
+final val com.bksd.navigation.ui/com_bksd_navigation_ui_SheetSceneStrategy$stableprop // com.bksd.navigation.ui/com_bksd_navigation_ui_SheetSceneStrategy$stableprop|#static{}com_bksd_navigation_ui_SheetSceneStrategy$stableprop[0]
+final val com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_array$stableprop // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_array$stableprop|#static{}com_bksd_navigation_ui_generated_resources_Res_array$stableprop[0]
+final val com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop|#static{}com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop[0]
+final val com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_font$stableprop // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_font$stableprop|#static{}com_bksd_navigation_ui_generated_resources_Res_font$stableprop[0]
+final val com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop|#static{}com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop[0]
+final val com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_string$stableprop // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_string$stableprop|#static{}com_bksd_navigation_ui_generated_resources_Res_string$stableprop[0]
+
+final fun com.bksd.navigation.ui/NavHost(com.bksd.navigation/Navigator, androidx.compose.ui/Modifier?, kotlin/Function1<androidx.navigation3.runtime/EntryProviderScope<com.bksd.navigation/Route>, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.bksd.navigation.ui/NavHost|NavHost(com.bksd.navigation.Navigator;androidx.compose.ui.Modifier?;kotlin.Function1<androidx.navigation3.runtime.EntryProviderScope<com.bksd.navigation.Route>,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.bksd.navigation.ui/TabBar(com.bksd.navigation/Navigator, kotlin/Function1<com.bksd.navigation/Tab, kotlin/String>, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.bksd.navigation.ui/TabBar|TabBar(com.bksd.navigation.Navigator;kotlin.Function1<com.bksd.navigation.Tab,kotlin.String>;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.bksd.navigation.ui/com_bksd_navigation_ui_SheetSceneStrategy$stableprop_getter(): kotlin/Int // com.bksd.navigation.ui/com_bksd_navigation_ui_SheetSceneStrategy$stableprop_getter|com_bksd_navigation_ui_SheetSceneStrategy$stableprop_getter(){}[0]
+final fun com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_array$stableprop_getter(): kotlin/Int // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_array$stableprop_getter|com_bksd_navigation_ui_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop_getter|com_bksd_navigation_ui_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_font$stableprop_getter(): kotlin/Int // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_font$stableprop_getter|com_bksd_navigation_ui_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop_getter|com_bksd_navigation_ui_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_string$stableprop_getter(): kotlin/Int // com.bksd.navigation_ui.generated.resources/com_bksd_navigation_ui_generated_resources_Res_string$stableprop_getter|com_bksd_navigation_ui_generated_resources_Res_string$stableprop_getter(){}[0]

@@ -1,0 +1,32 @@
+public final class com/bksd/navigation/ui/ComposableSingletons$NavHostKt {
+	public static final field INSTANCE Lcom/bksd/navigation/ui/ComposableSingletons$NavHostKt;
+	public fun <init> ()V
+	public final fun getLambda$727651258$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/bksd/navigation/ui/ComposableSingletons$SheetContainerKt {
+	public static final field INSTANCE Lcom/bksd/navigation/ui/ComposableSingletons$SheetContainerKt;
+	public fun <init> ()V
+	public final fun getLambda$-2115674806$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/bksd/navigation/ui/NavHostKt {
+	public static final fun NavHost (Lcom/bksd/navigation/Navigator;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/navigation/ui/SheetSceneStrategy : androidx/navigation3/scene/SceneStrategy {
+	public static final field $stable I
+	public static final field Companion Lcom/bksd/navigation/ui/SheetSceneStrategy$Companion;
+	public fun <init> ()V
+	public fun calculateScene (Landroidx/navigation3/scene/SceneStrategyScope;Ljava/util/List;)Landroidx/navigation3/scene/Scene;
+	public fun then (Landroidx/navigation3/scene/SceneStrategy;)Landroidx/navigation3/scene/SceneStrategy;
+}
+
+public final class com/bksd/navigation/ui/SheetSceneStrategy$Companion {
+	public final fun sheet ()Ljava/util/Map;
+}
+
+public final class com/bksd/navigation/ui/TabBarKt {
+	public static final fun TabBar (Lcom/bksd/navigation/Navigator;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

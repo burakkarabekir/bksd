@@ -24,6 +24,8 @@ kotlinx-serialization = "1.13.0"
 kover = "0.9.11"
 ktlint = "1.8.0"
 ktlintGradle = "14.2.0"
+jetbrains-navigation3 = "1.2.0"
+jetbrains-navigationevent = "1.1.0"
 ksp = "2.3.14"
 ktor = "3.6.1"
 okio = "3.17.0"
@@ -67,6 +69,8 @@ androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runt
 androidx-paging-common = { module = "androidx.paging:paging-common", version.ref = "androidx-paging" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "androidx-sqlite" }
+jetbrains-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "jetbrains-navigation3" }
+jetbrains-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "jetbrains-navigationevent" }
 room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
 room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
 room3-paging = { module = "androidx.room3:room3-paging", version.ref = "room3" }

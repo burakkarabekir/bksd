@@ -1,0 +1,36 @@
+package com.bksd.navigation.ui
+
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.unit.IntOffset
+import androidx.navigation3.scene.Scene
+import com.bksd.design.tokens.MotionTokens
+import com.bksd.navigation.Route
+
+internal typealias SceneTransition = AnimatedContentTransitionScope<Scene<Route>>.() -> ContentTransform
+
+private const val OUTGOING_SHIFT_DIVISOR = 4
+
+internal fun pushTransition(motion: MotionTokens): SceneTransition {
+    val slide = tween<IntOffset>(motion.mediumMillis, easing = motion.emphasizedEasing)
+    val fade = tween<Float>(motion.mediumMillis, easing = motion.emphasizedEasing)
+    return {
+        (slideInHorizontally(slide) { it } + fadeIn(fade)) togetherWith
+            (slideOutHorizontally(slide) { -it / OUTGOING_SHIFT_DIVISOR } + fadeOut(fade))
+    }
+}
+
+internal fun popTransition(motion: MotionTokens): SceneTransition {
+    val slide = tween<IntOffset>(motion.mediumMillis, easing = motion.emphasizedEasing)
+    val fade = tween<Float>(motion.mediumMillis, easing = motion.emphasizedEasing)
+    return {
+        (slideInHorizontally(slide) { -it / OUTGOING_SHIFT_DIVISOR } + fadeIn(fade)) togetherWith
+            (slideOutHorizontally(slide) { it } + fadeOut(fade))
+    }
+}
