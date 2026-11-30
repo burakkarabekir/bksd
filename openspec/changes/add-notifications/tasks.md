@@ -2,11 +2,11 @@
 
 ## 1. Notifications module
 
-- [ ] 1.1 `notifications/` build file and manifest, settings and `:bom`
-- [ ] 1.2 Common types, push payload seam and its tests (host + iOS)
-- [ ] 1.3 Android notifier, receiver, channel, tap intent
-- [ ] 1.4 iOS notifier and notification handling delegate
-- [ ] 1.5 ABI dumps; publish to Maven local
+- [x] 1.1 `notifications/` build file and manifest, settings and `:bom`
+- [x] 1.2 Common types, push payload seam and its tests (host + iOS)
+- [x] 1.3 Android notifier, receiver, channel, tap intent
+- [x] 1.4 iOS notifier and notification handling delegate
+- [x] 1.5 ABI dumps; publish to Maven local
 
 ## 2. Sample
 

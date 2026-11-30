@@ -1,0 +1,71 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:notifications>
+abstract interface com.bksd.notifications/Notifier { // com.bksd.notifications/Notifier|null[0]
+    abstract fun cancel(kotlin/String) // com.bksd.notifications/Notifier.cancel|cancel(kotlin.String){}[0]
+    abstract suspend fun schedule(com.bksd.notifications/LocalNotification, kotlin.time/Duration): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.notifications/NotificationFault> // com.bksd.notifications/Notifier.schedule|schedule(com.bksd.notifications.LocalNotification;kotlin.time.Duration){}[0]
+    abstract suspend fun show(com.bksd.notifications/LocalNotification): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.notifications/NotificationFault> // com.bksd.notifications/Notifier.show|show(com.bksd.notifications.LocalNotification){}[0]
+}
+
+sealed interface com.bksd.notifications/NotificationFault : com.bksd.foundation/Fault { // com.bksd.notifications/NotificationFault|null[0]
+    final class Unavailable : com.bksd.notifications/NotificationFault { // com.bksd.notifications/NotificationFault.Unavailable|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.notifications/NotificationFault.Unavailable.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.notifications/NotificationFault.Unavailable.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.notifications/NotificationFault.Unavailable.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.notifications/NotificationFault.Unavailable.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.notifications/NotificationFault.Unavailable // com.bksd.notifications/NotificationFault.Unavailable.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/NotificationFault.Unavailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.notifications/NotificationFault.Unavailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.notifications/NotificationFault.Unavailable.toString|toString(){}[0]
+    }
+
+    final object NotPermitted : com.bksd.notifications/NotificationFault { // com.bksd.notifications/NotificationFault.NotPermitted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/NotificationFault.NotPermitted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.notifications/NotificationFault.NotPermitted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.notifications/NotificationFault.NotPermitted.toString|toString(){}[0]
+    }
+}
+
+final class com.bksd.notifications/LocalNotification { // com.bksd.notifications/LocalNotification|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String? = ...) // com.bksd.notifications/LocalNotification.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+
+    final val body // com.bksd.notifications/LocalNotification.body|{}body[0]
+        final fun <get-body>(): kotlin/String // com.bksd.notifications/LocalNotification.body.<get-body>|<get-body>(){}[0]
+    final val deepLink // com.bksd.notifications/LocalNotification.deepLink|{}deepLink[0]
+        final fun <get-deepLink>(): kotlin/String? // com.bksd.notifications/LocalNotification.deepLink.<get-deepLink>|<get-deepLink>(){}[0]
+    final val id // com.bksd.notifications/LocalNotification.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.bksd.notifications/LocalNotification.id.<get-id>|<get-id>(){}[0]
+    final val title // com.bksd.notifications/LocalNotification.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.bksd.notifications/LocalNotification.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // com.bksd.notifications/LocalNotification.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.bksd.notifications/LocalNotification.component2|component2(){}[0]
+    final fun component3(): kotlin/String // com.bksd.notifications/LocalNotification.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // com.bksd.notifications/LocalNotification.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): com.bksd.notifications/LocalNotification // com.bksd.notifications/LocalNotification.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/LocalNotification.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.notifications/LocalNotification.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.bksd.notifications/LocalNotification.toString|toString(){}[0]
+}
+
+final object com.bksd.notifications/PushPayload { // com.bksd.notifications/PushPayload|null[0]
+    final const val BODY // com.bksd.notifications/PushPayload.BODY|{}BODY[0]
+        final fun <get-BODY>(): kotlin/String // com.bksd.notifications/PushPayload.BODY.<get-BODY>|<get-BODY>(){}[0]
+    final const val DEEP_LINK // com.bksd.notifications/PushPayload.DEEP_LINK|{}DEEP_LINK[0]
+        final fun <get-DEEP_LINK>(): kotlin/String // com.bksd.notifications/PushPayload.DEEP_LINK.<get-DEEP_LINK>|<get-DEEP_LINK>(){}[0]
+    final const val ID // com.bksd.notifications/PushPayload.ID|{}ID[0]
+        final fun <get-ID>(): kotlin/String // com.bksd.notifications/PushPayload.ID.<get-ID>|<get-ID>(){}[0]
+    final const val TITLE // com.bksd.notifications/PushPayload.TITLE|{}TITLE[0]
+        final fun <get-TITLE>(): kotlin/String // com.bksd.notifications/PushPayload.TITLE.<get-TITLE>|<get-TITLE>(){}[0]
+}
+
+final fun com.bksd.notifications/installNotificationHandling(kotlin/Function1<kotlin/String, kotlin/Unit>) // com.bksd.notifications/installNotificationHandling|installNotificationHandling(kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
+final fun com.bksd.notifications/notifier(): com.bksd.notifications/Notifier // com.bksd.notifications/notifier|notifier(){}[0]
+final fun com.bksd.notifications/pushNotification(kotlin.collections/Map<kotlin/String, kotlin/String>): com.bksd.notifications/LocalNotification? // com.bksd.notifications/pushNotification|pushNotification(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
