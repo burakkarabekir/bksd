@@ -9,6 +9,8 @@ dependencies {
         api(projects.designTokens)
         api(projects.foundation)
         api(projects.foundation.testing)
+        api(projects.navigation)
+        api(projects.navigation.testing)
         api(projects.network)
         api(projects.paging)
         api(projects.pagingUi)

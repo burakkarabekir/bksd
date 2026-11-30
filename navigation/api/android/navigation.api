@@ -1,0 +1,76 @@
+public final class com/bksd/navigation/AppRoot : java/lang/Enum {
+	public static final field Auth Lcom/bksd/navigation/AppRoot;
+	public static final field Main Lcom/bksd/navigation/AppRoot;
+	public static final field Onboarding Lcom/bksd/navigation/AppRoot;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/navigation/AppRoot;
+	public static fun values ()[Lcom/bksd/navigation/AppRoot;
+}
+
+public final class com/bksd/navigation/AppRootKt {
+	public static final fun appRoot (ZLcom/bksd/state/Session;)Lcom/bksd/navigation/AppRoot;
+}
+
+public final class com/bksd/navigation/DeepLinkInbox {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun post (Ljava/lang/String;)V
+}
+
+public abstract interface class com/bksd/navigation/Navigator {
+	public abstract fun back ()Z
+	public abstract fun getBackStack ()Ljava/util/List;
+	public abstract fun getRoot ()Lcom/bksd/navigation/AppRoot;
+	public abstract fun getSelectedTab ()Lcom/bksd/navigation/Tab;
+	public abstract fun getTabs ()Ljava/util/List;
+	public abstract fun handleDeepLink (Ljava/lang/String;)Z
+	public abstract fun navigate (Lcom/bksd/navigation/Route;)Z
+	public abstract fun popUpTo (Lcom/bksd/navigation/Route;Z)Z
+	public static synthetic fun popUpTo$default (Lcom/bksd/navigation/Navigator;Lcom/bksd/navigation/Route;ZILjava/lang/Object;)Z
+	public abstract fun replaceStack (Lcom/bksd/navigation/Route;)V
+	public abstract fun selectTab (Lcom/bksd/navigation/Tab;)V
+}
+
+public final class com/bksd/navigation/Navigator$DefaultImpls {
+	public static synthetic fun popUpTo$default (Lcom/bksd/navigation/Navigator;Lcom/bksd/navigation/Route;ZILjava/lang/Object;)Z
+}
+
+public final class com/bksd/navigation/RememberNavigatorKt {
+	public static final fun rememberNavigator (Lcom/bksd/navigation/RouteRegistry;Landroidx/appstate/statestore/StateStore;Lcom/bksd/navigation/Route;Lcom/bksd/navigation/Route;Lkotlinx/collections/immutable/ImmutableList;Lcom/bksd/navigation/DeepLinkInbox;Landroidx/compose/runtime/Composer;II)Lcom/bksd/navigation/Navigator;
+}
+
+public abstract interface class com/bksd/navigation/Route : androidx/navigation3/runtime/NavKey {
+	public fun getRequiresAuth ()Z
+}
+
+public final class com/bksd/navigation/Route$DefaultImpls {
+	public static fun getRequiresAuth (Lcom/bksd/navigation/Route;)Z
+}
+
+public final class com/bksd/navigation/RouteRegistry {
+	public static final field $stable I
+}
+
+public final class com/bksd/navigation/RouteRegistryBuilder {
+	public static final field $stable I
+	public final fun register (Lkotlin/reflect/KClass;Lkotlinx/serialization/KSerializer;Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/bksd/navigation/RouteRegistryKt {
+	public static final fun routeRegistry (Lkotlin/jvm/functions/Function1;)Lcom/bksd/navigation/RouteRegistry;
+}
+
+public final class com/bksd/navigation/Tab {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lcom/bksd/navigation/Route;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/bksd/navigation/Route;
+	public final fun copy (Ljava/lang/String;Lcom/bksd/navigation/Route;)Lcom/bksd/navigation/Tab;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/Tab;Ljava/lang/String;Lcom/bksd/navigation/Route;ILjava/lang/Object;)Lcom/bksd/navigation/Tab;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getRoot ()Lcom/bksd/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -6,16 +6,16 @@
 
 ## 2. Navigation module
 
-- [ ] 2.1 Add the navigation3-runtime catalog entry, create `navigation/build.gradle.kts`, register `:navigation` in settings and `:bom`; confirm `rememberSerializable`/`SavedStateConfiguration` signatures from sources
-- [ ] 2.2 Implement `Route`, `AppRoot`/`appRoot`, `Tab`, `RouteRegistry`/`routeRegistry`, `Navigator`, `DeepLinkInbox`
-- [ ] 2.3 Implement `NavStacks` (+ serializer, reconcile) and `StateNavigator`
-- [ ] 2.4 Implement `rememberNavigator`
-- [ ] 2.5 `StateNavigatorTest` and `DeepLinkDeviceTest` per the design; host + iOS pass
-- [ ] 2.6 ABI dumps for :navigation; `publishToMavenLocal` produces `bksd-navigation`
+- [x] 2.1 Add the navigation3-runtime catalog entry, create `navigation/build.gradle.kts`, register `:navigation` in settings and `:bom`; confirm `rememberSerializable`/`SavedStateConfiguration` signatures from sources
+- [x] 2.2 Implement `Route`, `AppRoot`/`appRoot`, `Tab`, `RouteRegistry`/`routeRegistry`, `Navigator`, `DeepLinkInbox`
+- [x] 2.3 Implement `NavStacks` (+ serializer, reconcile) and `StateNavigator`
+- [x] 2.4 Implement `rememberNavigator`
+- [x] 2.5 `StateNavigatorTest` and `DeepLinkDeviceTest` per the design; host + iOS pass
+- [x] 2.6 ABI dumps for :navigation; `publishToMavenLocal` produces `bksd-navigation`
 
 ## 3. Navigation testing artifact
 
-- [ ] 3.1 Create `navigation/testing` with `FakeNavigator`, `NavigatorOperation` and a test; register in settings and `:bom`; ABI dumps
+- [x] 3.1 Create `navigation/testing` with `FakeNavigator`, `NavigatorOperation` and a test; register in settings and `:bom`; ABI dumps
 
 ## 4. Documentation and integration
 

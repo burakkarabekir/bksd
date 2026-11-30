@@ -1,0 +1,86 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:navigation>
+final enum class com.bksd.navigation/AppRoot : kotlin/Enum<com.bksd.navigation/AppRoot> { // com.bksd.navigation/AppRoot|null[0]
+    enum entry Auth // com.bksd.navigation/AppRoot.Auth|null[0]
+    enum entry Main // com.bksd.navigation/AppRoot.Main|null[0]
+    enum entry Onboarding // com.bksd.navigation/AppRoot.Onboarding|null[0]
+
+    final val entries // com.bksd.navigation/AppRoot.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.navigation/AppRoot> // com.bksd.navigation/AppRoot.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.navigation/AppRoot // com.bksd.navigation/AppRoot.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.navigation/AppRoot> // com.bksd.navigation/AppRoot.values|values#static(){}[0]
+}
+
+abstract interface com.bksd.navigation/Navigator { // com.bksd.navigation/Navigator|null[0]
+    abstract val backStack // com.bksd.navigation/Navigator.backStack|{}backStack[0]
+        abstract fun <get-backStack>(): kotlin.collections/List<com.bksd.navigation/Route> // com.bksd.navigation/Navigator.backStack.<get-backStack>|<get-backStack>(){}[0]
+    abstract val root // com.bksd.navigation/Navigator.root|{}root[0]
+        abstract fun <get-root>(): com.bksd.navigation/AppRoot // com.bksd.navigation/Navigator.root.<get-root>|<get-root>(){}[0]
+    abstract val selectedTab // com.bksd.navigation/Navigator.selectedTab|{}selectedTab[0]
+        abstract fun <get-selectedTab>(): com.bksd.navigation/Tab? // com.bksd.navigation/Navigator.selectedTab.<get-selectedTab>|<get-selectedTab>(){}[0]
+    abstract val tabs // com.bksd.navigation/Navigator.tabs|{}tabs[0]
+        abstract fun <get-tabs>(): kotlin.collections/List<com.bksd.navigation/Tab> // com.bksd.navigation/Navigator.tabs.<get-tabs>|<get-tabs>(){}[0]
+
+    abstract fun back(): kotlin/Boolean // com.bksd.navigation/Navigator.back|back(){}[0]
+    abstract fun handleDeepLink(kotlin/String): kotlin/Boolean // com.bksd.navigation/Navigator.handleDeepLink|handleDeepLink(kotlin.String){}[0]
+    abstract fun navigate(com.bksd.navigation/Route): kotlin/Boolean // com.bksd.navigation/Navigator.navigate|navigate(com.bksd.navigation.Route){}[0]
+    abstract fun popUpTo(com.bksd.navigation/Route, kotlin/Boolean = ...): kotlin/Boolean // com.bksd.navigation/Navigator.popUpTo|popUpTo(com.bksd.navigation.Route;kotlin.Boolean){}[0]
+    abstract fun replaceStack(com.bksd.navigation/Route) // com.bksd.navigation/Navigator.replaceStack|replaceStack(com.bksd.navigation.Route){}[0]
+    abstract fun selectTab(com.bksd.navigation/Tab) // com.bksd.navigation/Navigator.selectTab|selectTab(com.bksd.navigation.Tab){}[0]
+}
+
+abstract interface com.bksd.navigation/Route : androidx.navigation3.runtime/NavKey { // com.bksd.navigation/Route|null[0]
+    open val requiresAuth // com.bksd.navigation/Route.requiresAuth|{}requiresAuth[0]
+        open fun <get-requiresAuth>(): kotlin/Boolean // com.bksd.navigation/Route.requiresAuth.<get-requiresAuth>|<get-requiresAuth>(){}[0]
+}
+
+final class com.bksd.navigation/DeepLinkInbox { // com.bksd.navigation/DeepLinkInbox|null[0]
+    constructor <init>() // com.bksd.navigation/DeepLinkInbox.<init>|<init>(){}[0]
+
+    final fun post(kotlin/String) // com.bksd.navigation/DeepLinkInbox.post|post(kotlin.String){}[0]
+}
+
+final class com.bksd.navigation/RouteRegistry // com.bksd.navigation/RouteRegistry|null[0]
+
+final class com.bksd.navigation/RouteRegistryBuilder { // com.bksd.navigation/RouteRegistryBuilder|null[0]
+    final fun <#A1: com.bksd.navigation/Route> register(kotlin.reflect/KClass<#A1>, kotlinx.serialization/KSerializer<#A1>, kotlin.collections/List<kotlin/String>, kotlin/Function1<#A1, kotlin.collections/List<com.bksd.navigation/Route>>) // com.bksd.navigation/RouteRegistryBuilder.register|register(kotlin.reflect.KClass<0:0>;kotlinx.serialization.KSerializer<0:0>;kotlin.collections.List<kotlin.String>;kotlin.Function1<0:0,kotlin.collections.List<com.bksd.navigation.Route>>){0§<com.bksd.navigation.Route>}[0]
+    final inline fun <#A1: reified com.bksd.navigation/Route> route(kotlin/Array<out kotlin/String>..., noinline kotlin/Function1<#A1, kotlin.collections/List<com.bksd.navigation/Route>> = ...) // com.bksd.navigation/RouteRegistryBuilder.route|route(kotlin.Array<out|kotlin.String>...;kotlin.Function1<0:0,kotlin.collections.List<com.bksd.navigation.Route>>){0§<com.bksd.navigation.Route>}[0]
+}
+
+final class com.bksd.navigation/Tab { // com.bksd.navigation/Tab|null[0]
+    constructor <init>(kotlin/String, com.bksd.navigation/Route) // com.bksd.navigation/Tab.<init>|<init>(kotlin.String;com.bksd.navigation.Route){}[0]
+
+    final val id // com.bksd.navigation/Tab.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.bksd.navigation/Tab.id.<get-id>|<get-id>(){}[0]
+    final val root // com.bksd.navigation/Tab.root|{}root[0]
+        final fun <get-root>(): com.bksd.navigation/Route // com.bksd.navigation/Tab.root.<get-root>|<get-root>(){}[0]
+
+    final fun component1(): kotlin/String // com.bksd.navigation/Tab.component1|component1(){}[0]
+    final fun component2(): com.bksd.navigation/Route // com.bksd.navigation/Tab.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., com.bksd.navigation/Route = ...): com.bksd.navigation/Tab // com.bksd.navigation/Tab.copy|copy(kotlin.String;com.bksd.navigation.Route){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.navigation/Tab.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.navigation/Tab.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.bksd.navigation/Tab.toString|toString(){}[0]
+}
+
+final val com.bksd.navigation/com_bksd_navigation_DeepLinkInbox$stableprop // com.bksd.navigation/com_bksd_navigation_DeepLinkInbox$stableprop|#static{}com_bksd_navigation_DeepLinkInbox$stableprop[0]
+final val com.bksd.navigation/com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop // com.bksd.navigation/com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop|#static{}com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop[0]
+final val com.bksd.navigation/com_bksd_navigation_RouteRegistry$stableprop // com.bksd.navigation/com_bksd_navigation_RouteRegistry$stableprop|#static{}com_bksd_navigation_RouteRegistry$stableprop[0]
+final val com.bksd.navigation/com_bksd_navigation_RouteRegistryBuilder$stableprop // com.bksd.navigation/com_bksd_navigation_RouteRegistryBuilder$stableprop|#static{}com_bksd_navigation_RouteRegistryBuilder$stableprop[0]
+final val com.bksd.navigation/com_bksd_navigation_Tab$stableprop // com.bksd.navigation/com_bksd_navigation_Tab$stableprop|#static{}com_bksd_navigation_Tab$stableprop[0]
+
+final fun com.bksd.navigation/appRoot(kotlin/Boolean, com.bksd.state/Session): com.bksd.navigation/AppRoot // com.bksd.navigation/appRoot|appRoot(kotlin.Boolean;com.bksd.state.Session){}[0]
+final fun com.bksd.navigation/com_bksd_navigation_DeepLinkInbox$stableprop_getter(): kotlin/Int // com.bksd.navigation/com_bksd_navigation_DeepLinkInbox$stableprop_getter|com_bksd_navigation_DeepLinkInbox$stableprop_getter(){}[0]
+final fun com.bksd.navigation/com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop_getter(): kotlin/Int // com.bksd.navigation/com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop_getter|com_bksd_navigation_NavStacksSurrogate_$serializer$stableprop_getter(){}[0]
+final fun com.bksd.navigation/com_bksd_navigation_RouteRegistry$stableprop_getter(): kotlin/Int // com.bksd.navigation/com_bksd_navigation_RouteRegistry$stableprop_getter|com_bksd_navigation_RouteRegistry$stableprop_getter(){}[0]
+final fun com.bksd.navigation/com_bksd_navigation_RouteRegistryBuilder$stableprop_getter(): kotlin/Int // com.bksd.navigation/com_bksd_navigation_RouteRegistryBuilder$stableprop_getter|com_bksd_navigation_RouteRegistryBuilder$stableprop_getter(){}[0]
+final fun com.bksd.navigation/com_bksd_navigation_Tab$stableprop_getter(): kotlin/Int // com.bksd.navigation/com_bksd_navigation_Tab$stableprop_getter|com_bksd_navigation_Tab$stableprop_getter(){}[0]
+final fun com.bksd.navigation/rememberNavigator(com.bksd.navigation/RouteRegistry, androidx.appstate.statestore/StateStore, com.bksd.navigation/Route, com.bksd.navigation/Route, kotlinx.collections.immutable/ImmutableList<com.bksd.navigation/Tab>, com.bksd.navigation/DeepLinkInbox?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): com.bksd.navigation/Navigator // com.bksd.navigation/rememberNavigator|rememberNavigator(com.bksd.navigation.RouteRegistry;androidx.appstate.statestore.StateStore;com.bksd.navigation.Route;com.bksd.navigation.Route;kotlinx.collections.immutable.ImmutableList<com.bksd.navigation.Tab>;com.bksd.navigation.DeepLinkInbox?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.bksd.navigation/routeRegistry(kotlin/Function1<com.bksd.navigation/RouteRegistryBuilder, kotlin/Unit>): com.bksd.navigation/RouteRegistry // com.bksd.navigation/routeRegistry|routeRegistry(kotlin.Function1<com.bksd.navigation.RouteRegistryBuilder,kotlin.Unit>){}[0]

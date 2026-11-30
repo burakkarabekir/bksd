@@ -1,0 +1,95 @@
+public final class com/bksd/navigation/testing/FakeNavigator : com/bksd/navigation/Navigator {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/bksd/navigation/AppRoot;Ljava/util/List;Ljava/util/List;Z)V
+	public synthetic fun <init> (Lcom/bksd/navigation/AppRoot;Ljava/util/List;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun back ()Z
+	public fun getBackStack ()Ljava/util/List;
+	public final fun getDeepLinkResult ()Z
+	public final fun getOperations ()Ljava/util/List;
+	public fun getRoot ()Lcom/bksd/navigation/AppRoot;
+	public fun getSelectedTab ()Lcom/bksd/navigation/Tab;
+	public fun getTabs ()Ljava/util/List;
+	public fun handleDeepLink (Ljava/lang/String;)Z
+	public fun navigate (Lcom/bksd/navigation/Route;)Z
+	public fun popUpTo (Lcom/bksd/navigation/Route;Z)Z
+	public fun replaceStack (Lcom/bksd/navigation/Route;)V
+	public fun selectTab (Lcom/bksd/navigation/Tab;)V
+	public final fun setDeepLinkResult (Z)V
+	public fun setRoot (Lcom/bksd/navigation/AppRoot;)V
+	public fun setSelectedTab (Lcom/bksd/navigation/Tab;)V
+}
+
+public abstract interface class com/bksd/navigation/testing/NavigatorOperation {
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$Back : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/navigation/testing/NavigatorOperation$Back;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$HandleDeepLink : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/navigation/testing/NavigatorOperation$HandleDeepLink;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/testing/NavigatorOperation$HandleDeepLink;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/navigation/testing/NavigatorOperation$HandleDeepLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$Navigate : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public fun <init> (Lcom/bksd/navigation/Route;)V
+	public final fun component1 ()Lcom/bksd/navigation/Route;
+	public final fun copy (Lcom/bksd/navigation/Route;)Lcom/bksd/navigation/testing/NavigatorOperation$Navigate;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/testing/NavigatorOperation$Navigate;Lcom/bksd/navigation/Route;ILjava/lang/Object;)Lcom/bksd/navigation/testing/NavigatorOperation$Navigate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRoute ()Lcom/bksd/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$PopUpTo : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public fun <init> (Lcom/bksd/navigation/Route;Z)V
+	public final fun component1 ()Lcom/bksd/navigation/Route;
+	public final fun component2 ()Z
+	public final fun copy (Lcom/bksd/navigation/Route;Z)Lcom/bksd/navigation/testing/NavigatorOperation$PopUpTo;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/testing/NavigatorOperation$PopUpTo;Lcom/bksd/navigation/Route;ZILjava/lang/Object;)Lcom/bksd/navigation/testing/NavigatorOperation$PopUpTo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInclusive ()Z
+	public final fun getRoute ()Lcom/bksd/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$ReplaceStack : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public fun <init> (Lcom/bksd/navigation/Route;)V
+	public final fun component1 ()Lcom/bksd/navigation/Route;
+	public final fun copy (Lcom/bksd/navigation/Route;)Lcom/bksd/navigation/testing/NavigatorOperation$ReplaceStack;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/testing/NavigatorOperation$ReplaceStack;Lcom/bksd/navigation/Route;ILjava/lang/Object;)Lcom/bksd/navigation/testing/NavigatorOperation$ReplaceStack;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRoute ()Lcom/bksd/navigation/Route;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/navigation/testing/NavigatorOperation$SelectTab : com/bksd/navigation/testing/NavigatorOperation {
+	public static final field $stable I
+	public fun <init> (Lcom/bksd/navigation/Tab;)V
+	public final fun component1 ()Lcom/bksd/navigation/Tab;
+	public final fun copy (Lcom/bksd/navigation/Tab;)Lcom/bksd/navigation/testing/NavigatorOperation$SelectTab;
+	public static synthetic fun copy$default (Lcom/bksd/navigation/testing/NavigatorOperation$SelectTab;Lcom/bksd/navigation/Tab;ILjava/lang/Object;)Lcom/bksd/navigation/testing/NavigatorOperation$SelectTab;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTab ()Lcom/bksd/navigation/Tab;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
