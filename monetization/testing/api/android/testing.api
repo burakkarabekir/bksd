@@ -1,0 +1,17 @@
+public final class com/bksd/monetization/testing/FakeStore : com/bksd/monetization/Store {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Lcom/bksd/foundation/Outcome;Lcom/bksd/monetization/StoreFault;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Lcom/bksd/foundation/Outcome;Lcom/bksd/monetization/StoreFault;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCatalog ()Ljava/util/List;
+	public final fun getNextPurchaseResult ()Lcom/bksd/foundation/Outcome;
+	public final fun getOwned ()Ljava/util/List;
+	public final fun getUnavailable ()Lcom/bksd/monetization/StoreFault;
+	public fun ownedPurchases (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun products (Ljava/util/Set;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun purchase (Lcom/bksd/monetization/Product;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setCatalog (Ljava/util/List;)V
+	public final fun setNextPurchaseResult (Lcom/bksd/foundation/Outcome;)V
+	public final fun setOwned (Ljava/util/List;)V
+	public final fun setUnavailable (Lcom/bksd/monetization/StoreFault;)V
+}
+

@@ -1,0 +1,28 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:testing>
+final class com.bksd.monetization.testing/FakeStore : com.bksd.monetization/Store { // com.bksd.monetization.testing/FakeStore|null[0]
+    constructor <init>(kotlin.collections/List<com.bksd.monetization/Product> = ..., kotlin.collections/List<com.bksd.monetization/Purchase> = ..., com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault>? = ..., com.bksd.monetization/StoreFault? = ...) // com.bksd.monetization.testing/FakeStore.<init>|<init>(kotlin.collections.List<com.bksd.monetization.Product>;kotlin.collections.List<com.bksd.monetization.Purchase>;com.bksd.foundation.Outcome<com.bksd.monetization.Purchase,com.bksd.monetization.StoreFault>?;com.bksd.monetization.StoreFault?){}[0]
+
+    final var catalog // com.bksd.monetization.testing/FakeStore.catalog|{}catalog[0]
+        final fun <get-catalog>(): kotlin.collections/List<com.bksd.monetization/Product> // com.bksd.monetization.testing/FakeStore.catalog.<get-catalog>|<get-catalog>(){}[0]
+        final fun <set-catalog>(kotlin.collections/List<com.bksd.monetization/Product>) // com.bksd.monetization.testing/FakeStore.catalog.<set-catalog>|<set-catalog>(kotlin.collections.List<com.bksd.monetization.Product>){}[0]
+    final var nextPurchaseResult // com.bksd.monetization.testing/FakeStore.nextPurchaseResult|{}nextPurchaseResult[0]
+        final fun <get-nextPurchaseResult>(): com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault>? // com.bksd.monetization.testing/FakeStore.nextPurchaseResult.<get-nextPurchaseResult>|<get-nextPurchaseResult>(){}[0]
+        final fun <set-nextPurchaseResult>(com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault>?) // com.bksd.monetization.testing/FakeStore.nextPurchaseResult.<set-nextPurchaseResult>|<set-nextPurchaseResult>(com.bksd.foundation.Outcome<com.bksd.monetization.Purchase,com.bksd.monetization.StoreFault>?){}[0]
+    final var owned // com.bksd.monetization.testing/FakeStore.owned|{}owned[0]
+        final fun <get-owned>(): kotlin.collections/List<com.bksd.monetization/Purchase> // com.bksd.monetization.testing/FakeStore.owned.<get-owned>|<get-owned>(){}[0]
+        final fun <set-owned>(kotlin.collections/List<com.bksd.monetization/Purchase>) // com.bksd.monetization.testing/FakeStore.owned.<set-owned>|<set-owned>(kotlin.collections.List<com.bksd.monetization.Purchase>){}[0]
+    final var unavailable // com.bksd.monetization.testing/FakeStore.unavailable|{}unavailable[0]
+        final fun <get-unavailable>(): com.bksd.monetization/StoreFault? // com.bksd.monetization.testing/FakeStore.unavailable.<get-unavailable>|<get-unavailable>(){}[0]
+        final fun <set-unavailable>(com.bksd.monetization/StoreFault?) // com.bksd.monetization.testing/FakeStore.unavailable.<set-unavailable>|<set-unavailable>(com.bksd.monetization.StoreFault?){}[0]
+
+    final suspend fun ownedPurchases(): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Purchase>, com.bksd.monetization/StoreFault> // com.bksd.monetization.testing/FakeStore.ownedPurchases|ownedPurchases(){}[0]
+    final suspend fun products(kotlin.collections/Set<kotlin/String>): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Product>, com.bksd.monetization/StoreFault> // com.bksd.monetization.testing/FakeStore.products|products(kotlin.collections.Set<kotlin.String>){}[0]
+    final suspend fun purchase(com.bksd.monetization/Product): com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault> // com.bksd.monetization.testing/FakeStore.purchase|purchase(com.bksd.monetization.Product){}[0]
+}

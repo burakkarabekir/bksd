@@ -1,0 +1,150 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:monetization>
+final enum class com.bksd.monetization/ProductType : kotlin/Enum<com.bksd.monetization/ProductType> { // com.bksd.monetization/ProductType|null[0]
+    enum entry OneTime // com.bksd.monetization/ProductType.OneTime|null[0]
+    enum entry Subscription // com.bksd.monetization/ProductType.Subscription|null[0]
+
+    final val entries // com.bksd.monetization/ProductType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.monetization/ProductType> // com.bksd.monetization/ProductType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.monetization/ProductType // com.bksd.monetization/ProductType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.monetization/ProductType> // com.bksd.monetization/ProductType.values|values#static(){}[0]
+}
+
+final enum class com.bksd.monetization/PurchaseState : kotlin/Enum<com.bksd.monetization/PurchaseState> { // com.bksd.monetization/PurchaseState|null[0]
+    enum entry Pending // com.bksd.monetization/PurchaseState.Pending|null[0]
+    enum entry Purchased // com.bksd.monetization/PurchaseState.Purchased|null[0]
+
+    final val entries // com.bksd.monetization/PurchaseState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.monetization/PurchaseState> // com.bksd.monetization/PurchaseState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.monetization/PurchaseState // com.bksd.monetization/PurchaseState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.monetization/PurchaseState> // com.bksd.monetization/PurchaseState.values|values#static(){}[0]
+}
+
+abstract interface com.bksd.monetization/Store { // com.bksd.monetization/Store|null[0]
+    abstract suspend fun ownedPurchases(): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Purchase>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.ownedPurchases|ownedPurchases(){}[0]
+    abstract suspend fun products(kotlin.collections/Set<kotlin/String>): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Product>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.products|products(kotlin.collections.Set<kotlin.String>){}[0]
+    abstract suspend fun purchase(com.bksd.monetization/Product): com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.purchase|purchase(com.bksd.monetization.Product){}[0]
+}
+
+sealed interface com.bksd.monetization/StoreFault : com.bksd.foundation/Fault { // com.bksd.monetization/StoreFault|null[0]
+    final class NotAvailable : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.NotAvailable|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.monetization/StoreFault.NotAvailable.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.monetization/StoreFault.NotAvailable.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.monetization/StoreFault.NotAvailable.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.monetization/StoreFault.NotAvailable.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.monetization/StoreFault.NotAvailable // com.bksd.monetization/StoreFault.NotAvailable.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.NotAvailable.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.NotAvailable.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.NotAvailable.toString|toString(){}[0]
+    }
+
+    final class ProductNotFound : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.ProductNotFound|null[0]
+        constructor <init>(kotlin/String) // com.bksd.monetization/StoreFault.ProductNotFound.<init>|<init>(kotlin.String){}[0]
+
+        final val id // com.bksd.monetization/StoreFault.ProductNotFound.id|{}id[0]
+            final fun <get-id>(): kotlin/String // com.bksd.monetization/StoreFault.ProductNotFound.id.<get-id>|<get-id>(){}[0]
+
+        final fun component1(): kotlin/String // com.bksd.monetization/StoreFault.ProductNotFound.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.bksd.monetization/StoreFault.ProductNotFound // com.bksd.monetization/StoreFault.ProductNotFound.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.ProductNotFound.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.ProductNotFound.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.ProductNotFound.toString|toString(){}[0]
+    }
+
+    final class Unknown : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.Unknown|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.monetization/StoreFault.Unknown.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.monetization/StoreFault.Unknown.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.monetization/StoreFault.Unknown.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.monetization/StoreFault.Unknown.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.monetization/StoreFault.Unknown // com.bksd.monetization/StoreFault.Unknown.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.Unknown.toString|toString(){}[0]
+    }
+
+    final object AlreadyOwned : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.AlreadyOwned|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.AlreadyOwned.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.AlreadyOwned.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.AlreadyOwned.toString|toString(){}[0]
+    }
+
+    final object Cancelled : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.Cancelled|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.Cancelled.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.Cancelled.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.Cancelled.toString|toString(){}[0]
+    }
+
+    final object Network : com.bksd.monetization/StoreFault { // com.bksd.monetization/StoreFault.Network|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/StoreFault.Network.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.monetization/StoreFault.Network.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.monetization/StoreFault.Network.toString|toString(){}[0]
+    }
+}
+
+final class com.bksd.monetization/Entitlements { // com.bksd.monetization/Entitlements|null[0]
+    constructor <init>(com.bksd.monetization/Store, kotlin.collections/Map<kotlin/String, kotlin/String>) // com.bksd.monetization/Entitlements.<init>|<init>(com.bksd.monetization.Store;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val active // com.bksd.monetization/Entitlements.active|{}active[0]
+        final fun <get-active>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Set<kotlin/String>> // com.bksd.monetization/Entitlements.active.<get-active>|<get-active>(){}[0]
+
+    final suspend fun purchase(com.bksd.monetization/Product): com.bksd.foundation/Outcome<kotlin.collections/Set<kotlin/String>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Entitlements.purchase|purchase(com.bksd.monetization.Product){}[0]
+    final suspend fun refresh(): com.bksd.foundation/Outcome<kotlin.collections/Set<kotlin/String>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Entitlements.refresh|refresh(){}[0]
+}
+
+final class com.bksd.monetization/Product { // com.bksd.monetization/Product|null[0]
+    constructor <init>(kotlin/String, com.bksd.monetization/ProductType, kotlin/String, kotlin/String, kotlin/String) // com.bksd.monetization/Product.<init>|<init>(kotlin.String;com.bksd.monetization.ProductType;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val description // com.bksd.monetization/Product.description|{}description[0]
+        final fun <get-description>(): kotlin/String // com.bksd.monetization/Product.description.<get-description>|<get-description>(){}[0]
+    final val id // com.bksd.monetization/Product.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.bksd.monetization/Product.id.<get-id>|<get-id>(){}[0]
+    final val price // com.bksd.monetization/Product.price|{}price[0]
+        final fun <get-price>(): kotlin/String // com.bksd.monetization/Product.price.<get-price>|<get-price>(){}[0]
+    final val title // com.bksd.monetization/Product.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.bksd.monetization/Product.title.<get-title>|<get-title>(){}[0]
+    final val type // com.bksd.monetization/Product.type|{}type[0]
+        final fun <get-type>(): com.bksd.monetization/ProductType // com.bksd.monetization/Product.type.<get-type>|<get-type>(){}[0]
+
+    final fun component1(): kotlin/String // com.bksd.monetization/Product.component1|component1(){}[0]
+    final fun component2(): com.bksd.monetization/ProductType // com.bksd.monetization/Product.component2|component2(){}[0]
+    final fun component3(): kotlin/String // com.bksd.monetization/Product.component3|component3(){}[0]
+    final fun component4(): kotlin/String // com.bksd.monetization/Product.component4|component4(){}[0]
+    final fun component5(): kotlin/String // com.bksd.monetization/Product.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., com.bksd.monetization/ProductType = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): com.bksd.monetization/Product // com.bksd.monetization/Product.copy|copy(kotlin.String;com.bksd.monetization.ProductType;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/Product.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.monetization/Product.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.bksd.monetization/Product.toString|toString(){}[0]
+}
+
+final class com.bksd.monetization/Purchase { // com.bksd.monetization/Purchase|null[0]
+    constructor <init>(kotlin/String, kotlin/String, com.bksd.monetization/PurchaseState) // com.bksd.monetization/Purchase.<init>|<init>(kotlin.String;kotlin.String;com.bksd.monetization.PurchaseState){}[0]
+
+    final val productId // com.bksd.monetization/Purchase.productId|{}productId[0]
+        final fun <get-productId>(): kotlin/String // com.bksd.monetization/Purchase.productId.<get-productId>|<get-productId>(){}[0]
+    final val state // com.bksd.monetization/Purchase.state|{}state[0]
+        final fun <get-state>(): com.bksd.monetization/PurchaseState // com.bksd.monetization/Purchase.state.<get-state>|<get-state>(){}[0]
+    final val token // com.bksd.monetization/Purchase.token|{}token[0]
+        final fun <get-token>(): kotlin/String // com.bksd.monetization/Purchase.token.<get-token>|<get-token>(){}[0]
+
+    final fun component1(): kotlin/String // com.bksd.monetization/Purchase.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.bksd.monetization/Purchase.component2|component2(){}[0]
+    final fun component3(): com.bksd.monetization/PurchaseState // com.bksd.monetization/Purchase.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., com.bksd.monetization/PurchaseState = ...): com.bksd.monetization/Purchase // com.bksd.monetization/Purchase.copy|copy(kotlin.String;kotlin.String;com.bksd.monetization.PurchaseState){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.monetization/Purchase.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.monetization/Purchase.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.bksd.monetization/Purchase.toString|toString(){}[0]
+}
+
+final fun com.bksd.monetization/appStore(): com.bksd.monetization/Store // com.bksd.monetization/appStore|appStore(){}[0]

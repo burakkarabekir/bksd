@@ -1,0 +1,124 @@
+public final class com/bksd/monetization/Entitlements {
+	public fun <init> (Lcom/bksd/monetization/Store;Ljava/util/Map;)V
+	public final fun getActive ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun purchase (Lcom/bksd/monetization/Product;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun refresh (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/bksd/monetization/PlayStoreKt {
+	public static final fun playStore (Landroid/content/Context;Lkotlin/jvm/functions/Function0;)Lcom/bksd/monetization/Store;
+}
+
+public final class com/bksd/monetization/Product {
+	public fun <init> (Ljava/lang/String;Lcom/bksd/monetization/ProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/bksd/monetization/ProductType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lcom/bksd/monetization/ProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/bksd/monetization/Product;
+	public static synthetic fun copy$default (Lcom/bksd/monetization/Product;Ljava/lang/String;Lcom/bksd/monetization/ProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/monetization/Product;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPrice ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Lcom/bksd/monetization/ProductType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/ProductType : java/lang/Enum {
+	public static final field OneTime Lcom/bksd/monetization/ProductType;
+	public static final field Subscription Lcom/bksd/monetization/ProductType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/monetization/ProductType;
+	public static fun values ()[Lcom/bksd/monetization/ProductType;
+}
+
+public final class com/bksd/monetization/Purchase {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/bksd/monetization/PurchaseState;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcom/bksd/monetization/PurchaseState;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcom/bksd/monetization/PurchaseState;)Lcom/bksd/monetization/Purchase;
+	public static synthetic fun copy$default (Lcom/bksd/monetization/Purchase;Ljava/lang/String;Ljava/lang/String;Lcom/bksd/monetization/PurchaseState;ILjava/lang/Object;)Lcom/bksd/monetization/Purchase;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProductId ()Ljava/lang/String;
+	public final fun getState ()Lcom/bksd/monetization/PurchaseState;
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/PurchaseState : java/lang/Enum {
+	public static final field Pending Lcom/bksd/monetization/PurchaseState;
+	public static final field Purchased Lcom/bksd/monetization/PurchaseState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/monetization/PurchaseState;
+	public static fun values ()[Lcom/bksd/monetization/PurchaseState;
+}
+
+public abstract interface class com/bksd/monetization/Store {
+	public abstract fun ownedPurchases (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun products (Ljava/util/Set;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun purchase (Lcom/bksd/monetization/Product;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/bksd/monetization/StoreFault : com/bksd/foundation/Fault {
+}
+
+public final class com/bksd/monetization/StoreFault$AlreadyOwned : com/bksd/monetization/StoreFault {
+	public static final field INSTANCE Lcom/bksd/monetization/StoreFault$AlreadyOwned;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/StoreFault$Cancelled : com/bksd/monetization/StoreFault {
+	public static final field INSTANCE Lcom/bksd/monetization/StoreFault$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/StoreFault$Network : com/bksd/monetization/StoreFault {
+	public static final field INSTANCE Lcom/bksd/monetization/StoreFault$Network;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/StoreFault$NotAvailable : com/bksd/monetization/StoreFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/monetization/StoreFault$NotAvailable;
+	public static synthetic fun copy$default (Lcom/bksd/monetization/StoreFault$NotAvailable;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/monetization/StoreFault$NotAvailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/StoreFault$ProductNotFound : com/bksd/monetization/StoreFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/monetization/StoreFault$ProductNotFound;
+	public static synthetic fun copy$default (Lcom/bksd/monetization/StoreFault$ProductNotFound;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/monetization/StoreFault$ProductNotFound;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/monetization/StoreFault$Unknown : com/bksd/monetization/StoreFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/monetization/StoreFault$Unknown;
+	public static synthetic fun copy$default (Lcom/bksd/monetization/StoreFault$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/monetization/StoreFault$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
