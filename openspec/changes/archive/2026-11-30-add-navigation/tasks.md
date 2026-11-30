@@ -19,8 +19,8 @@
 
 ## 4. Documentation and integration
 
-- [ ] 4.1 AGENTS.md: current state for :navigation, DI row (Metro not adopted for 0.1), module map testing artifact
-- [ ] 4.2 Run every gate plus `openspec validate --strict`; all pass
+- [x] 4.1 AGENTS.md: current state for :navigation, DI row (Metro not adopted for 0.1), module map testing artifact
+- [x] 4.2 Run every gate plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

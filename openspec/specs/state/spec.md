@@ -63,3 +63,10 @@ The state module SHALL produce screen state from a composable computation with t
 #### Scenario: Dispatcher comes from the provider
 - **WHEN** screen state is produced with a test dispatcher provider
 - **THEN** updates are computed only when the test dispatcher runs
+
+### Requirement: Clearing a persisted value persists
+Clearing the pending deep link or the locale override SHALL persist like any other write, so a cleared value stays cleared after restart.
+
+#### Scenario: Cleared pending link stays cleared
+- **WHEN** a pending deep link is stored, then cleared, and the app restarts
+- **THEN** no pending deep link is restored
