@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -48,6 +49,9 @@ private data object Confirm : Route
 @Serializable
 private data object Info : Route
 
+@Serializable
+private data object Login : Route
+
 private val homeTab = Tab("home", Home)
 private val settingsTab = Tab("settings", Settings)
 
@@ -60,17 +64,18 @@ class NavHostUiTest {
             route<Detail>()
             route<Confirm>()
             route<Info>()
+            route<Login>()
+        }
+    private val store =
+        StateStore().apply {
+            setState(OnboardingCompletedKey, true)
+            setState(SessionKey, Session.LoggedIn(userId = "user-1"))
         }
 
     private fun ComposeUiTest.host(): Navigator {
         lateinit var navigator: Navigator
-        val store =
-            StateStore().apply {
-                setState(OnboardingCompletedKey, true)
-                setState(SessionKey, Session.LoggedIn(userId = "user-1"))
-            }
         setContent {
-            navigator = rememberNavigator(registry, store, Home, Home, persistentListOf(homeTab, settingsTab))
+            navigator = rememberNavigator(registry, store, Home, Login, persistentListOf(homeTab, settingsTab))
             Column {
                 NavHost(navigator = navigator, modifier = Modifier.weight(1f)) {
                     entry<Home> {
@@ -84,6 +89,7 @@ class NavHostUiTest {
                     entry<Detail> { route -> BasicText(text = "detail ${route.id}") }
                     entry<Confirm>(metadata = DialogSceneStrategy.dialog()) { BasicText(text = "confirm dialog") }
                     entry<Info>(metadata = SheetSceneStrategy.sheet()) { BasicText(text = "info sheet") }
+                    entry<Login> { BasicText(text = "login screen") }
                 }
                 TabBar(navigator = navigator, label = { tab -> "${tab.id} tab" })
             }
@@ -131,7 +137,7 @@ class NavHostUiTest {
             val navigator = host()
             navigator.navigate(Confirm)
             awaitText("confirm dialog")
-            onNodeWithText("home screen").assertExists()
+            onNodeWithText("home screen").assertIsDisplayed()
         }
 
     @Test
@@ -140,9 +146,38 @@ class NavHostUiTest {
             val navigator = host()
             navigator.navigate(Info)
             awaitText("info sheet")
-            onNodeWithText("home screen").assertExists()
+            onNodeWithText("home screen").assertIsDisplayed()
+            onNodeWithText("home tab").assertIsDisplayed()
             onNodeWithTag(SHEET_SCRIM_TAG).performClick()
             waitUntil(timeoutMillis = 5_000) { navigator.backStack.size == 1 }
             awaitGone("info sheet")
+        }
+
+    @Test
+    fun `logging out shows the auth root`() =
+        runComposeUiTest {
+            host()
+            store.setState(SessionKey, Session.LoggedOut)
+            awaitText("login screen")
+            store.setState(SessionKey, Session.LoggedIn(userId = "user-2"))
+            awaitText("home screen")
+            store.setState(SessionKey, Session.LoggedOut)
+            awaitText("login screen")
+        }
+
+    @Test
+    fun `logging out from a dialog route shows the auth root`() =
+        runComposeUiTest {
+            val navigator = host()
+            store.setState(SessionKey, Session.LoggedOut)
+            awaitText("login screen")
+            store.setState(SessionKey, Session.LoggedIn(userId = "user-2"))
+            awaitText("home screen")
+            navigator.selectTab(settingsTab)
+            awaitText("settings screen")
+            navigator.navigate(Confirm)
+            awaitText("confirm dialog")
+            store.setState(SessionKey, Session.LoggedOut)
+            awaitText("login screen")
         }
 }
