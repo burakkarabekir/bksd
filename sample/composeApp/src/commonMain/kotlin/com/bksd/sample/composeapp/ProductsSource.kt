@@ -2,6 +2,8 @@ package com.bksd.sample.composeapp
 
 import androidx.paging.PagingData
 import androidx.paging.map
+import com.bksd.foundation.Fault
+import com.bksd.foundation.Outcome
 import com.bksd.foundation.map
 import com.bksd.network.safeCall
 import com.bksd.paging.OffsetPage
@@ -38,6 +40,17 @@ private fun ProductDto.toEntity(position: Int): ProductEntity =
     ProductEntity(id = id, title = title, description = description, position = position)
 
 private fun ProductEntity.toProduct(): Product = Product(id = id, title = title, description = description)
+
+private fun ProductDto.toProduct(): Product = Product(id = id, title = title, description = description)
+
+internal suspend fun productDetail(
+    id: Int,
+    client: HttpClient,
+    database: ProductsDatabase,
+): Outcome<Product, Fault> {
+    database.products().byId(id)?.let { return Outcome.Success(it.toProduct()) }
+    return safeCall<ProductDto> { client.get("products/$id") }.map { it.toProduct() }
+}
 
 internal fun productsPager(
     client: HttpClient,

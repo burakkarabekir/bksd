@@ -6,8 +6,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.paging.PagingData
-import com.bksd.components.Button
-import com.bksd.components.ButtonStyle
 import com.bksd.components.ListItem
 import com.bksd.components.Screen
 import com.bksd.components.SnackbarHost
@@ -25,15 +23,12 @@ internal fun ProductsScreen(
     products: PagedItems<Product>,
     snackbarHostState: SnackbarHostState,
     onRefreshError: (Fault?) -> Unit,
-    onBack: () -> Unit,
+    onOpenProduct: (id: Int) -> Unit,
 ) {
     Screen(
         snackbarHost = { SnackbarHost(state = snackbarHostState) },
         topBar = {
-            TopBar(
-                title = "Paged list",
-                navigation = { Button(text = "Back", onClick = onBack, style = ButtonStyle.Ghost) },
-            )
+            TopBar(title = "Products")
         },
     ) {
         PagedColumn(
@@ -45,7 +40,11 @@ internal fun ProductsScreen(
             key = { product -> product.id },
             onRefreshError = onRefreshError,
         ) { product ->
-            ListItem(headline = product.title, supportingText = product.description)
+            ListItem(
+                headline = product.title,
+                supportingText = product.description,
+                onClick = { onOpenProduct(product.id) },
+            )
         }
     }
 }
@@ -63,6 +62,6 @@ private fun ProductsScreenPreview() {
         products = products,
         snackbarHostState = remember { SnackbarHostState() },
         onRefreshError = {},
-        onBack = {},
+        onOpenProduct = {},
     )
 }

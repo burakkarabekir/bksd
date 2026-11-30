@@ -29,6 +29,9 @@ interface ProductsDao {
     @Query("SELECT * FROM products ORDER BY position")
     fun pagingSource(): PagingSource<Int, ProductEntity>
 
+    @Query("SELECT * FROM products WHERE id = :id")
+    suspend fun byId(id: Int): ProductEntity?
+
     @Query("SELECT COUNT(*) FROM products")
     suspend fun count(): Int
 

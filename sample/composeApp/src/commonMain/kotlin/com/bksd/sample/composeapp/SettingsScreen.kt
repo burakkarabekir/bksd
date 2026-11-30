@@ -1,0 +1,67 @@
+package com.bksd.sample.composeapp
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.components.Screen
+import com.bksd.components.SegmentedControl
+import com.bksd.components.SettingsRow
+import com.bksd.components.TopBar
+import com.bksd.design.tokens.Tokens
+import com.bksd.state.ThemeMode
+import kotlinx.collections.immutable.persistentListOf
+
+private val themeModes = persistentListOf(ThemeMode.Auto, ThemeMode.Light, ThemeMode.Dark)
+private val themeModeLabels = persistentListOf("Auto", "Light", "Dark")
+
+@Composable
+internal fun SettingsScreen(
+    userName: String,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
+    onOpenCatalog: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onLogOut: () -> Unit,
+) {
+    Screen(topBar = { TopBar(title = "Settings") }) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(Tokens.spacing.space4),
+            verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
+        ) {
+            BasicText(
+                text = "Logged in as $userName",
+                style = Tokens.typography.bodyMedium.copy(color = Tokens.colors.onSurfaceVariant),
+            )
+            BasicText(
+                text = "Theme",
+                style = Tokens.typography.titleMedium.copy(color = Tokens.colors.onBackground),
+            )
+            SegmentedControl(
+                options = themeModeLabels,
+                selectedIndex = themeModes.indexOf(themeMode),
+                onSelect = { index -> onThemeModeChange(themeModes[index]) },
+            )
+            SettingsRow(title = "Component catalog", supportingText = "Every bksd component", onClick = onOpenCatalog)
+            SettingsRow(title = "About", onClick = onOpenAbout)
+            SettingsRow(title = "Log out", onClick = onLogOut)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun SettingsScreenPreview() {
+    SettingsScreen(
+        userName = "Ada",
+        themeMode = ThemeMode.Auto,
+        onThemeModeChange = {},
+        onOpenCatalog = {},
+        onOpenAbout = {},
+        onLogOut = {},
+    )
+}

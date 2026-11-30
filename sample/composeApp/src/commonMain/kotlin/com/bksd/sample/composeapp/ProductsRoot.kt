@@ -10,7 +10,7 @@ private const val REFRESH_FAILED_MESSAGE = "Showing saved products. Refresh fail
 @Composable
 internal fun ProductsRoot(
     dependencies: SampleDependencies,
-    onBack: () -> Unit,
+    onOpenProduct: (id: Int) -> Unit,
 ) {
     val products =
         remember(dependencies) {
@@ -21,6 +21,6 @@ internal fun ProductsRoot(
         products = products,
         snackbarHostState = snackbarHostState,
         onRefreshError = { snackbarHostState.show(REFRESH_FAILED_MESSAGE) },
-        onBack = onBack,
+        onOpenProduct = onOpenProduct,
     )
 }

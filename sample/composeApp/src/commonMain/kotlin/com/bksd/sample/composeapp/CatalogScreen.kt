@@ -49,14 +49,19 @@ internal fun CatalogScreen(
     onThemeSelect: (Int) -> Unit,
     darkIndex: Int,
     onDarkSelect: (Int) -> Unit,
-    onOpenPagedList: () -> Unit,
+    onBack: () -> Unit,
 ) {
     val snackbarState = remember { SnackbarHostState() }
     var dialogShown by remember { mutableStateOf(false) }
     var fieldValue by remember { mutableStateOf("") }
 
     Screen(
-        topBar = { TopBar(title = "bksd catalog") },
+        topBar = {
+            TopBar(
+                title = "Component catalog",
+                navigation = { Button(text = "Back", onClick = onBack, style = ButtonStyle.Ghost) },
+            )
+        },
         snackbarHost = { SnackbarHost(state = snackbarState) },
     ) {
         Column(
@@ -133,9 +138,6 @@ internal fun CatalogScreen(
                 )
             }
 
-            SectionTitle(text = "Paging")
-            Button(text = "Open paged list", onClick = onOpenPagedList)
-
             SectionTitle(text = "Templates")
             TemplateBox {
                 SplashScreen(title = "bksd")
@@ -200,7 +202,7 @@ private fun CatalogScreenPreview() {
         onThemeSelect = {},
         darkIndex = 0,
         onDarkSelect = {},
-        onOpenPagedList = {},
+        onBack = {},
     )
 }
 

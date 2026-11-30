@@ -16,10 +16,10 @@
 
 ## 3. Sample M4 flow
 
-- [ ] 3.1 Routes, registry, tabs, dependencies (state store, data store, inbox) on both platforms, splash until restored, theme from state
-- [ ] 3.2 Onboarding, login, products → detail, settings, catalog, logout dialog, about sheet screens (Root/Screen, previews)
-- [ ] 3.3 Platform deep links: Android intent filter + activity, iOS URL scheme + `onOpenURL`
-- [ ] 3.4 Emulator verification of the full flow per the design
+- [x] 3.1 Routes, registry, tabs, dependencies (state store, data store, inbox) on both platforms, splash until restored, theme from state
+- [x] 3.2 Onboarding, login, products → detail, settings, catalog, logout dialog, about sheet screens (Root/Screen, previews)
+- [x] 3.3 Platform deep links: Android intent filter + activity, iOS URL scheme + `onOpenURL`
+- [x] 3.4 Emulator verification of the full flow per the design
 
 ## 4. Documentation and integration
 
