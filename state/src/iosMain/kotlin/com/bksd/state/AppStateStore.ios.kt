@@ -16,7 +16,12 @@ public fun appStateStore(
     dispatcherProvider: DispatcherProvider = DispatcherProvider(),
 ): StateStore =
     appStateStore(
-        dataStore = dataStore(defaultDataStoreDirectory() / STATE_STORE_FILE_NAME, StateStoreSerializer, dispatcherProvider),
+        dataStore =
+            dataStore(
+                defaultDataStoreDirectory() / STATE_STORE_FILE_NAME,
+                StateStoreSerializer,
+                dispatcherProvider,
+            ),
         scope = scope,
         dispatcherProvider = dispatcherProvider,
     )

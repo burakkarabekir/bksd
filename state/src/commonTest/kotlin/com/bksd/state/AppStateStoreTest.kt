@@ -9,7 +9,6 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import com.bksd.store.prefs.dataStore
-import kotlin.test.Test
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,9 +17,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okio.Path
+import kotlin.test.Test
 
 class AppStateStoreTest {
-
     private val tempDir = testTempDirectory()
 
     private class Wired(
@@ -36,15 +35,17 @@ class AppStateStoreTest {
     private fun fileText(path: Path): String =
         if (testFileSystem.exists(path)) testFileSystem.read(path) { readUtf8() } else ""
 
-    private suspend fun awaitTrue(what: String, condition: () -> Boolean) =
-        withContext(Dispatchers.Default) {
-            withTimeout(20_000) {
-                while (!condition()) {
-                    Snapshot.sendApplyNotifications()
-                    delay(50)
-                }
+    private suspend fun awaitTrue(
+        what: String,
+        condition: () -> Boolean,
+    ) = withContext(Dispatchers.Default) {
+        withTimeout(20_000) {
+            while (!condition()) {
+                Snapshot.sendApplyNotifications()
+                delay(50)
             }
         }
+    }
 
     @Test
     fun `shared state survives rewiring on the same file`() =
@@ -68,6 +69,26 @@ class AppStateStoreTest {
 
             assertThat(theme.value).isEqualTo(ThemeMode.Dark)
             assertThat(session.value).isEqualTo(Session.LoggedIn(userId = "user-1"))
+            second.scope.cancel()
+        }
+
+    @Test
+    fun `a cleared pending deep link stays cleared after rewiring`() =
+        blockingTest {
+            val path = tempDir / "statestore.preferences_pb"
+            val fileStore = dataStore(path, StateStoreSerializer)
+            val first = wire(fileStore)
+
+            first.store.setState(PendingDeepLinkKey, "bksd://product/7")
+            Snapshot.sendApplyNotifications()
+            awaitTrue("link persisted") { fileText(path).contains("bksd://product/7") }
+            first.store.setState(PendingDeepLinkKey, "")
+            Snapshot.sendApplyNotifications()
+            awaitTrue("clear persisted") { !fileText(path).contains("bksd://product/7") }
+            first.scope.cancel()
+
+            val second = wire(fileStore)
+            assertThat(second.store.getState(PendingDeepLinkKey).value).isEqualTo("")
             second.scope.cancel()
         }
 

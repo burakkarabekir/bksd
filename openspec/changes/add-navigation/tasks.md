@@ -2,7 +2,7 @@
 
 ## 1. State keys
 
-- [ ] 1.1 Make `PendingDeepLinkKey` and `LocaleKey` non-null `String` (`""` = none), update state tests, add the cleared-pending-link persistence test; update the :state ABI dumps
+- [x] 1.1 Make `PendingDeepLinkKey` and `LocaleKey` non-null `String` (`""` = none), update state tests, add the cleared-pending-link persistence test; update the :state ABI dumps
 
 ## 2. Navigation module
 

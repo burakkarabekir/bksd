@@ -8,10 +8,11 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 public sealed interface Session {
-
     @Serializable
     public data object LoggedOut : Session
 
     @Serializable
-    public data class LoggedIn(public val userId: String) : Session
+    public data class LoggedIn(
+        public val userId: String,
+    ) : Session
 }

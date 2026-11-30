@@ -4,7 +4,6 @@ import androidx.appstate.datastore.PersistToDataStore
 import androidx.appstate.statestore.StateStoreKey
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.builtins.serializer
 
 /** Session key, persisted under the contract name "session". Default [Session.LoggedOut]. */
@@ -25,13 +24,16 @@ public data object ThemeModeKey :
     override val serializer: KSerializer<ThemeMode> get() = ThemeMode.serializer()
 }
 
-/** BCP-47 locale override, persisted under "locale". Default null (system locale). */
+/**
+ * BCP-47 locale override, persisted under "locale". Empty means the system locale; the
+ * default. Non-null because AppState never persists a null value, so clearing must write "".
+ */
 @Serializable
 public data object LocaleKey :
-    StateStoreKey<String?>(defaultValue = null),
-    PersistToDataStore<String?> {
+    StateStoreKey<String>(defaultValue = ""),
+    PersistToDataStore<String> {
     override val name: String get() = "locale"
-    override val serializer: KSerializer<String?> get() = String.serializer().nullable
+    override val serializer: KSerializer<String> get() = String.serializer()
 }
 
 /** Whether onboarding finished, persisted under "onboarding_completed". Default false. */
@@ -43,11 +45,14 @@ public data object OnboardingCompletedKey :
     override val serializer: KSerializer<Boolean> get() = Boolean.serializer()
 }
 
-/** A deep link awaiting replay after login, persisted under "pending_deep_link". Default null. */
+/**
+ * A deep link awaiting replay after login, persisted under "pending_deep_link". Empty means
+ * none; the default. Non-null because AppState never persists a null value, so clearing must write "".
+ */
 @Serializable
 public data object PendingDeepLinkKey :
-    StateStoreKey<String?>(defaultValue = null),
-    PersistToDataStore<String?> {
+    StateStoreKey<String>(defaultValue = ""),
+    PersistToDataStore<String> {
     override val name: String get() = "pending_deep_link"
-    override val serializer: KSerializer<String?> get() = String.serializer().nullable
+    override val serializer: KSerializer<String> get() = String.serializer()
 }

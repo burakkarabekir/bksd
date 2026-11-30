@@ -10,7 +10,6 @@ import com.bksd.foundation.testing.TestDispatcherProvider
 import kotlin.test.Test
 
 class ScreenStateTest {
-
     @Test
     fun `produced state follows its inputs`() =
         transformTest {

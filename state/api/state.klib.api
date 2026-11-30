@@ -64,11 +64,11 @@ sealed interface com.bksd.state/Session { // com.bksd.state/Session|null[0]
     }
 }
 
-final object com.bksd.state/LocaleKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String?>, androidx.appstate.statestore/StateStoreKey<kotlin/String?>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/LocaleKey|null[0]
+final object com.bksd.state/LocaleKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String>, androidx.appstate.statestore/StateStoreKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/LocaleKey|null[0]
     final val name // com.bksd.state/LocaleKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/LocaleKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/LocaleKey.serializer|{}serializer[0]
-        final fun <get-serializer>(): kotlinx.serialization/KSerializer<kotlin/String?> // com.bksd.state/LocaleKey.serializer.<get-serializer>|<get-serializer>(){}[0]
+        final fun <get-serializer>(): kotlinx.serialization/KSerializer<kotlin/String> // com.bksd.state/LocaleKey.serializer.<get-serializer>|<get-serializer>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.state/LocaleKey.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.bksd.state/LocaleKey.hashCode|hashCode(){}[0]
@@ -90,11 +90,11 @@ final object com.bksd.state/OnboardingCompletedKey : androidx.appstate.datastore
     final fun toString(): kotlin/String // com.bksd.state/OnboardingCompletedKey.toString|toString(){}[0]
 }
 
-final object com.bksd.state/PendingDeepLinkKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String?>, androidx.appstate.statestore/StateStoreKey<kotlin/String?>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/PendingDeepLinkKey|null[0]
+final object com.bksd.state/PendingDeepLinkKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String>, androidx.appstate.statestore/StateStoreKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/PendingDeepLinkKey|null[0]
     final val name // com.bksd.state/PendingDeepLinkKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/PendingDeepLinkKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/PendingDeepLinkKey.serializer|{}serializer[0]
-        final fun <get-serializer>(): kotlinx.serialization/KSerializer<kotlin/String?> // com.bksd.state/PendingDeepLinkKey.serializer.<get-serializer>|<get-serializer>(){}[0]
+        final fun <get-serializer>(): kotlinx.serialization/KSerializer<kotlin/String> // com.bksd.state/PendingDeepLinkKey.serializer.<get-serializer>|<get-serializer>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.state/PendingDeepLinkKey.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.bksd.state/PendingDeepLinkKey.hashCode|hashCode(){}[0]
