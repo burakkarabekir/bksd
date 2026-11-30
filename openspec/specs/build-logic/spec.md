@@ -45,3 +45,10 @@ The publish convention SHALL add the GitHub Packages repository named in the roo
 #### Scenario: Builds without credentials still work
 - **WHEN** a build runs that does not publish to GitHub Packages and no credentials are set
 - **THEN** the build succeeds
+
+### Requirement: Published POMs declare the license
+Every POM the publish convention generates SHALL declare the MIT license with its name and URL.
+
+#### Scenario: Module POM carries the license
+- **WHEN** the POM of a published module or the BOM is generated
+- **THEN** it lists the MIT License with the URL https://opensource.org/licenses/MIT

@@ -199,3 +199,7 @@ val isPremium = "premium" in entitlements.active.value
 - Gates before every commit: `./gradlew :sample:androidApp:assembleDebug testAndroidHostTest iosSimulatorArm64Test :sample:composeApp:linkDebugFrameworkIosSimulatorArm64 checkLegacyAbi checkComposeStability`, plus `checkBomCoverage` for releases.
 - Releasing: set `version` in `gradle.properties`, commit, and push the tag `v<version>`. The `Publish` workflow checks the tag against the version, runs `checkBomCoverage` and `checkLegacyAbi`, and publishes every module and the BOM to GitHub Packages.
 - `docs/plan.md`: the plan the repo started from.
+
+## License
+
+bksd is released under the [MIT License](LICENSE).

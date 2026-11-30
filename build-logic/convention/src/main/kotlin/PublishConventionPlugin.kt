@@ -26,6 +26,12 @@ class PublishConventionPlugin : Plugin<Project> {
                     pom {
                         name.set(artifactIdBase)
                         description.set("bksd SDK module $modulePath")
+                        licenses {
+                            license {
+                                name.set("MIT License")
+                                url.set("https://opensource.org/licenses/MIT")
+                            }
+                        }
                     }
                 }
                 providers.gradleProperty(GITHUB_PACKAGES_URL_PROPERTY).orNull?.let { packagesUrl ->

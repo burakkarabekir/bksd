@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- MIT license; published POMs declare it.
+
 ## 0.1.0 — 2026-11-30
 
 First release: 20 modules plus the BOM, published to GitHub Packages.
@@ -25,4 +31,4 @@ First release: 20 modules plus the BOM, published to GitHub Packages.
 - No server-side purchase validation: client-side entitlements can be tampered with on compromised devices.
 - Push notifications are a seam only; no FCM or APNs SDK is bundled.
 - GitHub Packages needs a GitHub token with `read:packages` to download, even for public packages; bksd is not on Maven Central.
-- No license file yet.
+- The 0.1.0 POMs declare no license; the repository has been MIT-licensed since 2026-11-30 (see `LICENSE`).
