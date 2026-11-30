@@ -31,6 +31,8 @@ internal fun SettingsScreen(
     onNotificationsAccess: () -> Unit,
     testNotificationLabel: String,
     onSendTestNotification: () -> Unit,
+    premiumActive: Boolean,
+    onOpenPremium: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
@@ -60,6 +62,11 @@ internal fun SettingsScreen(
                 onClick = onNotificationsAccess,
             )
             SettingsRow(
+                title = "Premium",
+                supportingText = if (premiumActive) "Active" else "Unlock the premium badge",
+                onClick = onOpenPremium,
+            )
+            SettingsRow(
                 title = "Send test notification",
                 supportingText = testNotificationLabel,
                 onClick = onSendTestNotification,
@@ -84,6 +91,8 @@ private fun SettingsScreenPreview() {
         onNotificationsAccess = {},
         testNotificationLabel = "Schedules a notification that opens a product",
         onSendTestNotification = {},
+        premiumActive = false,
+        onOpenPremium = {},
         onOpenCatalog = {},
         onOpenAbout = {},
         onLogOut = {},

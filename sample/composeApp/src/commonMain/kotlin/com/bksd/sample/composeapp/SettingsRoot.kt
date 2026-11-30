@@ -1,6 +1,7 @@
 package com.bksd.sample.composeapp
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ internal fun SettingsRoot(
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
+    onOpenPremium: () -> Unit,
 ) {
     val stateStore = dependencies.stateStore
     val camera = rememberPermissionState(Permission.Camera)
@@ -41,6 +43,7 @@ internal fun SettingsRoot(
     var testNotificationLabel by remember { mutableStateOf(TEST_NOTIFICATION_IDLE) }
     val themeMode by stateStore.getState(ThemeModeKey)
     val session by stateStore.getState(SessionKey)
+    val entitlements by dependencies.entitlements.active.collectAsState()
     SettingsScreen(
         userName = (session as? Session.LoggedIn)?.userId.orEmpty(),
         themeMode = themeMode,
@@ -71,6 +74,8 @@ internal fun SettingsRoot(
                     }
             }
         },
+        premiumActive = PREMIUM_ENTITLEMENT in entitlements,
+        onOpenPremium = onOpenPremium,
         onOpenCatalog = onOpenCatalog,
         onOpenAbout = onOpenAbout,
         onLogOut = onLogOut,

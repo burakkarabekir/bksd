@@ -46,3 +46,9 @@ public fun appStore(): Store                                                    
 - `BillingFaultTest` (androidHostTest) and `StoreKitFaultTest` (iosTest): code mapping.
 - `FakeStoreTest`.
 - Emulator: Premium demo unlocks and restores; "Check Google Play" reports a typed fault (no account / product).
+
+## Apply-time findings
+
+- Kotlin/Native maps StoreKit's `NS_ENUM`s to enum classes (`SKErrorCode.X.value`, `SKPaymentTransactionState.X`), and an Objective-C subclass's companion cannot hold fields, so the shared transaction observer is a top-level lazy value.
+- On the emulator (Play Store installed, no billing-capable account) the client's initial setup succeeds and the first query's auto-reconnect fails with `BILLING_UNAVAILABLE`, surfacing as `SERVICE_DISCONNECTED`. That code now maps to `NotAvailable(message)` rather than `Network` (only `NETWORK_ERROR`/`SERVICE_TIMEOUT` are network faults); the sample reports "billing unavailable (Service connection is disconnected.)".
+- Verified: demo-store purchase unlocks Premium in the sample and Settings reflects it; the Play adapter connects and returns a typed fault. Unverified (needs store accounts and configured products): real Play and App Store purchase sheets, acknowledgement and restore.

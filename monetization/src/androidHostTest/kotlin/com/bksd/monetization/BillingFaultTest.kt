@@ -15,6 +15,7 @@ class BillingFaultTest {
         assertThat(
             billingFault(BillingResponseCode.BILLING_UNAVAILABLE, "no account"),
         ).isEqualTo(StoreFault.NotAvailable("no account"))
+        assertThat(billingFault(BillingResponseCode.SERVICE_DISCONNECTED, "gone")).isEqualTo(StoreFault.NotAvailable("gone"))
         assertThat(billingFault(BillingResponseCode.NETWORK_ERROR, null)).isEqualTo(StoreFault.Network)
         assertThat(billingFault(BillingResponseCode.DEVELOPER_ERROR, "bad")).isEqualTo(StoreFault.Unknown("bad"))
     }

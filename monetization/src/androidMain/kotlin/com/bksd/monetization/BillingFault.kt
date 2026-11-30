@@ -15,11 +15,11 @@ internal fun billingFault(
 
         BillingResponseCode.BILLING_UNAVAILABLE,
         BillingResponseCode.SERVICE_UNAVAILABLE,
+        BillingResponseCode.SERVICE_DISCONNECTED,
         BillingResponseCode.FEATURE_NOT_SUPPORTED,
         -> StoreFault.NotAvailable(message)
 
         BillingResponseCode.NETWORK_ERROR,
-        BillingResponseCode.SERVICE_DISCONNECTED,
         BillingResponseCode.SERVICE_TIMEOUT,
         -> StoreFault.Network
 

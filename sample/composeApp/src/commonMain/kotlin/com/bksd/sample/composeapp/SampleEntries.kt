@@ -32,8 +32,10 @@ internal fun EntryProviderScope<Route>.sampleEntries(
             onOpenCatalog = { navigator.navigate(CatalogRoute) },
             onOpenAbout = { navigator.navigate(AboutRoute) },
             onLogOut = { navigator.navigate(LogoutRoute) },
+            onOpenPremium = { navigator.navigate(PremiumRoute) },
         )
     }
+    entry<PremiumRoute> { PremiumRoot(dependencies = dependencies, onBack = { navigator.back() }) }
     entry<CatalogRoute> { CatalogRoot(onBack = { navigator.back() }) }
     entry<LogoutRoute>(metadata = DialogSceneStrategy.dialog()) {
         LogoutDialog(

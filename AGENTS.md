@@ -40,6 +40,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:notifications` is implemented (change `add-notifications`), published as `bksd-notifications` (no Compose): `Notifier.show` / `schedule(after)` / `cancel(id)` returning `Outcome<Unit, NotificationFault>` (`NotPermitted`, `Unavailable`), `LocalNotification(id, title, body, deepLink?)`. Android: `notifier(context, NotificationChannelSpec(id, name), smallIcon)` posts with the framework builder, schedules inexactly via `AlarmManager.setAndAllowWhileIdle` into the library's non-exported `ScheduledNotificationReceiver` (no exact-alarm permission), and a tap fires `ACTION_VIEW` with the deep link at the app's own package, so the existing intent → `DeepLinkInbox` path handles it. iOS: `notifier()` on `UNUserNotificationCenter`; `installNotificationHandling(onDeepLink)` makes bksd the center's delegate (foreground banners; taps deliver `userInfo["deep_link"]`). Push is a seam only (no FCM/APNs SDK): `PushPayload` keys (`title`, `body`, `deep_link`, `id`) and `pushNotification(data)`. Verified on the emulator: scheduled notification in the background, warm and cold-start taps opening the product detail, and `NotPermitted` without permission. Channel name and icon are the app's.
 
+`:monetization` is implemented (change `add-monetization`), published as `bksd-monetization` with `bksd-monetization-testing` (`FakeStore`) — **M5 is done**: `Store` (`products(ids)`, `purchase(product)`, `ownedPurchases()`, all `Outcome<_, StoreFault>` with `NotAvailable`, `Cancelled`, `ProductNotFound(id)`, `AlreadyOwned`, `Network`, `Unknown`), `Product`/`Purchase` models, and `Entitlements(store, grants)` whose `active` set is exactly the granted entitlements of completed owned purchases (pending grants nothing; the store is the source of truth, nothing persisted). Android: `playStore(context, currentActivity)` on Play Billing 9.1.0 (auto-reconnect, pending one-time purchases, first subscription offer, acknowledgement; `SERVICE_DISCONNECTED` maps to `NotAvailable`). iOS: `appStore()` on StoreKit 1 — StoreKit 2 is Swift-only; Kotlin/Native exposes StoreKit enums as enum classes and forbids fields on an ObjC subclass's companion. No server-side receipt validation (backend-specific); client-side entitlements can be tampered with on compromised devices. The sample's Premium screen buys and restores on the demo `FakeStore`, and "Check platform store" exercises the real adapter (on the emulator: a typed "billing unavailable"). Real purchase sheets need store accounts and remain unverified.
+
 The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
@@ -103,7 +105,8 @@ build-logic/              convention plugins
 :permissions              runtime permission status, requests, settings
 :permissions:testing      published FakePermissionState (bksd-permissions-testing)
 :notifications            local notifications, deep-link taps, push payload seam
-:monetization             purchases and subscription entitlements (planned, M5)
+:monetization             store abstraction, entitlements, Play Billing and StoreKit adapters
+:monetization:testing     published FakeStore (bksd-monetization-testing)
 :bom                      version alignment
 :sample:composeApp        KMP library with the sample's App(), wiring and screens
 :sample:androidApp        thin Android shell

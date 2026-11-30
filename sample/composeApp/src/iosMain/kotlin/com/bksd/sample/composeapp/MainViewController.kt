@@ -1,6 +1,7 @@
 package com.bksd.sample.composeapp
 
 import androidx.compose.ui.window.ComposeUIViewController
+import com.bksd.monetization.appStore
 import com.bksd.notifications.installNotificationHandling
 import com.bksd.notifications.notifier
 import com.bksd.state.appStateStore
@@ -17,6 +18,7 @@ private val dependencies: SampleDependencies by lazy {
             roomDatabaseBuilder(databasePath("products.db"), ProductsDatabaseConstructor::initialize).build(),
         stateStore = appStateStore(CoroutineScope(SupervisorJob() + Dispatchers.Default)),
         notifier = notifier(),
+        platformStore = appStore(),
     )
     installNotificationHandling(built::handleDeepLink)
     built

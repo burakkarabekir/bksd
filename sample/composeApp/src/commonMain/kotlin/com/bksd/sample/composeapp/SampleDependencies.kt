@@ -2,6 +2,8 @@ package com.bksd.sample.composeapp
 
 import androidx.appstate.statestore.StateStore
 import androidx.compose.runtime.Stable
+import com.bksd.monetization.Entitlements
+import com.bksd.monetization.Store
 import com.bksd.navigation.DeepLinkInbox
 import com.bksd.network.httpClient
 import com.bksd.notifications.Notifier
@@ -12,9 +14,12 @@ class SampleDependencies(
     val productsDatabase: ProductsDatabase,
     val stateStore: StateStore,
     val notifier: Notifier,
+    val platformStore: Store,
     val httpClient: HttpClient = httpClient(baseUrl = "https://dummyjson.com/"),
 ) {
     internal val deepLinkInbox = DeepLinkInbox()
+
+    internal val entitlements = Entitlements(demoStore, grants = mapOf(PREMIUM_PRODUCT_ID to PREMIUM_ENTITLEMENT))
 
     fun handleDeepLink(uri: String) {
         deepLinkInbox.post(uri)
