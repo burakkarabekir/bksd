@@ -1,6 +1,5 @@
 package com.bksd.state
 
-import androidx.appstate.datastore.PersistToDataStore
 import androidx.appstate.statestore.StateStoreKey
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -10,7 +9,7 @@ import kotlinx.serialization.builtins.serializer
 @Serializable
 public data object SessionKey :
     StateStoreKey<Session>(defaultValue = Session.LoggedOut),
-    PersistToDataStore<Session> {
+    PersistedKey<Session> {
     override val name: String get() = "session"
     override val serializer: KSerializer<Session> get() = Session.serializer()
 }
@@ -19,7 +18,7 @@ public data object SessionKey :
 @Serializable
 public data object ThemeModeKey :
     StateStoreKey<ThemeMode>(defaultValue = ThemeMode.Auto),
-    PersistToDataStore<ThemeMode> {
+    PersistedKey<ThemeMode> {
     override val name: String get() = "theme_mode"
     override val serializer: KSerializer<ThemeMode> get() = ThemeMode.serializer()
 }
@@ -31,7 +30,7 @@ public data object ThemeModeKey :
 @Serializable
 public data object LocaleKey :
     StateStoreKey<String>(defaultValue = ""),
-    PersistToDataStore<String> {
+    PersistedKey<String> {
     override val name: String get() = "locale"
     override val serializer: KSerializer<String> get() = String.serializer()
 }
@@ -40,7 +39,7 @@ public data object LocaleKey :
 @Serializable
 public data object OnboardingCompletedKey :
     StateStoreKey<Boolean>(defaultValue = false),
-    PersistToDataStore<Boolean> {
+    PersistedKey<Boolean> {
     override val name: String get() = "onboarding_completed"
     override val serializer: KSerializer<Boolean> get() = Boolean.serializer()
 }
@@ -52,7 +51,7 @@ public data object OnboardingCompletedKey :
 @Serializable
 public data object PendingDeepLinkKey :
     StateStoreKey<String>(defaultValue = ""),
-    PersistToDataStore<String> {
+    PersistedKey<String> {
     override val name: String get() = "pending_deep_link"
     override val serializer: KSerializer<String> get() = String.serializer()
 }

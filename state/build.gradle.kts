@@ -12,7 +12,6 @@ kotlin {
         commonMain.dependencies {
             api(projects.store.prefs)
             api(libs.androidx.appstate.statestore)
-            api(libs.androidx.appstate.statestore.datastore)
             api(libs.androidx.appstate.transform)
             api(libs.androidx.savedstate)
         }

@@ -17,7 +17,7 @@ import com.bksd.state.awaitRestored
 fun App(dependencies: SampleDependencies) {
     var restored by remember { mutableStateOf(false) }
     LaunchedEffect(dependencies) {
-        dependencies.stateStore.awaitRestored(dependencies.stateDataStore)
+        dependencies.stateStore.awaitRestored()
         restored = true
     }
     val themeMode by dependencies.stateStore.getState(ThemeModeKey)

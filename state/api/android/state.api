@@ -11,10 +11,10 @@ public final class com/bksd/state/AppStateStore_androidKt {
 }
 
 public final class com/bksd/state/AwaitRestoredKt {
-	public static final fun awaitRestored (Landroidx/appstate/statestore/StateStore;Landroidx/datastore/core/DataStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun awaitRestored (Landroidx/appstate/statestore/StateStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class com/bksd/state/LocaleKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {
+public final class com/bksd/state/LocaleKey : androidx/appstate/statestore/StateStoreKey, com/bksd/state/PersistedKey {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/state/LocaleKey;
 	public fun equals (Ljava/lang/Object;)Z
@@ -25,7 +25,7 @@ public final class com/bksd/state/LocaleKey : androidx/appstate/statestore/State
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/bksd/state/OnboardingCompletedKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {
+public final class com/bksd/state/OnboardingCompletedKey : androidx/appstate/statestore/StateStoreKey, com/bksd/state/PersistedKey {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/state/OnboardingCompletedKey;
 	public fun equals (Ljava/lang/Object;)Z
@@ -36,7 +36,7 @@ public final class com/bksd/state/OnboardingCompletedKey : androidx/appstate/sta
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/bksd/state/PendingDeepLinkKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {
+public final class com/bksd/state/PendingDeepLinkKey : androidx/appstate/statestore/StateStoreKey, com/bksd/state/PersistedKey {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/state/PendingDeepLinkKey;
 	public fun equals (Ljava/lang/Object;)Z
@@ -45,6 +45,32 @@ public final class com/bksd/state/PendingDeepLinkKey : androidx/appstate/statest
 	public fun hashCode ()I
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/bksd/state/PersistedKey {
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getSerializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/bksd/state/PersistedState {
+	public static final field $stable I
+	public static final field Companion Lcom/bksd/state/PersistedState$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+}
+
+public final class com/bksd/state/PersistedState$Companion {
+	public final fun getEmpty ()Lcom/bksd/state/PersistedState;
+}
+
+public final class com/bksd/state/PersistedStateSerializer : androidx/datastore/core/okio/OkioSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/state/PersistedStateSerializer;
+	public fun getDefaultValue ()Lcom/bksd/state/PersistedState;
+	public synthetic fun getDefaultValue ()Ljava/lang/Object;
+	public fun readFrom (Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeTo (Lcom/bksd/state/PersistedState;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun writeTo (Ljava/lang/Object;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/bksd/state/ScreenStateKt {
@@ -98,7 +124,7 @@ public final class com/bksd/state/Session$LoggedOut : com/bksd/state/Session {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class com/bksd/state/SessionKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {
+public final class com/bksd/state/SessionKey : androidx/appstate/statestore/StateStoreKey, com/bksd/state/PersistedKey {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/state/SessionKey;
 	public fun equals (Ljava/lang/Object;)Z
@@ -123,7 +149,7 @@ public final class com/bksd/state/ThemeMode$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class com/bksd/state/ThemeModeKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {
+public final class com/bksd/state/ThemeModeKey : androidx/appstate/statestore/StateStoreKey, com/bksd/state/PersistedKey {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/state/ThemeModeKey;
 	public fun equals (Ljava/lang/Object;)Z

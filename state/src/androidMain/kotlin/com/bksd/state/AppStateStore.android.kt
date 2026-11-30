@@ -1,8 +1,6 @@
 package com.bksd.state
 
 import android.content.Context
-import androidx.appstate.datastore.StateStorePreferences
-import androidx.appstate.datastore.StateStoreSerializer
 import androidx.appstate.statestore.StateStore
 import androidx.datastore.core.DataStore
 import com.bksd.foundation.coroutines.DispatcherProvider
@@ -14,8 +12,8 @@ import kotlinx.coroutines.CoroutineScope
 public fun appStateDataStore(
     context: Context,
     dispatcherProvider: DispatcherProvider = DispatcherProvider(),
-): DataStore<StateStorePreferences> =
-    dataStore(defaultDataStoreDirectory(context) / STATE_STORE_FILE_NAME, StateStoreSerializer, dispatcherProvider)
+): DataStore<PersistedState> =
+    dataStore(defaultDataStoreDirectory(context) / STATE_STORE_FILE_NAME, PersistedStateSerializer, dispatcherProvider)
 
 /** [appStateStore] on [appStateDataStore]. */
 public fun appStateStore(

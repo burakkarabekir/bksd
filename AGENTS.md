@@ -34,6 +34,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:navigation` is implemented (change `add-navigation`), published as `bksd-navigation` with `bksd-navigation-testing` (`FakeNavigator`, `NavigatorOperation`): `Route : NavKey` (`@Immutable`, `requiresAuth` as a getter), `routeRegistry { route<R>(deepLinkPatterns…) { backStack } }` aggregating the `polymorphic(Route::class)` serializers iOS needs and Nav3 `UriDeepLinkMatcher(…).withBackStack` matchers, `AppRoot` derived by `appRoot(onboardingCompleted, session)`, `Tab(id, root)`, and the `@Stable Navigator` interface (`navigate` with auth guard, single-top and a 300 ms double-tap window; `back` popping then returning to the start tab then reporting not handled; `popUpTo`; `replaceStack`; `selectTab` with reselect-to-root; `handleDeepLink`). `rememberNavigator(registry, stateStore, onboardingStart, authStart, tabs, deepLinkInbox)` persists stacks with `rememberSerializable`, resets a root's stacks when it is left, replays and clears `PendingDeepLinkKey` on reaching main, and drains a `DeepLinkInbox` platform code posts into. Navigation 3 runtime 1.2.2 is `api`. Deep-link tests are `*DeviceTest` (Nav3's Android `DeepLinkUri` wraps `android.net.Uri`). `:state`'s `PendingDeepLinkKey` and `LocaleKey` became non-null `String` (`""` = none) because AppState never persists null. Typed results use Nav3's own `ResultEventBus` (installed by navigation-ui), and no DI framework is adopted for 0.1.
 
+`:navigation-ui` is implemented (change `add-navigation-ui`), published as `bksd-navigation-ui` — **M4 is done**: `NavHost(navigator, modifier, entryProvider)` over JetBrains Navigation 3 UI 1.2.0 boxes `NavDisplay` (overlays are emitted as its siblings and would otherwise escape into the caller's layout), gives each tab and each root its own saveable-state holder (tab switches keep screen state; equal routes in two tabs never collide), keys the display only by root and main tab (instant switches; keying by tab outside main crashed logout from a dialog), animates pushes/pops with motion tokens, installs Nav3's result bus, and adds a back handler that returns a non-start tab's root to the start tab. Dialog routes use Nav3's `DialogSceneStrategy.dialog()`; sheet routes use `SheetSceneStrategy.sheet()` (token scrim and surface, enter/exit animation, scrim tap and drag-to-dismiss). `TabBar(navigator, label)` is token-styled and accessible. `Navigator.stackOf(tab)` was added; `:components` gained windowless `AlertDialogContent`; `:state` gained `appStateDataStore(…)` and `StateStore.awaitRestored(dataStore)` (apps splash until it returns; obtain each key's `State` before `snapshotFlow`, and await restoration before cancelling a store's scope). The sample is the M4 flow — splash → onboarding → fake login → Home (cached products → detail) / Settings (theme, catalog, about sheet, logout dialog) with `bksd://product/{id}` deep links on Android (intent filter, `singleTop`) and iOS (URL scheme, `onOpenURL`) — verified on the Android emulator end to end, including process death and cold start without an onboarding flash; on iOS up to the system's open-URL confirmation. Known issue handed to the next change: AppState's DataStore sync can persist a stale default captured before restoration.
+
 The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
@@ -93,7 +95,7 @@ build-logic/              convention plugins
 :components               token-only UI components
 :navigation               Route, Navigator, root trees, deep links, guards
 :navigation:testing       published FakeNavigator (bksd-navigation-testing)
-:navigation-ui            NavDisplay host, decorators, transitions, overlay routes
+:navigation-ui            NavHost, sheet/dialog overlay routes, TabBar, transitions
 :permissions              runtime permissions on both platforms (planned, M5)
 :notifications            local and push notifications (planned, M5)
 :monetization             purchases and subscription entitlements (planned, M5)
@@ -127,7 +129,7 @@ Don't create a new module without asking.
 ### State
 
 - Shared app state lives in StateStore keys in `:state`: session, theme mode, locale, onboarding completed, pending deep link.
-- Persisted keys go through `statestore-datastore` on the DataStore instance that `:store:prefs` creates.
+- Persisted keys are synced by `:state` itself (restore once, never writing; then write each change) on the DataStore instance that `:store:prefs` creates, in the JSON map format AppState used. AppState's `statestore-datastore` sync is not used: it can persist a stale default captured before restoration (decided in own-state-persistence).
 - Screen state in the sample app is produced with Transform. No ViewModel-based MVI in this repo.
 - AppState is alpha. Read its current API reference before writing code against it, and never write its signatures from memory.
 

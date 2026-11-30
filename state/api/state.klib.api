@@ -23,6 +23,13 @@ final enum class com.bksd.state/ThemeMode : kotlin/Enum<com.bksd.state/ThemeMode
     }
 }
 
+abstract interface <#A: kotlin/Any?> com.bksd.state/PersistedKey { // com.bksd.state/PersistedKey|null[0]
+    abstract val name // com.bksd.state/PersistedKey.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // com.bksd.state/PersistedKey.name.<get-name>|<get-name>(){}[0]
+    abstract val serializer // com.bksd.state/PersistedKey.serializer|{}serializer[0]
+        abstract fun <get-serializer>(): kotlinx.serialization/KSerializer<#A> // com.bksd.state/PersistedKey.serializer.<get-serializer>|<get-serializer>(){}[0]
+}
+
 sealed interface com.bksd.state/Session { // com.bksd.state/Session|null[0]
     final class LoggedIn : com.bksd.state/Session { // com.bksd.state/Session.LoggedIn|null[0]
         constructor <init>(kotlin/String) // com.bksd.state/Session.LoggedIn.<init>|<init>(kotlin.String){}[0]
@@ -64,7 +71,17 @@ sealed interface com.bksd.state/Session { // com.bksd.state/Session|null[0]
     }
 }
 
-final object com.bksd.state/LocaleKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String>, androidx.appstate.statestore/StateStoreKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/LocaleKey|null[0]
+final class com.bksd.state/PersistedState { // com.bksd.state/PersistedState|null[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.state/PersistedState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.state/PersistedState.hashCode|hashCode(){}[0]
+
+    final object Companion { // com.bksd.state/PersistedState.Companion|null[0]
+        final val Empty // com.bksd.state/PersistedState.Companion.Empty|{}Empty[0]
+            final fun <get-Empty>(): com.bksd.state/PersistedState // com.bksd.state/PersistedState.Companion.Empty.<get-Empty>|<get-Empty>(){}[0]
+    }
+}
+
+final object com.bksd.state/LocaleKey : androidx.appstate.statestore/StateStoreKey<kotlin/String>, com.bksd.state/PersistedKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/LocaleKey|null[0]
     final val name // com.bksd.state/LocaleKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/LocaleKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/LocaleKey.serializer|{}serializer[0]
@@ -77,7 +94,7 @@ final object com.bksd.state/LocaleKey : androidx.appstate.datastore/PersistToDat
     final fun toString(): kotlin/String // com.bksd.state/LocaleKey.toString|toString(){}[0]
 }
 
-final object com.bksd.state/OnboardingCompletedKey : androidx.appstate.datastore/PersistToDataStore<kotlin/Boolean>, androidx.appstate.statestore/StateStoreKey<kotlin/Boolean>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/OnboardingCompletedKey|null[0]
+final object com.bksd.state/OnboardingCompletedKey : androidx.appstate.statestore/StateStoreKey<kotlin/Boolean>, com.bksd.state/PersistedKey<kotlin/Boolean>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/OnboardingCompletedKey|null[0]
     final val name // com.bksd.state/OnboardingCompletedKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/OnboardingCompletedKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/OnboardingCompletedKey.serializer|{}serializer[0]
@@ -90,7 +107,7 @@ final object com.bksd.state/OnboardingCompletedKey : androidx.appstate.datastore
     final fun toString(): kotlin/String // com.bksd.state/OnboardingCompletedKey.toString|toString(){}[0]
 }
 
-final object com.bksd.state/PendingDeepLinkKey : androidx.appstate.datastore/PersistToDataStore<kotlin/String>, androidx.appstate.statestore/StateStoreKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/PendingDeepLinkKey|null[0]
+final object com.bksd.state/PendingDeepLinkKey : androidx.appstate.statestore/StateStoreKey<kotlin/String>, com.bksd.state/PersistedKey<kotlin/String>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/PendingDeepLinkKey|null[0]
     final val name // com.bksd.state/PendingDeepLinkKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/PendingDeepLinkKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/PendingDeepLinkKey.serializer|{}serializer[0]
@@ -103,7 +120,15 @@ final object com.bksd.state/PendingDeepLinkKey : androidx.appstate.datastore/Per
     final fun toString(): kotlin/String // com.bksd.state/PendingDeepLinkKey.toString|toString(){}[0]
 }
 
-final object com.bksd.state/SessionKey : androidx.appstate.datastore/PersistToDataStore<com.bksd.state/Session>, androidx.appstate.statestore/StateStoreKey<com.bksd.state/Session>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/SessionKey|null[0]
+final object com.bksd.state/PersistedStateSerializer : androidx.datastore.core.okio/OkioSerializer<com.bksd.state/PersistedState> { // com.bksd.state/PersistedStateSerializer|null[0]
+    final val defaultValue // com.bksd.state/PersistedStateSerializer.defaultValue|{}defaultValue[0]
+        final fun <get-defaultValue>(): com.bksd.state/PersistedState // com.bksd.state/PersistedStateSerializer.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[0]
+
+    final suspend fun readFrom(okio/BufferedSource): com.bksd.state/PersistedState // com.bksd.state/PersistedStateSerializer.readFrom|readFrom(okio.BufferedSource){}[0]
+    final suspend fun writeTo(com.bksd.state/PersistedState, okio/BufferedSink) // com.bksd.state/PersistedStateSerializer.writeTo|writeTo(com.bksd.state.PersistedState;okio.BufferedSink){}[0]
+}
+
+final object com.bksd.state/SessionKey : androidx.appstate.statestore/StateStoreKey<com.bksd.state/Session>, com.bksd.state/PersistedKey<com.bksd.state/Session>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/SessionKey|null[0]
     final val name // com.bksd.state/SessionKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/SessionKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/SessionKey.serializer|{}serializer[0]
@@ -116,7 +141,7 @@ final object com.bksd.state/SessionKey : androidx.appstate.datastore/PersistToDa
     final fun toString(): kotlin/String // com.bksd.state/SessionKey.toString|toString(){}[0]
 }
 
-final object com.bksd.state/ThemeModeKey : androidx.appstate.datastore/PersistToDataStore<com.bksd.state/ThemeMode>, androidx.appstate.statestore/StateStoreKey<com.bksd.state/ThemeMode>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/ThemeModeKey|null[0]
+final object com.bksd.state/ThemeModeKey : androidx.appstate.statestore/StateStoreKey<com.bksd.state/ThemeMode>, com.bksd.state/PersistedKey<com.bksd.state/ThemeMode>, kotlinx.serialization.internal/SerializerFactory { // com.bksd.state/ThemeModeKey|null[0]
     final val name // com.bksd.state/ThemeModeKey.name|{}name[0]
         final fun <get-name>(): kotlin/String // com.bksd.state/ThemeModeKey.name.<get-name>|<get-name>(){}[0]
     final val serializer // com.bksd.state/ThemeModeKey.serializer|{}serializer[0]
@@ -132,6 +157,8 @@ final object com.bksd.state/ThemeModeKey : androidx.appstate.datastore/PersistTo
 final val com.bksd.state/com_bksd_state_LocaleKey$stableprop // com.bksd.state/com_bksd_state_LocaleKey$stableprop|#static{}com_bksd_state_LocaleKey$stableprop[0]
 final val com.bksd.state/com_bksd_state_OnboardingCompletedKey$stableprop // com.bksd.state/com_bksd_state_OnboardingCompletedKey$stableprop|#static{}com_bksd_state_OnboardingCompletedKey$stableprop[0]
 final val com.bksd.state/com_bksd_state_PendingDeepLinkKey$stableprop // com.bksd.state/com_bksd_state_PendingDeepLinkKey$stableprop|#static{}com_bksd_state_PendingDeepLinkKey$stableprop[0]
+final val com.bksd.state/com_bksd_state_PersistedState$stableprop // com.bksd.state/com_bksd_state_PersistedState$stableprop|#static{}com_bksd_state_PersistedState$stableprop[0]
+final val com.bksd.state/com_bksd_state_PersistedStateSerializer$stableprop // com.bksd.state/com_bksd_state_PersistedStateSerializer$stableprop|#static{}com_bksd_state_PersistedStateSerializer$stableprop[0]
 final val com.bksd.state/com_bksd_state_SessionKey$stableprop // com.bksd.state/com_bksd_state_SessionKey$stableprop|#static{}com_bksd_state_SessionKey$stableprop[0]
 final val com.bksd.state/com_bksd_state_Session_LoggedIn$stableprop // com.bksd.state/com_bksd_state_Session_LoggedIn$stableprop|#static{}com_bksd_state_Session_LoggedIn$stableprop[0]
 final val com.bksd.state/com_bksd_state_Session_LoggedIn_$serializer$stableprop // com.bksd.state/com_bksd_state_Session_LoggedIn_$serializer$stableprop|#static{}com_bksd_state_Session_LoggedIn_$serializer$stableprop[0]
@@ -139,15 +166,17 @@ final val com.bksd.state/com_bksd_state_Session_LoggedOut$stableprop // com.bksd
 final val com.bksd.state/com_bksd_state_ThemeModeKey$stableprop // com.bksd.state/com_bksd_state_ThemeModeKey$stableprop|#static{}com_bksd_state_ThemeModeKey$stableprop[0]
 
 final fun <#A: kotlin/Any?> com.bksd.state/screenState(#A, kotlinx.coroutines/CoroutineScope, com.bksd.foundation.coroutines/DispatcherProvider = ..., androidx.savedstate/SavedStateContainer = ..., kotlin/Function3<#A, androidx.compose.runtime/Composer, kotlin/Int, #A>): androidx.compose.runtime/State<#A> // com.bksd.state/screenState|screenState(0:0;kotlinx.coroutines.CoroutineScope;com.bksd.foundation.coroutines.DispatcherProvider;androidx.savedstate.SavedStateContainer;kotlin.Function3<0:0,androidx.compose.runtime.Composer,kotlin.Int,0:0>){0§<kotlin.Any?>}[0]
-final fun com.bksd.state/appStateDataStore(com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<androidx.appstate.datastore/StateStorePreferences> // com.bksd.state/appStateDataStore|appStateDataStore(com.bksd.foundation.coroutines.DispatcherProvider){}[0]
-final fun com.bksd.state/appStateStore(androidx.datastore.core/DataStore<androidx.appstate.datastore/StateStorePreferences>, kotlinx.coroutines/CoroutineScope, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.appstate.statestore/StateStore // com.bksd.state/appStateStore|appStateStore(androidx.datastore.core.DataStore<androidx.appstate.datastore.StateStorePreferences>;kotlinx.coroutines.CoroutineScope;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
+final fun com.bksd.state/appStateDataStore(com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.datastore.core/DataStore<com.bksd.state/PersistedState> // com.bksd.state/appStateDataStore|appStateDataStore(com.bksd.foundation.coroutines.DispatcherProvider){}[0]
+final fun com.bksd.state/appStateStore(androidx.datastore.core/DataStore<com.bksd.state/PersistedState>, kotlinx.coroutines/CoroutineScope, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.appstate.statestore/StateStore // com.bksd.state/appStateStore|appStateStore(androidx.datastore.core.DataStore<com.bksd.state.PersistedState>;kotlinx.coroutines.CoroutineScope;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
 final fun com.bksd.state/appStateStore(kotlinx.coroutines/CoroutineScope, com.bksd.foundation.coroutines/DispatcherProvider = ...): androidx.appstate.statestore/StateStore // com.bksd.state/appStateStore|appStateStore(kotlinx.coroutines.CoroutineScope;com.bksd.foundation.coroutines.DispatcherProvider){}[0]
 final fun com.bksd.state/com_bksd_state_LocaleKey$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_LocaleKey$stableprop_getter|com_bksd_state_LocaleKey$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_OnboardingCompletedKey$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_OnboardingCompletedKey$stableprop_getter|com_bksd_state_OnboardingCompletedKey$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_PendingDeepLinkKey$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_PendingDeepLinkKey$stableprop_getter|com_bksd_state_PendingDeepLinkKey$stableprop_getter(){}[0]
+final fun com.bksd.state/com_bksd_state_PersistedState$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_PersistedState$stableprop_getter|com_bksd_state_PersistedState$stableprop_getter(){}[0]
+final fun com.bksd.state/com_bksd_state_PersistedStateSerializer$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_PersistedStateSerializer$stableprop_getter|com_bksd_state_PersistedStateSerializer$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_SessionKey$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_SessionKey$stableprop_getter|com_bksd_state_SessionKey$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_Session_LoggedIn$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_Session_LoggedIn$stableprop_getter|com_bksd_state_Session_LoggedIn$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_Session_LoggedIn_$serializer$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_Session_LoggedIn_$serializer$stableprop_getter|com_bksd_state_Session_LoggedIn_$serializer$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_Session_LoggedOut$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_Session_LoggedOut$stableprop_getter|com_bksd_state_Session_LoggedOut$stableprop_getter(){}[0]
 final fun com.bksd.state/com_bksd_state_ThemeModeKey$stableprop_getter(): kotlin/Int // com.bksd.state/com_bksd_state_ThemeModeKey$stableprop_getter|com_bksd_state_ThemeModeKey$stableprop_getter(){}[0]
-final suspend fun (androidx.appstate.statestore/StateStore).com.bksd.state/awaitRestored(androidx.datastore.core/DataStore<androidx.appstate.datastore/StateStorePreferences>) // com.bksd.state/awaitRestored|awaitRestored@androidx.appstate.statestore.StateStore(androidx.datastore.core.DataStore<androidx.appstate.datastore.StateStorePreferences>){}[0]
+final suspend fun (androidx.appstate.statestore/StateStore).com.bksd.state/awaitRestored() // com.bksd.state/awaitRestored|awaitRestored@androidx.appstate.statestore.StateStore(){}[0]

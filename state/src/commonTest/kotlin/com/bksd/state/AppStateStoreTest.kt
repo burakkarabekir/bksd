@@ -1,7 +1,5 @@
 package com.bksd.state
 
-import androidx.appstate.datastore.StateStorePreferences
-import androidx.appstate.datastore.StateStoreSerializer
 import androidx.appstate.statestore.StateStore
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.datastore.core.DataStore
@@ -27,7 +25,7 @@ class AppStateStoreTest {
         val scope: CoroutineScope,
     )
 
-    private fun wire(fileStore: DataStore<StateStorePreferences>): Wired {
+    private fun wire(fileStore: DataStore<PersistedState>): Wired {
         val scope = CoroutineScope(SupervisorJob())
         return Wired(appStateStore(fileStore, scope), scope)
     }
@@ -51,7 +49,7 @@ class AppStateStoreTest {
     fun `shared state survives rewiring on the same file`() =
         blockingTest {
             val path = tempDir / "statestore.preferences_pb"
-            val fileStore = dataStore(path, StateStoreSerializer)
+            val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
             first.store.setState(ThemeModeKey, ThemeMode.Dark)
@@ -76,7 +74,7 @@ class AppStateStoreTest {
     fun `a cleared pending deep link stays cleared after rewiring`() =
         blockingTest {
             val path = tempDir / "statestore.preferences_pb"
-            val fileStore = dataStore(path, StateStoreSerializer)
+            val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
             first.store.setState(PendingDeepLinkKey, "bksd://product/7")
@@ -90,7 +88,7 @@ class AppStateStoreTest {
             first.scope.cancel()
 
             val second = wire(fileStore)
-            second.store.awaitRestored(fileStore)
+            second.store.awaitRestored()
             assertThat(second.store.getState(PendingDeepLinkKey).value).isEqualTo("")
             second.scope.cancel()
         }
@@ -99,7 +97,7 @@ class AppStateStoreTest {
     fun `restoration can be awaited on a rewired store`() =
         blockingTest {
             val path = tempDir / "statestore.preferences_pb"
-            val fileStore = dataStore(path, StateStoreSerializer)
+            val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
             first.store.setState(OnboardingCompletedKey, true)
             first.store.setState(SessionKey, Session.LoggedIn(userId = "user-9"))
@@ -108,7 +106,7 @@ class AppStateStoreTest {
             first.scope.cancel()
 
             val second = wire(fileStore)
-            second.store.awaitRestored(fileStore)
+            second.store.awaitRestored()
 
             assertThat(second.store.getState(SessionKey).value).isEqualTo(Session.LoggedIn(userId = "user-9"))
             assertThat(second.store.getState(OnboardingCompletedKey).value).isEqualTo(true)
@@ -119,7 +117,7 @@ class AppStateStoreTest {
     fun `a value written after the wiring scope is cancelled is not persisted`() =
         blockingTest {
             val path = tempDir / "cancelled.preferences_pb"
-            val fileStore = dataStore(path, StateStoreSerializer)
+            val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
             first.store.setState(ThemeModeKey, ThemeMode.Dark)
