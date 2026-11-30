@@ -2,11 +2,11 @@
 
 ## 1. Permissions module
 
-- [ ] 1.1 Catalog entry, `permissions/` and `permissions/testing/` build files, settings and `:bom`
-- [ ] 1.2 Public types, mapping functions and their tests (host + iOS)
-- [ ] 1.3 Android implementation (`RequestHistory`, state, launcher, resume refresh, settings)
-- [ ] 1.4 iOS implementation (AVFoundation, UserNotifications, settings, main-thread results)
-- [ ] 1.5 `FakePermissionState` + test; ABI dumps; stability gate; publish to Maven local
+- [x] 1.1 Catalog entry, `permissions/` and `permissions/testing/` build files, settings and `:bom`
+- [x] 1.2 Public types, mapping functions and their tests (host + iOS)
+- [x] 1.3 Android implementation (`RequestHistory`, state, launcher, resume refresh, settings)
+- [x] 1.4 iOS implementation (AVFoundation, UserNotifications, settings, main-thread results)
+- [x] 1.5 `FakePermissionState` + test; ABI dumps; stability gate; publish to Maven local
 
 ## 2. Sample
 

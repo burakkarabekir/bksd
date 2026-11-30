@@ -1,0 +1,42 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:testing>
+final class com.bksd.permissions.testing/FakePermissionState : com.bksd.permissions/PermissionState { // com.bksd.permissions.testing/FakePermissionState|null[0]
+    constructor <init>(com.bksd.permissions/Permission, com.bksd.permissions/PermissionStatus = ..., com.bksd.permissions/PermissionStatus? = ...) // com.bksd.permissions.testing/FakePermissionState.<init>|<init>(com.bksd.permissions.Permission;com.bksd.permissions.PermissionStatus;com.bksd.permissions.PermissionStatus?){}[0]
+
+    final val permission // com.bksd.permissions.testing/FakePermissionState.permission|{}permission[0]
+        final fun <get-permission>(): com.bksd.permissions/Permission // com.bksd.permissions.testing/FakePermissionState.permission.<get-permission>|<get-permission>(){}[0]
+
+    final var requestCount // com.bksd.permissions.testing/FakePermissionState.requestCount|{}requestCount[0]
+        final fun <get-requestCount>(): kotlin/Int // com.bksd.permissions.testing/FakePermissionState.requestCount.<get-requestCount>|<get-requestCount>(){}[0]
+    final var resultOfRequest // com.bksd.permissions.testing/FakePermissionState.resultOfRequest|{}resultOfRequest[0]
+        final fun <get-resultOfRequest>(): com.bksd.permissions/PermissionStatus? // com.bksd.permissions.testing/FakePermissionState.resultOfRequest.<get-resultOfRequest>|<get-resultOfRequest>(){}[0]
+        final fun <set-resultOfRequest>(com.bksd.permissions/PermissionStatus?) // com.bksd.permissions.testing/FakePermissionState.resultOfRequest.<set-resultOfRequest>|<set-resultOfRequest>(com.bksd.permissions.PermissionStatus?){}[0]
+    final var settingsOpenCount // com.bksd.permissions.testing/FakePermissionState.settingsOpenCount|{}settingsOpenCount[0]
+        final fun <get-settingsOpenCount>(): kotlin/Int // com.bksd.permissions.testing/FakePermissionState.settingsOpenCount.<get-settingsOpenCount>|<get-settingsOpenCount>(){}[0]
+    final var status // com.bksd.permissions.testing/FakePermissionState.status|{}status[0]
+        final fun <get-status>(): com.bksd.permissions/PermissionStatus // com.bksd.permissions.testing/FakePermissionState.status.<get-status>|<get-status>(){}[0]
+        final fun <set-status>(com.bksd.permissions/PermissionStatus) // com.bksd.permissions.testing/FakePermissionState.status.<set-status>|<set-status>(com.bksd.permissions.PermissionStatus){}[0]
+
+    final fun openSettings() // com.bksd.permissions.testing/FakePermissionState.openSettings|openSettings(){}[0]
+    final fun request() // com.bksd.permissions.testing/FakePermissionState.request|request(){}[0]
+}
+
+final val com.bksd.permissions.testing/com_bksd_permissions_testing_FakePermissionState$stableprop // com.bksd.permissions.testing/com_bksd_permissions_testing_FakePermissionState$stableprop|#static{}com_bksd_permissions_testing_FakePermissionState$stableprop[0]
+final val com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_array$stableprop // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_array$stableprop|#static{}com_bksd_testing_generated_resources_Res_array$stableprop[0]
+final val com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_drawable$stableprop // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_drawable$stableprop|#static{}com_bksd_testing_generated_resources_Res_drawable$stableprop[0]
+final val com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_font$stableprop // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_font$stableprop|#static{}com_bksd_testing_generated_resources_Res_font$stableprop[0]
+final val com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_plurals$stableprop // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_plurals$stableprop|#static{}com_bksd_testing_generated_resources_Res_plurals$stableprop[0]
+final val com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_string$stableprop // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_string$stableprop|#static{}com_bksd_testing_generated_resources_Res_string$stableprop[0]
+
+final fun com.bksd.permissions.testing/com_bksd_permissions_testing_FakePermissionState$stableprop_getter(): kotlin/Int // com.bksd.permissions.testing/com_bksd_permissions_testing_FakePermissionState$stableprop_getter|com_bksd_permissions_testing_FakePermissionState$stableprop_getter(){}[0]
+final fun com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_array$stableprop_getter(): kotlin/Int // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_array$stableprop_getter|com_bksd_testing_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_drawable$stableprop_getter|com_bksd_testing_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_font$stableprop_getter(): kotlin/Int // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_font$stableprop_getter|com_bksd_testing_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_plurals$stableprop_getter|com_bksd_testing_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_string$stableprop_getter(): kotlin/Int // com.bksd.testing.generated.resources/com_bksd_testing_generated_resources_Res_string$stableprop_getter|com_bksd_testing_generated_resources_Res_string$stableprop_getter(){}[0]

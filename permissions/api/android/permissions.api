@@ -1,0 +1,53 @@
+public abstract interface class com/bksd/permissions/Permission {
+}
+
+public final class com/bksd/permissions/Permission$Camera : com/bksd/permissions/Permission {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/permissions/Permission$Camera;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/permissions/Permission$Notifications : com/bksd/permissions/Permission {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/permissions/Permission$Notifications;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/bksd/permissions/PermissionState {
+	public abstract fun getPermission ()Lcom/bksd/permissions/Permission;
+	public abstract fun getStatus ()Lcom/bksd/permissions/PermissionStatus;
+	public abstract fun openSettings ()V
+	public abstract fun request ()V
+}
+
+public abstract interface class com/bksd/permissions/PermissionStatus {
+}
+
+public final class com/bksd/permissions/PermissionStatus$Granted : com/bksd/permissions/PermissionStatus {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/bksd/permissions/PermissionStatus$Granted;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/permissions/PermissionStatus$NotGranted : com/bksd/permissions/PermissionStatus {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/bksd/permissions/PermissionStatus$NotGranted;
+	public static synthetic fun copy$default (Lcom/bksd/permissions/PermissionStatus$NotGranted;ZILjava/lang/Object;)Lcom/bksd/permissions/PermissionStatus$NotGranted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanRequest ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/permissions/RememberPermissionState_androidKt {
+	public static final fun rememberPermissionState (Lcom/bksd/permissions/Permission;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lcom/bksd/permissions/PermissionState;
+}
+

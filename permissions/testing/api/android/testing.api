@@ -1,0 +1,15 @@
+public final class com/bksd/permissions/testing/FakePermissionState : com/bksd/permissions/PermissionState {
+	public static final field $stable I
+	public fun <init> (Lcom/bksd/permissions/Permission;Lcom/bksd/permissions/PermissionStatus;Lcom/bksd/permissions/PermissionStatus;)V
+	public synthetic fun <init> (Lcom/bksd/permissions/Permission;Lcom/bksd/permissions/PermissionStatus;Lcom/bksd/permissions/PermissionStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getPermission ()Lcom/bksd/permissions/Permission;
+	public final fun getRequestCount ()I
+	public final fun getResultOfRequest ()Lcom/bksd/permissions/PermissionStatus;
+	public final fun getSettingsOpenCount ()I
+	public fun getStatus ()Lcom/bksd/permissions/PermissionStatus;
+	public fun openSettings ()V
+	public fun request ()V
+	public final fun setResultOfRequest (Lcom/bksd/permissions/PermissionStatus;)V
+	public fun setStatus (Lcom/bksd/permissions/PermissionStatus;)V
+}
+

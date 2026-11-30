@@ -1,0 +1,73 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:permissions>
+abstract interface com.bksd.permissions/PermissionState { // com.bksd.permissions/PermissionState|null[0]
+    abstract val permission // com.bksd.permissions/PermissionState.permission|{}permission[0]
+        abstract fun <get-permission>(): com.bksd.permissions/Permission // com.bksd.permissions/PermissionState.permission.<get-permission>|<get-permission>(){}[0]
+    abstract val status // com.bksd.permissions/PermissionState.status|{}status[0]
+        abstract fun <get-status>(): com.bksd.permissions/PermissionStatus // com.bksd.permissions/PermissionState.status.<get-status>|<get-status>(){}[0]
+
+    abstract fun openSettings() // com.bksd.permissions/PermissionState.openSettings|openSettings(){}[0]
+    abstract fun request() // com.bksd.permissions/PermissionState.request|request(){}[0]
+}
+
+sealed interface com.bksd.permissions/Permission { // com.bksd.permissions/Permission|null[0]
+    final object Camera : com.bksd.permissions/Permission { // com.bksd.permissions/Permission.Camera|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.permissions/Permission.Camera.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.permissions/Permission.Camera.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.permissions/Permission.Camera.toString|toString(){}[0]
+    }
+
+    final object Notifications : com.bksd.permissions/Permission { // com.bksd.permissions/Permission.Notifications|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.permissions/Permission.Notifications.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.permissions/Permission.Notifications.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.permissions/Permission.Notifications.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.bksd.permissions/PermissionStatus { // com.bksd.permissions/PermissionStatus|null[0]
+    final class NotGranted : com.bksd.permissions/PermissionStatus { // com.bksd.permissions/PermissionStatus.NotGranted|null[0]
+        constructor <init>(kotlin/Boolean) // com.bksd.permissions/PermissionStatus.NotGranted.<init>|<init>(kotlin.Boolean){}[0]
+
+        final val canRequest // com.bksd.permissions/PermissionStatus.NotGranted.canRequest|{}canRequest[0]
+            final fun <get-canRequest>(): kotlin/Boolean // com.bksd.permissions/PermissionStatus.NotGranted.canRequest.<get-canRequest>|<get-canRequest>(){}[0]
+
+        final fun component1(): kotlin/Boolean // com.bksd.permissions/PermissionStatus.NotGranted.component1|component1(){}[0]
+        final fun copy(kotlin/Boolean = ...): com.bksd.permissions/PermissionStatus.NotGranted // com.bksd.permissions/PermissionStatus.NotGranted.copy|copy(kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.permissions/PermissionStatus.NotGranted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.permissions/PermissionStatus.NotGranted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.permissions/PermissionStatus.NotGranted.toString|toString(){}[0]
+    }
+
+    final object Granted : com.bksd.permissions/PermissionStatus { // com.bksd.permissions/PermissionStatus.Granted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.permissions/PermissionStatus.Granted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.permissions/PermissionStatus.Granted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.permissions/PermissionStatus.Granted.toString|toString(){}[0]
+    }
+}
+
+final val com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_array$stableprop // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_array$stableprop|#static{}com_bksd_permissions_generated_resources_Res_array$stableprop[0]
+final val com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_drawable$stableprop // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_drawable$stableprop|#static{}com_bksd_permissions_generated_resources_Res_drawable$stableprop[0]
+final val com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_font$stableprop // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_font$stableprop|#static{}com_bksd_permissions_generated_resources_Res_font$stableprop[0]
+final val com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_plurals$stableprop // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_plurals$stableprop|#static{}com_bksd_permissions_generated_resources_Res_plurals$stableprop[0]
+final val com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_string$stableprop // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_string$stableprop|#static{}com_bksd_permissions_generated_resources_Res_string$stableprop[0]
+final val com.bksd.permissions/com_bksd_permissions_PermissionStatus_Granted$stableprop // com.bksd.permissions/com_bksd_permissions_PermissionStatus_Granted$stableprop|#static{}com_bksd_permissions_PermissionStatus_Granted$stableprop[0]
+final val com.bksd.permissions/com_bksd_permissions_PermissionStatus_NotGranted$stableprop // com.bksd.permissions/com_bksd_permissions_PermissionStatus_NotGranted$stableprop|#static{}com_bksd_permissions_PermissionStatus_NotGranted$stableprop[0]
+final val com.bksd.permissions/com_bksd_permissions_Permission_Camera$stableprop // com.bksd.permissions/com_bksd_permissions_Permission_Camera$stableprop|#static{}com_bksd_permissions_Permission_Camera$stableprop[0]
+final val com.bksd.permissions/com_bksd_permissions_Permission_Notifications$stableprop // com.bksd.permissions/com_bksd_permissions_Permission_Notifications$stableprop|#static{}com_bksd_permissions_Permission_Notifications$stableprop[0]
+
+final fun com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_array$stableprop_getter(): kotlin/Int // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_array$stableprop_getter|com_bksd_permissions_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_drawable$stableprop_getter|com_bksd_permissions_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_font$stableprop_getter(): kotlin/Int // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_font$stableprop_getter|com_bksd_permissions_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_plurals$stableprop_getter|com_bksd_permissions_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_string$stableprop_getter(): kotlin/Int // com.bksd.permissions.generated.resources/com_bksd_permissions_generated_resources_Res_string$stableprop_getter|com_bksd_permissions_generated_resources_Res_string$stableprop_getter(){}[0]
+final fun com.bksd.permissions/com_bksd_permissions_PermissionStatus_Granted$stableprop_getter(): kotlin/Int // com.bksd.permissions/com_bksd_permissions_PermissionStatus_Granted$stableprop_getter|com_bksd_permissions_PermissionStatus_Granted$stableprop_getter(){}[0]
+final fun com.bksd.permissions/com_bksd_permissions_PermissionStatus_NotGranted$stableprop_getter(): kotlin/Int // com.bksd.permissions/com_bksd_permissions_PermissionStatus_NotGranted$stableprop_getter|com_bksd_permissions_PermissionStatus_NotGranted$stableprop_getter(){}[0]
+final fun com.bksd.permissions/com_bksd_permissions_Permission_Camera$stableprop_getter(): kotlin/Int // com.bksd.permissions/com_bksd_permissions_Permission_Camera$stableprop_getter|com_bksd_permissions_Permission_Camera$stableprop_getter(){}[0]
+final fun com.bksd.permissions/com_bksd_permissions_Permission_Notifications$stableprop_getter(): kotlin/Int // com.bksd.permissions/com_bksd_permissions_Permission_Notifications$stableprop_getter|com_bksd_permissions_Permission_Notifications$stableprop_getter(){}[0]
+final fun com.bksd.permissions/rememberPermissionState(com.bksd.permissions/Permission, kotlin/Function1<com.bksd.permissions/PermissionStatus, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): com.bksd.permissions/PermissionState // com.bksd.permissions/rememberPermissionState|rememberPermissionState(com.bksd.permissions.Permission;kotlin.Function1<com.bksd.permissions.PermissionStatus,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]

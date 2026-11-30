@@ -15,6 +15,8 @@ dependencies {
         api(projects.network)
         api(projects.paging)
         api(projects.pagingUi)
+        api(projects.permissions)
+        api(projects.permissions.testing)
         api(projects.state)
         api(projects.store.db)
         api(projects.store.prefs)
