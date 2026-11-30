@@ -9,8 +9,8 @@
 
 ## 2. Documentation and integration
 
-- [ ] 2.1 AGENTS.md State decision and current state
-- [ ] 2.2 Run every gate plus `openspec validate --strict`; all pass
+- [x] 2.1 AGENTS.md State decision and current state
+- [x] 2.2 Run every gate plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 

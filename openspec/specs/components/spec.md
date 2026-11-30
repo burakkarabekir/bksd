@@ -105,3 +105,10 @@ The components module SHALL offer a pull-to-refresh container that wraps any ver
 #### Scenario: Short pull cancels
 - **WHEN** content is pulled less than the threshold and released
 - **THEN** no refresh fires and the indicator settles back
+
+### Requirement: Windowless dialog content
+The components module SHALL offer the alert dialog's content without its own window, so a host that already provides the dialog window (such as a dialog route) can render it; the windowed alert dialog renders the same content.
+
+#### Scenario: Content renders and acts without a window
+- **WHEN** the windowless dialog content is composed directly and its confirm action is activated
+- **THEN** the confirm callback fires

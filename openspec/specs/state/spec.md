@@ -70,3 +70,24 @@ Clearing the pending deep link or the locale override SHALL persist like any oth
 #### Scenario: Cleared pending link stays cleared
 - **WHEN** a pending deep link is stored, then cleared, and the app restarts
 - **THEN** no pending deep link is restored
+
+### Requirement: Restoration can be awaited
+Apps SHALL be able to suspend until the shared keys hold their persisted values, so the first screen they show reflects restored state.
+
+#### Scenario: Restored before the first screen
+- **WHEN** a logged-in session was persisted and the app awaits restoration on a fresh store
+- **THEN** the session key reads the persisted session as soon as the wait returns
+
+### Requirement: Restoration never overwrites persisted state
+Restoring shared state SHALL NOT write to storage, and no value captured before restoration completed may be persisted afterwards, so a restart can never replace a persisted value with a default.
+
+#### Scenario: Restart keeps persisted values on disk
+- **WHEN** a store is wired to a file holding non-default values and restoration completes
+- **THEN** the file still holds exactly those values
+
+### Requirement: Values set before restoration win
+A value written to a shared key before restoration completes SHALL be kept in memory and persisted, rather than replaced by the older persisted value.
+
+#### Scenario: Early write survives restore
+- **WHEN** the theme is set in memory immediately after wiring, before the persisted theme is restored
+- **THEN** the theme keeps the new value and the file ends up holding it

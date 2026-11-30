@@ -66,3 +66,10 @@ A published fake navigator SHALL record every operation and let tests set the ob
 #### Scenario: Fake records a push
 - **WHEN** a screen under test navigates to a route through the fake
 - **THEN** the fake's recorded operations contain that push
+
+### Requirement: Every tab's stack is readable
+The navigator SHALL expose each tab's back stack, observable like the visible stack, so hosts can keep state for tabs that are not shown.
+
+#### Scenario: Hidden tab stack is readable
+- **WHEN** a detail is pushed in the first tab and the second tab is selected
+- **THEN** the first tab's stack still reads root then detail

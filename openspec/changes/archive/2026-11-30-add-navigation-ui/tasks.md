@@ -23,8 +23,8 @@
 
 ## 4. Documentation and integration
 
-- [ ] 4.1 AGENTS.md current state (M4 done), module map
-- [ ] 4.2 Run every gate plus `openspec validate --strict`; all pass
+- [x] 4.1 AGENTS.md current state (M4 done), module map
+- [x] 4.2 Run every gate plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
