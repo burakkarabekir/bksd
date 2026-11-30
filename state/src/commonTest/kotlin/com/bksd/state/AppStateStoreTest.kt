@@ -84,11 +84,34 @@ class AppStateStoreTest {
             awaitTrue("link persisted") { fileText(path).contains("bksd://product/7") }
             first.store.setState(PendingDeepLinkKey, "")
             Snapshot.sendApplyNotifications()
-            awaitTrue("clear persisted") { !fileText(path).contains("bksd://product/7") }
+            awaitTrue("clear persisted") {
+                fileText(path).let { !it.contains("bksd://product/7") && it.contains("pending_deep_link") }
+            }
             first.scope.cancel()
 
             val second = wire(fileStore)
+            second.store.awaitRestored(fileStore)
             assertThat(second.store.getState(PendingDeepLinkKey).value).isEqualTo("")
+            second.scope.cancel()
+        }
+
+    @Test
+    fun `restoration can be awaited on a rewired store`() =
+        blockingTest {
+            val path = tempDir / "statestore.preferences_pb"
+            val fileStore = dataStore(path, StateStoreSerializer)
+            val first = wire(fileStore)
+            first.store.setState(OnboardingCompletedKey, true)
+            first.store.setState(SessionKey, Session.LoggedIn(userId = "user-9"))
+            Snapshot.sendApplyNotifications()
+            awaitTrue("values persisted") { fileText(path).contains("user-9") }
+            first.scope.cancel()
+
+            val second = wire(fileStore)
+            second.store.awaitRestored(fileStore)
+
+            assertThat(second.store.getState(SessionKey).value).isEqualTo(Session.LoggedIn(userId = "user-9"))
+            assertThat(second.store.getState(OnboardingCompletedKey).value).isEqualTo(true)
             second.scope.cancel()
         }
 

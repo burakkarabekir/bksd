@@ -27,6 +27,8 @@ public class FakeNavigator(
     override var selectedTab: Tab? by mutableStateOf(tabs.firstOrNull())
     override val backStack: List<Route> get() = stack
 
+    override fun stackOf(tab: Tab): List<Route> = stack
+
     /** Every call, in order. */
     public val operations: List<NavigatorOperation> get() = recorded.toList()
 

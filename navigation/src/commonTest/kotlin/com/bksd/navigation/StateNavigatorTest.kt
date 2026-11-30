@@ -78,6 +78,15 @@ class StateNavigatorTest {
     }
 
     @Test
+    fun `a hidden tab's stack stays readable`() {
+        logIn()
+        push(Detail(1))
+        navigator.selectTab(settingsTab)
+        assertThat(navigator.stackOf(homeTab)).containsExactly(Home, Detail(1))
+        assertThat(navigator.stackOf(settingsTab)).containsExactly(Settings)
+    }
+
+    @Test
     fun `back returns to the start tab then reports not handled`() {
         logIn()
         navigator.selectTab(settingsTab)

@@ -2,9 +2,9 @@
 
 ## 1. Supporting API in existing modules
 
-- [ ] 1.1 `Navigator.stackOf(tab)` in :navigation (+ test) and `FakeNavigator`; ABI dumps
-- [ ] 1.2 `AlertDialogContent` in :components (`AlertDialog` composes it) + UI test; ABI dumps
-- [ ] 1.3 `appStateDataStore` factories and `StateStore.awaitRestored` in :state + test; ABI dumps
+- [x] 1.1 `Navigator.stackOf(tab)` in :navigation (+ test) and `FakeNavigator`; ABI dumps
+- [x] 1.2 `AlertDialogContent` in :components (`AlertDialog` composes it) + UI test; ABI dumps
+- [x] 1.3 `appStateDataStore` factories and `StateStore.awaitRestored` in :state + test; ABI dumps
 
 ## 2. navigation-ui module
 

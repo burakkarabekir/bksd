@@ -34,6 +34,7 @@ abstract interface com.bksd.navigation/Navigator { // com.bksd.navigation/Naviga
     abstract fun popUpTo(com.bksd.navigation/Route, kotlin/Boolean = ...): kotlin/Boolean // com.bksd.navigation/Navigator.popUpTo|popUpTo(com.bksd.navigation.Route;kotlin.Boolean){}[0]
     abstract fun replaceStack(com.bksd.navigation/Route) // com.bksd.navigation/Navigator.replaceStack|replaceStack(com.bksd.navigation.Route){}[0]
     abstract fun selectTab(com.bksd.navigation/Tab) // com.bksd.navigation/Navigator.selectTab|selectTab(com.bksd.navigation.Tab){}[0]
+    abstract fun stackOf(com.bksd.navigation/Tab): kotlin.collections/List<com.bksd.navigation/Route> // com.bksd.navigation/Navigator.stackOf|stackOf(com.bksd.navigation.Tab){}[0]
 }
 
 abstract interface com.bksd.navigation/Route : androidx.navigation3.runtime/NavKey { // com.bksd.navigation/Route|null[0]

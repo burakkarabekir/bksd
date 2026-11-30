@@ -39,6 +39,8 @@ internal class StateNavigator(
 
     override val selectedTab: Tab? get() = tabs.firstOrNull { it.id == stacks.selectedTabId }
 
+    override fun stackOf(tab: Tab): List<Route> = stacks.tabStacks.getValue(tab.id)
+
     override fun navigate(route: Route): Boolean {
         val stack = visibleStack()
         val refused =

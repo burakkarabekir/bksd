@@ -112,4 +112,25 @@ class ContainersUiTest {
             onNodeWithText("Card body").performClick()
             assertThat(clicks).isEqualTo(1)
         }
+
+    @Test
+    fun `dialog content acts without a window`() =
+        runComposeUiTest {
+            var confirmed = false
+            var dismissed = false
+            setContent {
+                AlertDialogContent(
+                    title = "Log out?",
+                    message = "You can log back in.",
+                    confirmLabel = "Log out",
+                    onConfirm = { confirmed = true },
+                    dismissLabel = "Cancel",
+                    onDismiss = { dismissed = true },
+                )
+            }
+            onNodeWithText("Log out").performClick()
+            onNodeWithText("Cancel").performClick()
+            assertThat(confirmed).isTrue()
+            assertThat(dismissed).isTrue()
+        }
 }

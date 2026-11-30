@@ -4,8 +4,14 @@ public final class com/bksd/state/AppStateStoreKt {
 }
 
 public final class com/bksd/state/AppStateStore_androidKt {
+	public static final fun appStateDataStore (Landroid/content/Context;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun appStateDataStore$default (Landroid/content/Context;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
 	public static final fun appStateStore (Landroid/content/Context;Lkotlinx/coroutines/CoroutineScope;Lcom/bksd/foundation/coroutines/DispatcherProvider;)Landroidx/appstate/statestore/StateStore;
 	public static synthetic fun appStateStore$default (Landroid/content/Context;Lkotlinx/coroutines/CoroutineScope;Lcom/bksd/foundation/coroutines/DispatcherProvider;ILjava/lang/Object;)Landroidx/appstate/statestore/StateStore;
+}
+
+public final class com/bksd/state/AwaitRestoredKt {
+	public static final fun awaitRestored (Landroidx/appstate/statestore/StateStore;Landroidx/datastore/core/DataStore;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/bksd/state/LocaleKey : androidx/appstate/statestore/StateStoreKey, androidx/appstate/datastore/PersistToDataStore {

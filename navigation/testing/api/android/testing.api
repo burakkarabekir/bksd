@@ -18,6 +18,7 @@ public final class com/bksd/navigation/testing/FakeNavigator : com/bksd/navigati
 	public final fun setDeepLinkResult (Z)V
 	public fun setRoot (Lcom/bksd/navigation/AppRoot;)V
 	public fun setSelectedTab (Lcom/bksd/navigation/Tab;)V
+	public fun stackOf (Lcom/bksd/navigation/Tab;)Ljava/util/List;
 }
 
 public abstract interface class com/bksd/navigation/testing/NavigatorOperation {

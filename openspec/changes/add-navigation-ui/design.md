@@ -86,3 +86,8 @@ Row of equal-weight items, each `Modifier.selectable(selected, role = Role.Tab, 
 - `:state`: `awaitRestored` returns with the persisted session on a rewired store.
 - `:navigation`: `stackOf` reads a hidden tab's stack; `FakeNavigator.stackOf`.
 - Emulator: the full flow — onboarding, login, product detail, tab state, theme toggle, logout dialog, about sheet (drag and scrim), back from Settings root to Home then exit, deep link logged out → login → detail, deep link while in Settings, process death restoring stacks (`am kill` while backgrounded), no onboarding flash on cold start.
+
+## Apply-time findings
+
+- `awaitRestored` must obtain each key's `State` before `snapshotFlow`: `getState` registers the key (a map write), which is illegal inside `snapshotFlow`'s read-only snapshot.
+- Cancelling a wired store's scope while AppState is still restoring broke later stores in the same JVM (a later store's session key never synced; no exception). The cleared-link test cancelled mid-restore and asserted only a default value; it now asserts the cleared value on disk and awaits restoration before cancelling. Rule for apps and tests: await restoration before cancelling a store's scope. After the fix, 14 of 15 repeated runs of `:state` on both platforms passed; the one failure was not captured and did not recur in 12 further runs.

@@ -20,6 +20,9 @@ public interface Navigator {
     /** The selected tab in main. */
     public val selectedTab: Tab?
 
+    /** [tab]'s back stack, shown or not; hosts use it to keep hidden tabs' screen state. */
+    public fun stackOf(tab: Tab): List<Route>
+
     /**
      * Pushes [route] onto the visible stack. Returns false when the push is refused: the
      * route requires auth while logged out, it is already on top, or the previous accepted

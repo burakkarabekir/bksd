@@ -108,6 +108,7 @@ final class com.bksd.navigation.testing/FakeNavigator : com.bksd.navigation/Navi
     final fun popUpTo(com.bksd.navigation/Route, kotlin/Boolean): kotlin/Boolean // com.bksd.navigation.testing/FakeNavigator.popUpTo|popUpTo(com.bksd.navigation.Route;kotlin.Boolean){}[0]
     final fun replaceStack(com.bksd.navigation/Route) // com.bksd.navigation.testing/FakeNavigator.replaceStack|replaceStack(com.bksd.navigation.Route){}[0]
     final fun selectTab(com.bksd.navigation/Tab) // com.bksd.navigation.testing/FakeNavigator.selectTab|selectTab(com.bksd.navigation.Tab){}[0]
+    final fun stackOf(com.bksd.navigation/Tab): kotlin.collections/List<com.bksd.navigation/Route> // com.bksd.navigation.testing/FakeNavigator.stackOf|stackOf(com.bksd.navigation.Tab){}[0]
 }
 
 final val com.bksd.navigation.testing/com_bksd_navigation_testing_FakeNavigator$stableprop // com.bksd.navigation.testing/com_bksd_navigation_testing_FakeNavigator$stableprop|#static{}com_bksd_navigation_testing_FakeNavigator$stableprop[0]
