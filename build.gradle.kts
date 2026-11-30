@@ -13,3 +13,24 @@ plugins {
     alias(libs.plugins.room3) apply false
     alias(libs.plugins.convention.ktlint)
 }
+
+tasks.register("checkBomCoverage") {
+    group = "verification"
+    description = "Fails when a published module is not constrained by the BOM."
+    val published =
+        subprojects
+            .filter { it.path != ":bom" && it.buildFile.exists() && it.buildFile.readText().contains("convention.publish") }
+            .map { it.path }
+            .toSortedSet()
+    val constrained =
+        Regex("""api\(projects\.([A-Za-z.]+)\)""")
+            .findAll(file("bom/build.gradle.kts").readText())
+            .map { match ->
+                ":" + match.groupValues[1].split(".").joinToString(":") { it.replace(Regex("([a-z])([A-Z])"), "$1-$2").lowercase() }
+            }.toSortedSet()
+    val missing = published - constrained
+    doLast {
+        if (missing.isNotEmpty()) throw GradleException("Published modules missing from the BOM: $missing")
+        println("BOM covers all ${published.size} published modules")
+    }
+}

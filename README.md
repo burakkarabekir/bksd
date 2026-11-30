@@ -1,9 +1,190 @@
 # bksd
 
-Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, local storage and paging.
+Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-- `AGENTS.md`: project rules and decisions. `CLAUDE.md` imports it.
-- `docs/plan.md`: the plan this repo was started from.
-- `docs/M0-kickoff.md`: how to set up the repo and the first prompt for Claude Code.
-- `.claude/skills/`: skills for planning and for each area of the codebase.
-- `openspec/`: the `careful-planning` schema, the config, and later the specs and changes.
+Version **0.1.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+
+## Modules
+
+All artifacts use the group `com.bksd`; versions come from the BOM.
+
+| Artifact | What it gives you |
+|---|---|
+| `bksd-bom` | Versions for every module below |
+| `bksd-foundation` | `Outcome<T, E : Fault>` results, `DispatcherProvider`, tag-scoped `Logger` |
+| `bksd-foundation-testing` | `TestDispatcherProvider`, `RecordingLogSink` |
+| `bksd-store-prefs` | Cached DataStore preferences and typed stores per file |
+| `bksd-store-secure` | `SecureStorage` on Android Keystore and the iOS Keychain |
+| `bksd-store-secure-testing` | `FakeSecureStorage` |
+| `bksd-store-db` | Room 3 builders preconfigured with the bundled SQLite driver |
+| `bksd-state` | AppState `StateStore` with persisted shared keys (session, theme, locale, onboarding, pending deep link) |
+| `bksd-design-tokens` | The token contract (colors, type, spacing, shapes, motion) and theming |
+| `bksd-components` | Token-only UI kit: controls, containers, feedback views, snackbar, templates, pull-to-refresh |
+| `bksd-network` | Configured Ktor `httpClient` and `safeCall` mapping to `NetworkFault` |
+| `bksd-paging` | Offset/cursor paging sources and a cached offset pager over a local database |
+| `bksd-paging-ui` | `PagedColumn` with loading, empty, error and append states |
+| `bksd-navigation` | `Route`, `Navigator`, root trees, per-tab stacks, deep links with replay after login |
+| `bksd-navigation-testing` | `FakeNavigator` |
+| `bksd-navigation-ui` | `NavHost`, dialog and sheet routes, `TabBar` |
+| `bksd-permissions` | One permission status model and Compose requests |
+| `bksd-permissions-testing` | `FakePermissionState` |
+| `bksd-notifications` | Local notifications with deep-link taps, push payload seam |
+| `bksd-monetization` | Store abstraction, entitlements, Play Billing and StoreKit adapters |
+| `bksd-monetization-testing` | `FakeStore` |
+
+## Getting started
+
+bksd 0.1.0 is published to Maven local only (`./gradlew publishToMavenLocal` in this repo); a remote repository is not chosen yet.
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenLocal()
+        google()
+        mavenCentral()
+    }
+}
+```
+
+```kotlin
+// shared/build.gradle.kts (Kotlin Multiplatform)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.1.0"))
+            implementation("com.bksd:bksd-foundation")
+            implementation("com.bksd:bksd-navigation-ui")
+            implementation("com.bksd:bksd-paging-ui")
+        }
+    }
+}
+```
+
+Modules that ship Compose UI expect the Compose Multiplatform and Compose compiler plugins in the consuming module (Kotlin 2.4.20, Compose Multiplatform 1.12.1).
+
+## Usage
+
+### Results and faults
+
+```kotlin
+val outcome: Outcome<Product, NetworkFault> = safeCall { client.get("products/1") }
+outcome
+    .onSuccess { show(it) }
+    .onFailure { fault -> if (fault == NetworkFault.NoConnection) showOffline() }
+```
+
+### Networking and paging
+
+```kotlin
+val client = httpClient(baseUrl = "https://dummyjson.com/")
+
+val products: Flow<PagingData<Product>> =
+    offsetPager(pageSize = 20) { offset, limit ->
+        safeCall<ProductsResponse> { client.get("products") { parameter("limit", limit); parameter("skip", offset) } }
+            .map { OffsetPage(items = it.products, total = it.total) }
+    }
+
+@Composable
+fun ProductList() {
+    val items = remember { products }.collectAsPagedItems()
+    PagedColumn(items = items, refreshable = true, key = { it.id }) { product ->
+        ListItem(headline = product.title, supportingText = product.description)
+    }
+}
+```
+
+`cachedOffsetPager(pageSize, fetch, cachedCount, writePage, cachedPagingSource)` pages from a Room table filled from the network, so lists work offline; `PagedColumn(onRefreshError = …)` reports refresh failures while cached rows stay visible.
+
+### App state
+
+```kotlin
+val stateStore = appStateStore(context, scope)   // Android; appStateStore(scope) on iOS
+
+@Composable
+fun App() {
+    var restored by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { stateStore.awaitRestored(); restored = true }
+    if (!restored) SplashScreen(title = "My app") else Content()
+}
+
+stateStore.setState(SessionKey, Session.LoggedIn(userId = "42"))
+val theme by stateStore.getState(ThemeModeKey)
+```
+
+Shared keys are persisted by `:state` itself (restore once without writing, then write each change).
+
+### Navigation
+
+```kotlin
+@Serializable data object Home : Route
+@Serializable data class Detail(val id: Int) : Route { override val requiresAuth get() = true }
+
+val routes = routeRegistry {
+    route<Home>()
+    route<Detail>("myapp://product/{id}") { listOf(Home, it) }
+}
+
+@Composable
+fun Shell(stateStore: StateStore, inbox: DeepLinkInbox) {
+    val navigator = rememberNavigator(routes, stateStore, onboardingStart = Welcome, authStart = Login,
+        tabs = persistentListOf(Tab("home", Home), Tab("settings", Settings)), deepLinkInbox = inbox)
+    Column {
+        NavHost(navigator, Modifier.weight(1f)) {
+            entry<Home> { HomeScreen(onOpen = { navigator.navigate(Detail(it)) }) }
+            entry<Detail> { DetailScreen(it.id) }
+            entry<ConfirmLogout>(metadata = DialogSceneStrategy.dialog()) { /* AlertDialogContent(...) */ }
+            entry<About>(metadata = SheetSceneStrategy.sheet()) { /* sheet content */ }
+        }
+        if (navigator.root == AppRoot.Main) TabBar(navigator, label = { it.id })
+    }
+}
+```
+
+The active root (onboarding → auth → main) follows the onboarding and session keys. Post deep links from platform code with `inbox.post(uri)`; links that arrive while logged out replay after login.
+
+### Permissions
+
+```kotlin
+val camera = rememberPermissionState(Permission.Camera)
+when (val status = camera.status) {
+    PermissionStatus.Granted -> CameraPreview()
+    is PermissionStatus.NotGranted ->
+        Button(text = "Allow camera", onClick = { if (status.canRequest) camera.request() else camera.openSettings() })
+}
+```
+
+### Notifications
+
+```kotlin
+val notifier = notifier(context, NotificationChannelSpec(id = "updates", name = "Updates"), R.drawable.ic_notification) // Android
+val notifier = notifier()                                                                                             // iOS
+
+notifier.schedule(LocalNotification(id = "reminder", title = "Back in stock", body = "Tap to see it", deepLink = "myapp://product/5"), after = 5.seconds)
+```
+
+On iOS call `installNotificationHandling { uri -> inbox.post(uri) }` once at startup. Push providers hand their data to `pushNotification(data)` (keys `title`, `body`, `deep_link`, `id`).
+
+### Monetization
+
+```kotlin
+val store = playStore(context, currentActivity = { activityTracker.resumed })   // Android; appStore() on iOS
+val entitlements = Entitlements(store, grants = mapOf("premium_lifetime" to "premium"))
+
+entitlements.refresh()
+entitlements.purchase(product)
+val isPremium = "premium" in entitlements.active.value
+```
+
+## Platform setup
+
+- **Android manifest**: declare the permissions you request (`CAMERA`, `POST_NOTIFICATIONS`, `INTERNET`), and a `VIEW` intent filter for your deep-link scheme on a `singleTop` launch activity; post `intent.data` to your `DeepLinkInbox` from `onCreate` and `onNewIntent`. Notification taps reuse that intent filter.
+- **iOS Info.plist**: `NSCameraUsageDescription` when requesting the camera; `CFBundleURLTypes` for your scheme; call your Kotlin deep-link entry point from SwiftUI's `onOpenURL`.
+- **Room**: apply KSP and the Room 3 Gradle plugin in the module that declares your `@Database`; DAOs returning `PagingSource` need `@DaoReturnTypeConverters(PagingSourceDaoReturnTypeConverter::class)` from `room3-paging`.
+
+## Developing bksd
+
+- `AGENTS.md`: project rules, decisions and current state. `CLAUDE.md` imports it.
+- `openspec/`: the `careful-planning` schema, living specs (`openspec/specs/`) and archived changes, one per module.
+- Gates before every commit: `./gradlew :sample:androidApp:assembleDebug testAndroidHostTest iosSimulatorArm64Test :sample:composeApp:linkDebugFrameworkIosSimulatorArm64 checkLegacyAbi checkComposeStability`, plus `checkBomCoverage` for releases.
+- `docs/plan.md`: the plan the repo started from.

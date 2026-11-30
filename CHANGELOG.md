@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.1.0 — 2026-11-30
+
+First release: 20 modules plus the BOM, published to Maven local.
+
+### Added
+
+- **Foundation**: `Outcome`/`Fault` with helpers, `FaultException` bridge, `DispatcherProvider`, `Logger` with platform sinks.
+- **Storage**: cached DataStore preferences and typed stores; `SecureStorage` (Android Keystore AES-GCM, iOS Keychain); Room 3 builders with the bundled SQLite driver and a `room` convention plugin.
+- **State**: `StateStore` with five persisted shared keys, persistence owned by `:state` (restore once without writing, then write changes) and `awaitRestored()`.
+- **Design system**: token contract and theming; token-only components including `PullToRefreshBox`, `AlertDialogContent` and templates.
+- **Networking and paging**: `httpClient` with auth refresh, retries, timeouts and redacted logging; `safeCall`; offset/cursor pagers; `cachedOffsetPager`; `PagedColumn` with `PagedItems`.
+- **Navigation**: routes, root trees driven by session state, per-tab stacks with saved screen state, guards, deep links with replay after login, `NavHost`, dialog and sheet routes, `TabBar`.
+- **Permissions**: notifications and camera with one status model, Compose requests and settings recovery.
+- **Notifications**: local post/schedule/cancel, taps routed as deep links, push payload seam.
+- **Monetization**: store abstraction, entitlements, Play Billing 9.1.0 and StoreKit 1 adapters.
+- **Build**: Compose stability gate (`checkComposeStability`), ABI validation, BOM coverage check.
+
+### Known limitations
+
+- Not verified on physical devices: Keystore/Keychain storage (the iOS simulator test runner has no Keychain access), real Play and App Store purchases (need store accounts and configured products), the final iOS deep-link hop after the system's open-URL confirmation, iOS notification taps and permission prompts (simulator interaction was not available).
+- `bksd-state` depends on AndroidX AppState 1.0.0-alpha03.
+- The iOS store adapter uses StoreKit 1 (deprecated since iOS 18, still supported); StoreKit 2 is Swift-only.
+- No server-side purchase validation: client-side entitlements can be tampered with on compromised devices.
+- Push notifications are a seam only; no FCM or APNs SDK is bundled.
+- No remote Maven repository yet.

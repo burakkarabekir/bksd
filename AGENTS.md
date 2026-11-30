@@ -42,7 +42,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:monetization` is implemented (change `add-monetization`), published as `bksd-monetization` with `bksd-monetization-testing` (`FakeStore`) — **M5 is done**: `Store` (`products(ids)`, `purchase(product)`, `ownedPurchases()`, all `Outcome<_, StoreFault>` with `NotAvailable`, `Cancelled`, `ProductNotFound(id)`, `AlreadyOwned`, `Network`, `Unknown`), `Product`/`Purchase` models, and `Entitlements(store, grants)` whose `active` set is exactly the granted entitlements of completed owned purchases (pending grants nothing; the store is the source of truth, nothing persisted). Android: `playStore(context, currentActivity)` on Play Billing 9.1.0 (auto-reconnect, pending one-time purchases, first subscription offer, acknowledgement; `SERVICE_DISCONNECTED` maps to `NotAvailable`). iOS: `appStore()` on StoreKit 1 — StoreKit 2 is Swift-only; Kotlin/Native exposes StoreKit enums as enum classes and forbids fields on an ObjC subclass's companion. No server-side receipt validation (backend-specific); client-side entitlements can be tampered with on compromised devices. The sample's Premium screen buys and restores on the demo `FakeStore`, and "Check platform store" exercises the real adapter (on the emulator: a typed "billing unavailable"). Real purchase sheets need store accounts and remain unverified.
 
-The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
+**M6 is done — bksd 0.1.0** (change `release-0-1`): `version=0.1.0`; `checkBomCoverage` (root build) fails when a module applying the publish convention is missing from the BOM; all 20 modules plus the BOM publish to Maven local; a fresh consumer project outside the repo resolved version-less `com.bksd:bksd-*` dependencies through `platform("com.bksd:bksd-bom:0.1.0")` and compiled for Android and the iOS simulator, including SDK composables. README.md is the user guide; CHANGELOG.md lists 0.1.0 and its known limitations. Tagged `v0.1.0` locally; nothing is pushed. Remote publishing waits on open item 1. Every module is one OpenSpec change; all gates pass. Update this section at the end of every milestone.
 
 ---
 
@@ -195,7 +195,7 @@ Don't create a new module without asking.
 
 The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api` for iOS, `android/<name>.api` for Android). `checkLegacyAbi` and `updateLegacyAbi` delegate to `checkKotlinAbi` and `updateKotlinAbi`; both spellings work.
 
-**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check and `checkComposeStability` must all pass before a commit.
+**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check and `checkComposeStability` must all pass before a commit. Releases also run `checkBomCoverage`.
 
 ---
 
