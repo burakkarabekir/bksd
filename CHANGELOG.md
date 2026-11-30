@@ -2,7 +2,7 @@
 
 ## 0.1.0 — 2026-11-30
 
-First release: 20 modules plus the BOM, published to Maven local.
+First release: 20 modules plus the BOM, published to GitHub Packages.
 
 ### Added
 
@@ -15,7 +15,7 @@ First release: 20 modules plus the BOM, published to Maven local.
 - **Permissions**: notifications and camera with one status model, Compose requests and settings recovery.
 - **Notifications**: local post/schedule/cancel, taps routed as deep links, push payload seam.
 - **Monetization**: store abstraction, entitlements, Play Billing 9.1.0 and StoreKit 1 adapters.
-- **Build**: Compose stability gate (`checkComposeStability`), ABI validation, BOM coverage check.
+- **Build**: Compose stability gate (`checkComposeStability`), ABI validation, BOM coverage check, tag-triggered publishing to GitHub Packages.
 
 ### Known limitations
 
@@ -24,4 +24,5 @@ First release: 20 modules plus the BOM, published to Maven local.
 - The iOS store adapter uses StoreKit 1 (deprecated since iOS 18, still supported); StoreKit 2 is Swift-only.
 - No server-side purchase validation: client-side entitlements can be tampered with on compromised devices.
 - Push notifications are a seam only; no FCM or APNs SDK is bundled.
-- No remote Maven repository yet.
+- GitHub Packages needs a GitHub token with `read:packages` to download, even for public packages; bksd is not on Maven Central.
+- No license file yet.

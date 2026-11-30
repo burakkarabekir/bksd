@@ -42,7 +42,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:monetization` is implemented (change `add-monetization`), published as `bksd-monetization` with `bksd-monetization-testing` (`FakeStore`) — **M5 is done**: `Store` (`products(ids)`, `purchase(product)`, `ownedPurchases()`, all `Outcome<_, StoreFault>` with `NotAvailable`, `Cancelled`, `ProductNotFound(id)`, `AlreadyOwned`, `Network`, `Unknown`), `Product`/`Purchase` models, and `Entitlements(store, grants)` whose `active` set is exactly the granted entitlements of completed owned purchases (pending grants nothing; the store is the source of truth, nothing persisted). Android: `playStore(context, currentActivity)` on Play Billing 9.1.0 (auto-reconnect, pending one-time purchases, first subscription offer, acknowledgement; `SERVICE_DISCONNECTED` maps to `NotAvailable`). iOS: `appStore()` on StoreKit 1 — StoreKit 2 is Swift-only; Kotlin/Native exposes StoreKit enums as enum classes and forbids fields on an ObjC subclass's companion. No server-side receipt validation (backend-specific); client-side entitlements can be tampered with on compromised devices. The sample's Premium screen buys and restores on the demo `FakeStore`, and "Check platform store" exercises the real adapter (on the emulator: a typed "billing unavailable"). Real purchase sheets need store accounts and remain unverified.
 
-**M6 is done — bksd 0.1.0** (change `release-0-1`): `version=0.1.0`; `checkBomCoverage` (root build) fails when a module applying the publish convention is missing from the BOM; all 20 modules plus the BOM publish to Maven local; a fresh consumer project outside the repo resolved version-less `com.bksd:bksd-*` dependencies through `platform("com.bksd:bksd-bom:0.1.0")` and compiled for Android and the iOS simulator, including SDK composables. README.md is the user guide; CHANGELOG.md lists 0.1.0 and its known limitations. Tagged `v0.1.0` locally; nothing is pushed. Remote publishing waits on open item 1. Every module is one OpenSpec change; all gates pass. Update this section at the end of every milestone.
+**M6 is done — bksd 0.1.0** (change `release-0-1`): `version=0.1.0`; `checkBomCoverage` (root build) fails when a module applying the publish convention is missing from the BOM; all 20 modules plus the BOM publish to Maven local; a fresh consumer project outside the repo resolved version-less `com.bksd:bksd-*` dependencies through `platform("com.bksd:bksd-bom:0.1.0")` and compiled for Android and the iOS simulator, including SDK composables. README.md is the user guide; CHANGELOG.md lists 0.1.0 and its known limitations. Releases publish to GitHub Packages (change `publish-github-packages`): the publish convention adds the `GitHubPackages` repository from `bksd.githubPackagesUrl` in `gradle.properties` with `GitHubPackagesUsername` / `GitHubPackagesPassword` credentials (never committed), and `.github/workflows/publish.yml` publishes every module and the BOM when a `v<version>` tag is pushed, after checking the tag against `version` and running `checkBomCoverage` and `checkLegacyAbi`. The repository is public on GitHub; `main` and `v0.1.0` are pushed. Every module is one OpenSpec change; all gates pass. Update this section at the end of every milestone.
 
 ---
 
@@ -185,6 +185,7 @@ Don't create a new module without asking.
 | `./gradlew iosSimulatorArm64Test` | Tests on the iOS simulator, all modules |
 | `./gradlew :sample:composeApp:linkDebugFrameworkIosSimulatorArm64` | Link the sample iOS framework |
 | `./gradlew publishToMavenLocal` | Publish every SDK module to Maven local |
+| `git push origin v<version>` | Publish every SDK module and the BOM to GitHub Packages through the `Publish` workflow |
 | `./gradlew checkLegacyAbi` | Check the current ABI against the committed dumps. A gate. |
 | `./gradlew checkComposeStability` | Fail when a restartable composable has a parameter the Compose compiler does not infer stable (full, non-incremental compile). A gate. |
 | `./gradlew updateLegacyAbi` | Regenerate the committed ABI dumps after an intended API change |
@@ -232,7 +233,8 @@ The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api
 
 Ask before building anything that depends on these:
 
-- Remote Maven repository for 0.1: GitHub Packages (group `com.bksd` as-is) or Maven Central (needs the `bksd.com` domain, or the `io.github.burakkarabekir` group).
+- License: the repository is public without one.
+- Maven Central, for consumers that cannot authenticate to GitHub Packages (needs the `bksd.com` domain, or the `io.github.burakkarabekir` group, plus signing).
 
 ---
 

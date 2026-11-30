@@ -1,6 +1,7 @@
 import com.bksd.convention.pathToArtifactId
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.repositories.PasswordCredentials
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.kotlin.dsl.configure
@@ -27,7 +28,19 @@ class PublishConventionPlugin : Plugin<Project> {
                         description.set("bksd SDK module $modulePath")
                     }
                 }
+                providers.gradleProperty(GITHUB_PACKAGES_URL_PROPERTY).orNull?.let { packagesUrl ->
+                    repositories.maven {
+                        name = GITHUB_PACKAGES_REPOSITORY
+                        url = uri(packagesUrl)
+                        credentials(PasswordCredentials::class.java)
+                    }
+                }
             }
         }
+    }
+
+    private companion object {
+        const val GITHUB_PACKAGES_URL_PROPERTY = "bksd.githubPackagesUrl"
+        const val GITHUB_PACKAGES_REPOSITORY = "GitHubPackages"
     }
 }
