@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -15,6 +16,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.test.swipeDown
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
+import androidx.paging.PagingState
 import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
@@ -25,6 +30,7 @@ import com.bksd.foundation.Fault
 import com.bksd.foundation.Outcome
 import com.bksd.paging.OffsetPage
 import com.bksd.paging.offsetPager
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlin.test.Test
 
@@ -188,5 +194,38 @@ class PagedColumnUiTest {
             setPagedColumn(onRefreshError = { reported += it }) { _, _ -> Outcome.Failure(ListFault) }
             awaitText("Something went wrong")
             assertThat(reported).isEmpty()
+        }
+
+    @Test
+    fun `items arriving behind an in-flight append start at the top`() =
+        runComposeUiTest {
+            val appendGate = CompletableDeferred<Unit>()
+            setContent {
+                val items =
+                    remember {
+                        Pager(PagingConfig(pageSize = 20, enablePlaceholders = false)) {
+                            object : PagingSource<Int, String>() {
+                                override suspend fun load(params: LoadParams<Int>): LoadResult<Int, String> =
+                                    when (params.key) {
+                                        null -> {
+                                            LoadResult.Page(emptyList(), prevKey = null, nextKey = 0)
+                                        }
+
+                                        else -> {
+                                            appendGate.await()
+                                            LoadResult.Page(rows(0, 60), prevKey = null, nextKey = null)
+                                        }
+                                    }
+
+                                override fun getRefreshKey(state: PagingState<Int, String>): Int? = null
+                            }
+                        }.flow
+                    }.collectAsPagedItems()
+                PagedColumn(items = items, modifier = Modifier.fillMaxSize()) { row -> ListItem(headline = row) }
+            }
+            awaitTag(REFRESH_LOADING_TAG)
+            appendGate.complete(Unit)
+            awaitText("item-0")
+            onNodeWithText("item-0").assertIsDisplayed()
         }
 }

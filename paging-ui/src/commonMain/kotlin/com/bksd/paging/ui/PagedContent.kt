@@ -43,25 +43,26 @@ internal fun <T : Any> PagedContent(
     val refresh = loadState.refresh
     val isEmpty = items.itemCount == 0
     val fullScreen = Modifier.fillMaxSize()
+    val failure = refresh as? LoadState.Error ?: loadState.append as? LoadState.Error
     when {
-        isEmpty && refresh is LoadState.Loading -> {
-            Box(modifier = fullScreen.testTag(REFRESH_LOADING_TAG), contentAlignment = Alignment.Center) {
-                LoadingView()
-            }
-        }
-
-        isEmpty && refresh is LoadState.Error -> {
+        isEmpty && failure != null -> {
             Box(modifier = fullScreen, contentAlignment = Alignment.Center) {
                 ErrorView(
-                    title = errorTitle?.invoke(refresh.faultOrNull()) ?: stringResource(Res.string.paged_error_title),
+                    title = errorTitle?.invoke(failure.faultOrNull()) ?: stringResource(Res.string.paged_error_title),
                     onAction = items::retry,
                 )
             }
         }
 
-        isEmpty && loadState.append.endOfPaginationReached -> {
+        isEmpty && refresh is LoadState.NotLoading && loadState.append.endOfPaginationReached -> {
             Box(modifier = fullScreen, contentAlignment = Alignment.Center) {
                 EmptyView(title = emptyTitle ?: stringResource(Res.string.paged_empty_title))
+            }
+        }
+
+        isEmpty -> {
+            Box(modifier = fullScreen.testTag(REFRESH_LOADING_TAG), contentAlignment = Alignment.Center) {
+                LoadingView()
             }
         }
 

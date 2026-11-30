@@ -24,13 +24,15 @@ public fun <T : Any> LazyListScope.pagedItems(
 
 /**
  * Emits the append footer for [items]: an inline loading row while the next page loads,
- * an inline retry row when it failed, nothing otherwise. [errorMessage] maps the failure's
+ * an inline retry row when it failed, nothing otherwise — and nothing while no items are
+ * loaded, so a lone footer never becomes the list's scroll anchor. [errorMessage] maps the failure's
  * fault to wording; null falls back to the library resource.
  */
 public fun LazyListScope.appendStateItem(
     items: PagedItems<*>,
     errorMessage: ((Fault?) -> String?)? = null,
 ) {
+    if (items.itemCount == 0) return
     when (val append = items.loadState.append) {
         is LoadState.Loading -> {
             item(key = APPEND_LOADING_TAG) { AppendLoadingRow() }
