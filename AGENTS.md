@@ -38,6 +38,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 `:permissions` is implemented (change `add-permissions`), published as `bksd-permissions` with `bksd-permissions-testing` (`FakePermissionState`): `Permission.Notifications` / `Permission.Camera` (rule 6: what the sample uses; adding one = a sealed object + its Android manifest name + iOS adapter), `PermissionStatus.Granted` / `NotGranted(canRequest)`, and `@Composable rememberPermissionState(permission, onResult)` returning a `@Stable PermissionState` (`status`, `request()`, `openSettings()`) re-read on every resume. Android records past requests in a private SharedPreferences file to tell "never asked" from "denied for good" (with `shouldShowRequestPermissionRationale`); notifications below API 33 map from `areNotificationsEnabled`. iOS maps AVFoundation and UserNotifications authorizations. The mapping rules are pure functions tested on both platforms; on the emulator (API 37) never-asked → deny → deny-for-good → open settings → grant → "Allowed" and the notification prompt were verified. Apps declare the manifest permissions and iOS usage strings they use (the sample declares `CAMERA`, `POST_NOTIFICATIONS`, `NSCameraUsageDescription`).
 
+`:notifications` is implemented (change `add-notifications`), published as `bksd-notifications` (no Compose): `Notifier.show` / `schedule(after)` / `cancel(id)` returning `Outcome<Unit, NotificationFault>` (`NotPermitted`, `Unavailable`), `LocalNotification(id, title, body, deepLink?)`. Android: `notifier(context, NotificationChannelSpec(id, name), smallIcon)` posts with the framework builder, schedules inexactly via `AlarmManager.setAndAllowWhileIdle` into the library's non-exported `ScheduledNotificationReceiver` (no exact-alarm permission), and a tap fires `ACTION_VIEW` with the deep link at the app's own package, so the existing intent → `DeepLinkInbox` path handles it. iOS: `notifier()` on `UNUserNotificationCenter`; `installNotificationHandling(onDeepLink)` makes bksd the center's delegate (foreground banners; taps deliver `userInfo["deep_link"]`). Push is a seam only (no FCM/APNs SDK): `PushPayload` keys (`title`, `body`, `deep_link`, `id`) and `pushNotification(data)`. Verified on the emulator: scheduled notification in the background, warm and cold-start taps opening the product detail, and `NotPermitted` without permission. Channel name and icon are the app's.
+
 The plan now carries three more core modules (added 2026-11-29): `:permissions`, `:notifications`, `:monetization` form the new M5, each its own OpenSpec change; BOM/docs/0.1 moved to M6. All gates pass. Every module is one OpenSpec change. Update this section at the end of every milestone.
 
 ---
@@ -100,7 +102,7 @@ build-logic/              convention plugins
 :navigation-ui            NavHost, sheet/dialog overlay routes, TabBar, transitions
 :permissions              runtime permission status, requests, settings
 :permissions:testing      published FakePermissionState (bksd-permissions-testing)
-:notifications            local and push notifications (planned, M5)
+:notifications            local notifications, deep-link taps, push payload seam
 :monetization             purchases and subscription entitlements (planned, M5)
 :bom                      version alignment
 :sample:composeApp        KMP library with the sample's App(), wiring and screens

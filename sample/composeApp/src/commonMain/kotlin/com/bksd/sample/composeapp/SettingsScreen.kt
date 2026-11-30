@@ -29,6 +29,8 @@ internal fun SettingsScreen(
     onCameraAccess: () -> Unit,
     notificationsStatus: PermissionStatus,
     onNotificationsAccess: () -> Unit,
+    testNotificationLabel: String,
+    onSendTestNotification: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
@@ -57,6 +59,11 @@ internal fun SettingsScreen(
                 supportingText = permissionLabel(notificationsStatus),
                 onClick = onNotificationsAccess,
             )
+            SettingsRow(
+                title = "Send test notification",
+                supportingText = testNotificationLabel,
+                onClick = onSendTestNotification,
+            )
             SettingsRow(title = "Component catalog", supportingText = "Every bksd component", onClick = onOpenCatalog)
             SettingsRow(title = "About", onClick = onOpenAbout)
             SettingsRow(title = "Log out", onClick = onLogOut)
@@ -75,6 +82,8 @@ private fun SettingsScreenPreview() {
         onCameraAccess = {},
         notificationsStatus = PermissionStatus.NotGranted(canRequest = false),
         onNotificationsAccess = {},
+        testNotificationLabel = "Schedules a notification that opens a product",
+        onSendTestNotification = {},
         onOpenCatalog = {},
         onOpenAbout = {},
         onLogOut = {},

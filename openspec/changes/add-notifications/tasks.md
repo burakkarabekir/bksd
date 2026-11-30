@@ -10,12 +10,12 @@
 
 ## 2. Sample
 
-- [ ] 2.1 Notifier in dependencies (both platforms), iOS handling install, Settings "Send test notification"
-- [ ] 2.2 Emulator verification per the design
+- [x] 2.1 Notifier in dependencies (both platforms), iOS handling install, Settings "Send test notification"
+- [x] 2.2 Emulator verification per the design
 
 ## 3. Documentation and integration
 
-- [ ] 3.1 AGENTS.md current state and module map
+- [x] 3.1 AGENTS.md current state and module map
 - [ ] 3.2 Run every gate plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up

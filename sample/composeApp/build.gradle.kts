@@ -17,6 +17,7 @@ kotlin {
             implementation(projects.state)
             implementation(projects.navigationUi)
             implementation(projects.permissions)
+            implementation(projects.notifications)
             implementation(libs.room3.paging)
         }
     }
