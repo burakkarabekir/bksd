@@ -243,5 +243,5 @@ M0 is set up by hand from this plan. From M1 on, each module is one OpenSpec cha
 1. Remote repository for M5: GitHub Packages (group `com.bksd` as-is) or Maven Central (needs `bksd.com`, or the `io.github.burakkarabekir` group).
 2. ~~Repo name~~ Settled 2026-11-29: `github.com/burakkarabekir/bksd`. Visibility still open.
 3. ~~Data source for the `sample` list~~ Settled 2026-11-29 (add-network): dummyjson.com (`/products`, limit/skip/total pagination).
-4. Whether `bksd-store-db` stays in 0.1 if the `sample` flow ends up not needing a database (rule 6).
-5. Whether Kotlin 2.4.20 and Compose Multiplatform 1.12.1 work with AppState alpha03, or the pins move.
+4. ~~Whether `bksd-store-db` stays in 0.1~~ Settled 2026-11-30 (add-store-db): it stays; the `sample` caches its product list in Room so the list works offline.
+5. ~~Whether Kotlin 2.4.20 and Compose Multiplatform 1.12.1 work with AppState alpha03~~ Settled 2026-11-29 (add-state): they do; the pins stay.

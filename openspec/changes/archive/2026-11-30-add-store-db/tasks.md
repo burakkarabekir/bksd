@@ -32,8 +32,8 @@
 
 ## 6. Documentation and integration
 
-- [ ] 6.1 Update AGENTS.md "Current state" (store:db, room plugin, cached pager, M3 done) and settle open item 4 in docs/plan.md and AGENTS.md
-- [ ] 6.2 Run every gate from AGENTS.md (now including `checkComposeStability`) plus `openspec validate --strict`; all pass
+- [x] 6.1 Update AGENTS.md "Current state" (store:db, room plugin, cached pager, M3 done) and settle open item 4 in docs/plan.md and AGENTS.md
+- [x] 6.2 Run every gate from AGENTS.md (now including `checkComposeStability`) plus `openspec validate --strict`; all pass
 
 ## Workflow follow-up
 
