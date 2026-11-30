@@ -13,6 +13,7 @@ import com.bksd.components.SegmentedControl
 import com.bksd.components.SettingsRow
 import com.bksd.components.TopBar
 import com.bksd.design.tokens.Tokens
+import com.bksd.permissions.PermissionStatus
 import com.bksd.state.ThemeMode
 import kotlinx.collections.immutable.persistentListOf
 
@@ -24,6 +25,10 @@ internal fun SettingsScreen(
     userName: String,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    cameraStatus: PermissionStatus,
+    onCameraAccess: () -> Unit,
+    notificationsStatus: PermissionStatus,
+    onNotificationsAccess: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
@@ -46,6 +51,12 @@ internal fun SettingsScreen(
                 selectedIndex = themeModes.indexOf(themeMode),
                 onSelect = { index -> onThemeModeChange(themeModes[index]) },
             )
+            SettingsRow(title = "Camera", supportingText = permissionLabel(cameraStatus), onClick = onCameraAccess)
+            SettingsRow(
+                title = "Notifications",
+                supportingText = permissionLabel(notificationsStatus),
+                onClick = onNotificationsAccess,
+            )
             SettingsRow(title = "Component catalog", supportingText = "Every bksd component", onClick = onOpenCatalog)
             SettingsRow(title = "About", onClick = onOpenAbout)
             SettingsRow(title = "Log out", onClick = onLogOut)
@@ -60,6 +71,10 @@ private fun SettingsScreenPreview() {
         userName = "Ada",
         themeMode = ThemeMode.Auto,
         onThemeModeChange = {},
+        cameraStatus = PermissionStatus.Granted,
+        onCameraAccess = {},
+        notificationsStatus = PermissionStatus.NotGranted(canRequest = false),
+        onNotificationsAccess = {},
         onOpenCatalog = {},
         onOpenAbout = {},
         onLogOut = {},
