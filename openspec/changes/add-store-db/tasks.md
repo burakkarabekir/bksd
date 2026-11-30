@@ -27,8 +27,8 @@
 
 ## 5. Sample offline cache
 
-- [ ] 5.1 Add `ProductEntity`, `ProductsDao`, `ProductsDatabase` (exported schema), platform database glue, switch `ProductsSource` to `cachedOffsetPager`, wire the refresh-failure snackbar
-- [ ] 5.2 Verify on the Android emulator: first open online fills the cache; relaunch in airplane mode shows cached products plus the snackbar; empty cache offline shows the full-screen error; pull-to-refresh online replaces the cache
+- [x] 5.1 Add `ProductEntity`, `ProductsDao`, `ProductsDatabase` (exported schema), platform database glue, switch `ProductsSource` to `cachedOffsetPager`, wire the refresh-failure snackbar
+- [x] 5.2 Verify on the Android emulator: first open online fills the cache; relaunch in airplane mode shows cached products plus the snackbar; empty cache offline shows the full-screen error; pull-to-refresh online replaces the cache
 
 ## 6. Documentation and integration
 

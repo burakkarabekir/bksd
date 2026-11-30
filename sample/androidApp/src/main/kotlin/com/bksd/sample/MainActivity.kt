@@ -8,8 +8,9 @@ import com.bksd.sample.composeapp.App
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val dependencies = (application as SampleApplication).dependencies
         setContent {
-            App()
+            App(dependencies)
         }
     }
 }

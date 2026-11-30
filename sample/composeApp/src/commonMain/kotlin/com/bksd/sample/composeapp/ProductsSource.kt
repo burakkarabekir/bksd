@@ -1,21 +1,22 @@
 package com.bksd.sample.composeapp
 
 import androidx.paging.PagingData
+import androidx.paging.map
 import com.bksd.foundation.map
-import com.bksd.network.httpClient
 import com.bksd.network.safeCall
 import com.bksd.paging.OffsetPage
-import com.bksd.paging.offsetPager
+import com.bksd.paging.cachedOffsetPager
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
 private const val PAGE_SIZE = 20
 
 @Serializable
-internal data class Product(
+internal data class ProductDto(
     val id: Int,
     val title: String,
     val description: String,
@@ -23,18 +24,43 @@ internal data class Product(
 
 @Serializable
 internal data class ProductsResponse(
-    val products: List<Product>,
+    val products: List<ProductDto>,
     val total: Int,
 )
 
-internal fun productsClient(): HttpClient = httpClient(baseUrl = "https://dummyjson.com/")
+internal data class Product(
+    val id: Int,
+    val title: String,
+    val description: String,
+)
 
-internal fun productsPager(client: HttpClient): Flow<PagingData<Product>> =
-    offsetPager(pageSize = PAGE_SIZE) { offset, limit ->
-        safeCall<ProductsResponse> {
-            client.get("products") {
-                parameter("limit", limit)
-                parameter("skip", offset)
+private fun ProductDto.toEntity(position: Int): ProductEntity =
+    ProductEntity(id = id, title = title, description = description, position = position)
+
+private fun ProductEntity.toProduct(): Product = Product(id = id, title = title, description = description)
+
+internal fun productsPager(
+    client: HttpClient,
+    database: ProductsDatabase,
+): Flow<PagingData<Product>> {
+    val dao = database.products()
+    return cachedOffsetPager(
+        pageSize = PAGE_SIZE,
+        fetch = { offset, limit ->
+            safeCall<ProductsResponse> {
+                client.get("products") {
+                    parameter("limit", limit)
+                    parameter("skip", offset)
+                }
+            }.map { response ->
+                OffsetPage(
+                    items = response.products.mapIndexed { index, dto -> dto.toEntity(position = offset + index) },
+                    total = response.total,
+                )
             }
-        }.map { response -> OffsetPage(items = response.products, total = response.total) }
-    }
+        },
+        cachedCount = dao::count,
+        writePage = { items, replaceAll -> if (replaceAll) dao.replaceAll(items) else dao.insertAll(items) },
+        cachedPagingSource = dao::pagingSource,
+    ).map { page -> page.map { entity -> entity.toProduct() } }
+}
