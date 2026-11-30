@@ -61,7 +61,6 @@ compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-previ
 
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 androidx-appstate-statestore = { module = "androidx.appstate.statestore:statestore", version.ref = "androidx-appstate" }
-androidx-appstate-statestore-datastore = { module = "androidx.appstate.statestore:statestore-datastore", version.ref = "androidx-appstate" }
 androidx-appstate-transform = { module = "androidx.appstate.transform:transform", version.ref = "androidx-appstate" }
 androidx-appstate-transform-testing = { module = "androidx.appstate.transform:transform-testing", version.ref = "androidx-appstate" }
 androidx-datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "androidx-datastore" }
