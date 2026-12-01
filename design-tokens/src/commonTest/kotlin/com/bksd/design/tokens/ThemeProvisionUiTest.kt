@@ -10,7 +10,6 @@ import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
 class ThemeProvisionUiTest {
-
     @Test
     fun `dark flag selects the dark set`() =
         runComposeUiTest {
@@ -61,9 +60,45 @@ class ThemeProvisionUiTest {
             var title: Long? = null
             setContent {
                 background = Tokens.colors.background
-                title = Tokens.typography.titleLarge.fontSize.value.toLong()
+                title =
+                    Tokens.typography.titleLarge.fontSize.value
+                        .toLong()
             }
             assertThat(background).isEqualTo(baselineTheme.light.colors.background)
-            assertThat(title).isEqualTo(baselineTheme.light.typography.titleLarge.fontSize.value.toLong())
+            assertThat(title).isEqualTo(
+                baselineTheme.light.typography.titleLarge.fontSize.value
+                    .toLong(),
+            )
+        }
+
+    @Test
+    fun `reduced motion removes overshoot and keeps stiffness`() =
+        runComposeUiTest {
+            var spatial: MotionSpring? = null
+            var reduced: Boolean? = null
+            setContent {
+                ProvideTheme(baselineTheme, useDark = false, reduceMotion = true) {
+                    spatial = Tokens.motion.defaultSpatial
+                    reduced = Tokens.reduceMotion
+                }
+            }
+            assertThat(spatial?.dampingRatio).isEqualTo(1f)
+            assertThat(spatial?.stiffness).isEqualTo(baselineTheme.light.motion.defaultSpatial.stiffness)
+            assertThat(reduced).isEqualTo(true)
+        }
+
+    @Test
+    fun `motion is untouched without the reduced motion flag`() =
+        runComposeUiTest {
+            var spatial: MotionSpring? = null
+            var reduced: Boolean? = null
+            setContent {
+                ProvideTheme(baselineTheme, useDark = false) {
+                    spatial = Tokens.motion.defaultSpatial
+                    reduced = Tokens.reduceMotion
+                }
+            }
+            assertThat(spatial).isEqualTo(baselineTheme.light.motion.defaultSpatial)
+            assertThat(reduced).isEqualTo(false)
         }
 }

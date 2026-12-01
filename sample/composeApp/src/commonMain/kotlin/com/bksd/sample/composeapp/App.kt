@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.bksd.components.SplashScreen
 import com.bksd.design.tokens.ProvideTheme
+import com.bksd.design.tokens.systemReduceMotion
 import com.bksd.state.ThemeMode
 import com.bksd.state.ThemeModeKey
 import com.bksd.state.awaitRestored
@@ -21,7 +22,11 @@ fun App(dependencies: SampleDependencies) {
         restored = true
     }
     val themeMode by dependencies.stateStore.getState(ThemeModeKey)
-    ProvideTheme(theme = sampleThemeA, useDark = useDark(themeMode, isSystemInDarkTheme())) {
+    ProvideTheme(
+        theme = sampleThemeA,
+        useDark = useDark(themeMode, isSystemInDarkTheme()),
+        reduceMotion = systemReduceMotion(),
+    ) {
         if (restored) ShellRoot(dependencies) else SplashScreen(title = "bksd")
     }
 }

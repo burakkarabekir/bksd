@@ -44,6 +44,10 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **M6 is done — bksd 0.1.0** (change `release-0-1`): `version=0.1.0`; `checkBomCoverage` (root build) fails when a module applying the publish convention is missing from the BOM; all 20 modules plus the BOM publish to Maven local; a fresh consumer project outside the repo resolved version-less `com.bksd:bksd-*` dependencies through `platform("com.bksd:bksd-bom:0.1.0")` and compiled for Android and the iOS simulator, including SDK composables. README.md is the user guide; CHANGELOG.md lists 0.1.0 and its known limitations. Releases publish to GitHub Packages (change `publish-github-packages`): the publish convention adds the `GitHubPackages` repository from `bksd.githubPackagesUrl` in `gradle.properties` with `GitHubPackagesUsername` / `GitHubPackagesPassword` credentials (never committed), and `.github/workflows/publish.yml` publishes every module and the BOM when a `v<version>` tag is pushed, after checking the tag against `version` and running `checkBomCoverage` and `checkLegacyAbi`. The repository is public on GitHub; `main` and `v0.1.0` are pushed. bksd is MIT-licensed (`LICENSE`, change `add-mit-license`); every published POM declares the license from the release after 0.1.0. Every module is one OpenSpec change; all gates pass. Update this section at the end of every milestone.
 
+**0.2.0 in progress — UI and motion** (`docs/ui-motion-plan.md`, eight changes). Done so far:
+
+- `motion-springs`: `MotionSpring(dampingRatio, stiffness)` with `spec<T>()`, six springs in `MotionTokens` (fast/default/slow for spatial movement and for effects), `ProvideTheme(…, reduceMotion)` removing spatial overshoot, `Tokens.reduceMotion`, and `systemReduceMotion()` (Android animator scale 0, iOS Reduce Motion). BREAKING against 0.1.0.
+
 ---
 
 ## Tech stack

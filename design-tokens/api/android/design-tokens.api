@@ -29,14 +29,32 @@ public final class com/bksd/design/tokens/DesignTokens {
 	public final fun getTypography ()Lcom/bksd/design/tokens/TypographyTokens;
 }
 
+public final class com/bksd/design/tokens/MotionSpring {
+	public static final field $stable I
+	public fun <init> (FF)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDampingRatio ()F
+	public final fun getStiffness ()F
+	public fun hashCode ()I
+	public final fun spec (Ljava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+	public static synthetic fun spec$default (Lcom/bksd/design/tokens/MotionSpring;Ljava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/bksd/design/tokens/MotionTokens {
 	public static final field $stable I
-	public fun <init> (IIILandroidx/compose/animation/core/Easing;Landroidx/compose/animation/core/Easing;Landroidx/compose/animation/core/Easing;)V
+	public fun <init> (IIILandroidx/compose/animation/core/Easing;Landroidx/compose/animation/core/Easing;Landroidx/compose/animation/core/Easing;Lcom/bksd/design/tokens/MotionSpring;Lcom/bksd/design/tokens/MotionSpring;Lcom/bksd/design/tokens/MotionSpring;Lcom/bksd/design/tokens/MotionSpring;Lcom/bksd/design/tokens/MotionSpring;Lcom/bksd/design/tokens/MotionSpring;)V
+	public final fun getDefaultEffects ()Lcom/bksd/design/tokens/MotionSpring;
+	public final fun getDefaultSpatial ()Lcom/bksd/design/tokens/MotionSpring;
 	public final fun getEmphasizedEasing ()Landroidx/compose/animation/core/Easing;
 	public final fun getExitEasing ()Landroidx/compose/animation/core/Easing;
+	public final fun getFastEffects ()Lcom/bksd/design/tokens/MotionSpring;
 	public final fun getFastMillis ()I
+	public final fun getFastSpatial ()Lcom/bksd/design/tokens/MotionSpring;
 	public final fun getMediumMillis ()I
+	public final fun getSlowEffects ()Lcom/bksd/design/tokens/MotionSpring;
 	public final fun getSlowMillis ()I
+	public final fun getSlowSpatial ()Lcom/bksd/design/tokens/MotionSpring;
 	public final fun getStandardEasing ()Landroidx/compose/animation/core/Easing;
 }
 
@@ -63,6 +81,10 @@ public final class com/bksd/design/tokens/SpacingTokens {
 	public final fun getSpace8-D9Ej5fM ()F
 }
 
+public final class com/bksd/design/tokens/SystemReduceMotion_androidKt {
+	public static final fun systemReduceMotion (Landroidx/compose/runtime/Composer;I)Z
+}
+
 public final class com/bksd/design/tokens/Theme {
 	public static final field $stable I
 	public fun <init> (Lcom/bksd/design/tokens/DesignTokens;Lcom/bksd/design/tokens/DesignTokens;)V
@@ -75,13 +97,14 @@ public final class com/bksd/design/tokens/Tokens {
 	public static final field INSTANCE Lcom/bksd/design/tokens/Tokens;
 	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ColorTokens;
 	public final fun getMotion (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/MotionTokens;
+	public final fun getReduceMotion (Landroidx/compose/runtime/Composer;I)Z
 	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ShapeTokens;
 	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/SpacingTokens;
 	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/TypographyTokens;
 }
 
 public final class com/bksd/design/tokens/TokensKt {
-	public static final fun ProvideTheme (Lcom/bksd/design/tokens/Theme;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun ProvideTheme (Lcom/bksd/design/tokens/Theme;ZZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/bksd/design/tokens/TypographyTokens {
