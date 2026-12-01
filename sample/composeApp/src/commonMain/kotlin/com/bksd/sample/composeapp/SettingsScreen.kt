@@ -37,7 +37,7 @@ internal fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
 ) {
-    Screen(topBar = { TopBar(title = "Settings") }) { padding ->
+    Screen(topBar = { TopBar(title = "Settings", largeTitle = true) }) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(Tokens.spacing.space4),
             verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),

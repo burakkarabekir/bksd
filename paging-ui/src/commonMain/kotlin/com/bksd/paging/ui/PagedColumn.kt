@@ -65,6 +65,7 @@ public fun <T : Any> PagedColumn(
             refreshing = refresh is LoadState.Loading && items.itemCount > 0,
             onRefresh = items::refresh,
             modifier = modifier,
+            indicatorPadding = contentPadding.calculateTopPadding(),
         ) { content() }
     } else {
         Box(modifier = modifier) { content() }

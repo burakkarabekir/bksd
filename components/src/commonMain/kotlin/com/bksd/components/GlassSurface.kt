@@ -25,22 +25,30 @@ public fun GlassSurface(
     modifier: Modifier = Modifier,
     shape: Shape = Tokens.shapes.full,
     backdrop: GlassBackdropState? = LocalGlassBackdrop.current,
+    rim: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val glass = Tokens.glass
-    val rim = remember(glass) { Brush.verticalGradient(listOf(glass.edgeHighlight, glass.edgeShade)) }
+    val behind = Tokens.colors.background
+    val rimBrush = remember(glass) { Brush.verticalGradient(listOf(glass.edgeHighlight, glass.edgeShade)) }
+    val edge = if (rim) Modifier.border(width = 1.dp, brush = rimBrush, shape = shape) else Modifier
     val fill =
         if (backdrop == null) {
             Modifier.background(glass.tint)
         } else {
             val style =
-                remember(glass) {
-                    HazeStyle(tint = HazeTint(glass.tint), blurRadius = glass.blurRadius, noiseFactor = 0f)
+                remember(glass, behind) {
+                    HazeStyle(
+                        backgroundColor = behind,
+                        tint = HazeTint(glass.tint),
+                        blurRadius = glass.blurRadius,
+                        noiseFactor = 0f,
+                    )
                 }
             Modifier.hazeEffect(state = backdrop.haze, style = style)
         }
     Box(
-        modifier = modifier.clip(shape).then(fill).border(width = 1.dp, brush = rim, shape = shape),
+        modifier = modifier.clip(shape).then(fill).then(edge),
         content = content,
     )
 }

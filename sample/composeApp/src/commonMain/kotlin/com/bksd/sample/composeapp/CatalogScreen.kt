@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.components.AlertDialog
+import com.bksd.components.BarScrollMode
 import com.bksd.components.Button
 import com.bksd.components.ButtonStyle
 import com.bksd.components.Card
@@ -41,6 +42,8 @@ import com.bksd.components.SplashScreen
 import com.bksd.components.SuccessView
 import com.bksd.components.TextField
 import com.bksd.components.TopBar
+import com.bksd.components.barScroll
+import com.bksd.components.rememberBarScrollState
 import com.bksd.design.tokens.Tokens
 import kotlinx.collections.immutable.persistentListOf
 
@@ -56,11 +59,14 @@ internal fun CatalogScreen(
     var dialogShown by remember { mutableStateOf(false) }
     var fieldValue by remember { mutableStateOf("") }
 
+    val barScroll = rememberBarScrollState(mode = BarScrollMode.ExpandAtTop)
     Screen(
+        modifier = Modifier.barScroll(barScroll),
         topBar = {
             TopBar(
                 title = "Component catalog",
                 navigation = { Button(text = "Back", onClick = onBack, style = ButtonStyle.Ghost) },
+                scrollState = barScroll,
             )
         },
         snackbarHost = { SnackbarHost(state = snackbarState) },

@@ -78,4 +78,34 @@ class OverlayScaffoldUiTest {
             bar.expand()
             assertThat(bar.collapsedFraction).isEqualTo(0f)
         }
+
+    @Test
+    fun `expand at top mode stays collapsed until the content is back at the top`() =
+        runComposeUiTest {
+            var state: BarScrollState? = null
+            setContent { state = rememberBarScrollState(mode = BarScrollMode.ExpandAtTop, collapseDistance = 100.dp) }
+            waitForIdle()
+            val bar = checkNotNull(state)
+            val limit = density.run { 100.dp.toPx() }
+
+            bar.connection.onPostScroll(Offset(0f, -limit * 5), Offset.Zero, NestedScrollSource.UserInput)
+            assertThat(bar.collapsedFraction).isEqualTo(1f)
+
+            bar.connection.onPostScroll(Offset(0f, limit * 2), Offset.Zero, NestedScrollSource.UserInput)
+            assertThat(bar.collapsedFraction).isEqualTo(1f)
+
+            bar.connection.onPostScroll(Offset(0f, limit * 2.5f), Offset.Zero, NestedScrollSource.UserInput)
+            assertThat(bar.collapsedFraction).isEqualTo(0.5f)
+
+            bar.connection.onPostScroll(Offset(0f, -limit * 3), Offset.Zero, NestedScrollSource.UserInput)
+            bar.connection.onPostScroll(Offset.Zero, Offset(0f, 10f), NestedScrollSource.UserInput)
+            assertThat(bar.collapsedFraction).isEqualTo(0f)
+        }
+
+    @Test
+    fun `large title top bar exposes one heading`() =
+        runComposeUiTest {
+            setContent { TopBar(title = "Inbox", largeTitle = true) }
+            onNodeWithText("Inbox").assertIsDisplayed()
+        }
 }

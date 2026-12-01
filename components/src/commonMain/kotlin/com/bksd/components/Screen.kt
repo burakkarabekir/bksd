@@ -23,7 +23,8 @@ private enum class ScreenSlot { TopBar, BottomBar, Content, SnackbarHost }
  * Screen scaffold over the background role. Content fills the whole screen and draws under
  * the bars; it receives the padding that keeps it clear of them (a bar's height, or the
  * system bar inset where there is no bar), also published as [LocalScreenPadding]. A screen
- * nested inside another keeps the outer screen's padding on the edges it has no bar for.
+ * nested inside another keeps the outer screen's padding on the edges it has no bar for. A top
+ * bar is placed at the very top and pads itself for the status bar, as [TopBar] does.
  * Bars read the content behind them as their [LocalGlassBackdrop].
  */
 @Composable
@@ -38,11 +39,12 @@ public fun Screen(
     val base = inherited ?: WindowInsets.safeDrawing.asPaddingValues()
     val baseTop = base.calculateTopPadding()
     val baseBottom = base.calculateBottomPadding()
-    val outerTop = inherited?.calculateTopPadding() ?: Dp.Hairline
     val outerBottom = inherited?.calculateBottomPadding() ?: Dp.Hairline
     val backdrop = rememberGlassBackdropState()
 
-    SubcomposeLayout(modifier = modifier.fillMaxSize().background(Tokens.colors.background)) { constraints ->
+    val background = Tokens.colors.background
+
+    SubcomposeLayout(modifier = modifier.fillMaxSize()) { constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val topBars =
             subcompose(ScreenSlot.TopBar) {
@@ -54,14 +56,16 @@ public fun Screen(
             }.map { it.measure(loose) }
         val topBarHeight = topBars.maxOfOrNull { it.height } ?: 0
         val bottomBarHeight = bottomBars.maxOfOrNull { it.height } ?: 0
-        val top = if (topBar != null) outerTop + topBarHeight.toDp() else baseTop
+        val top = if (topBar != null) topBarHeight.toDp() else baseTop
         val bottom = if (bottomBar != null) outerBottom + bottomBarHeight.toDp() else baseBottom
         val padding = PaddingValues(top = top, bottom = bottom)
 
         val body =
             subcompose(ScreenSlot.Content) {
                 CompositionLocalProvider(LocalScreenPadding provides padding) {
-                    Box(modifier = Modifier.fillMaxSize().glassBackdrop(backdrop)) { content(padding) }
+                    Box(
+                        modifier = Modifier.fillMaxSize().glassBackdrop(backdrop).background(background),
+                    ) { content(padding) }
                 }
             }.map { it.measure(constraints) }
         val snackbars = subcompose(ScreenSlot.SnackbarHost) { snackbarHost?.invoke() }.map { it.measure(loose) }
@@ -70,7 +74,7 @@ public fun Screen(
         val height = constraints.maxHeight
         layout(width, height) {
             body.forEach { it.place(0, 0) }
-            topBars.forEach { it.place(0, outerTop.roundToPx()) }
+            topBars.forEach { it.place(0, 0) }
             bottomBars.forEach { it.place(0, height - outerBottom.roundToPx() - it.height) }
             snackbars.forEach { it.place((width - it.width) / 2, height - bottom.roundToPx() - it.height) }
         }

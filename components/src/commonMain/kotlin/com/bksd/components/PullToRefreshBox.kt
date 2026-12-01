@@ -23,6 +23,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ public fun PullToRefreshBox(
     refreshing: Boolean,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
+    indicatorPadding: Dp = 0.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val density = LocalDensity.current
@@ -77,13 +79,19 @@ public fun PullToRefreshBox(
         content()
         if (refreshing || pull.value > 0f) {
             val indicatorSizePx = with(density) { IndicatorSize.toPx() }
+            val indicatorPaddingPx = with(density) { indicatorPadding.toPx() }
             PullIndicator(
                 progress = pull.value / thresholdPx,
                 refreshing = refreshing,
                 modifier =
                     Modifier
                         .align(Alignment.TopCenter)
-                        .offset { IntOffset(x = 0, y = (pull.value - indicatorSizePx).roundToInt()) },
+                        .offset {
+                            IntOffset(
+                                x = 0,
+                                y = (indicatorPaddingPx + pull.value - indicatorSizePx).roundToInt(),
+                            )
+                        },
             )
         }
     }

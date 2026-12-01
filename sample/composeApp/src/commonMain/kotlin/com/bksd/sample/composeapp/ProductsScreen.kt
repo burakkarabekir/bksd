@@ -8,11 +8,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.paging.PagingData
+import com.bksd.components.BarScrollMode
 import com.bksd.components.ListItem
 import com.bksd.components.Screen
 import com.bksd.components.SnackbarHost
 import com.bksd.components.SnackbarHostState
 import com.bksd.components.TopBar
+import com.bksd.components.barScroll
+import com.bksd.components.rememberBarScrollState
+import com.bksd.design.tokens.Tokens
 import com.bksd.foundation.Fault
 import com.bksd.network.NetworkFault
 import com.bksd.paging.ui.PagedColumn
@@ -27,16 +31,23 @@ internal fun ProductsScreen(
     onRefreshError: (Fault?) -> Unit,
     onOpenProduct: (id: Int) -> Unit,
 ) {
+    val barScroll =
+        rememberBarScrollState(
+            mode = BarScrollMode.ExpandAtTop,
+            collapseDistance =
+                Tokens.spacing.space7 * 2,
+        )
     Screen(
+        modifier = Modifier.barScroll(barScroll),
         snackbarHost = { SnackbarHost(state = snackbarHostState) },
         topBar = {
-            TopBar(title = "Products")
+            TopBar(title = "Products", largeTitle = true, scrollState = barScroll)
         },
     ) { padding ->
         PagedColumn(
             items = products,
-            modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
-            contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = padding,
             refreshable = true,
             emptyTitle = "No products",
             errorTitle = { fault -> if (fault == NetworkFault.NoConnection) "You're offline" else null },
