@@ -6,7 +6,6 @@ import assertk.assertions.isTrue
 import kotlin.test.Test
 
 class ConsoleLogSinkTest {
-
     @Test
     fun `sink writes every level without crashing`() {
         val sink = consoleLogSink()

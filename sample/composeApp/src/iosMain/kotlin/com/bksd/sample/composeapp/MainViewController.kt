@@ -20,19 +20,21 @@ import platform.UIKit.UIViewController
 private var storeBridge: StoreKit2Bridge? = null
 
 private val dependencies: SampleDependencies by lazy {
-    val built = SampleDependencies(
-        productsDatabase =
-            roomDatabaseBuilder(databasePath("products.db"), ProductsDatabaseConstructor::initialize).build(),
-        stateStore = appStateStore(CoroutineScope(SupervisorJob() + Dispatchers.Default)),
-        notifier = notifier(),
-        platformStore = storeBridge?.let { appStore(it) } ?: appStore(),
-        secureStorage = secureStorage("sample_secrets"),
-    )
+    val built =
+        SampleDependencies(
+            productsDatabase =
+                roomDatabaseBuilder(databasePath("products.db"), ProductsDatabaseConstructor::initialize).build(),
+            stateStore = appStateStore(CoroutineScope(SupervisorJob() + Dispatchers.Default)),
+            notifier = notifier(),
+            platformStore = storeBridge?.let { appStore(it) } ?: appStore(),
+            secureStorage = secureStorage("sample_secrets"),
+        )
     installNotificationHandling(built::handleDeepLink)
     built.push.registerWithApns()
     built
 }
 
+@Suppress("ktlint:standard:function-naming")
 fun MainViewController(bridge: StoreKit2Bridge): UIViewController {
     storeBridge = bridge
     return ComposeUIViewController { App(dependencies) }

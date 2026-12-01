@@ -64,6 +64,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.4.0 is complete** (`version=0.4.0`; tagging and pushing are Burak's call). Burak chose: a Swift bridge file for StoreKit 2, no Firebase in bksd, and a check screen for device verification. `storekit2-bridge`: `StoreKit2Bridge` (callback interface reporting bksd's `Product` / `Purchase` or `StoreKit2Error`), `appStore(bridge)` over `StoreKit2Store`, and the shipped Swift implementation `monetization/swift/BksdStoreKit2Bridge.swift` (iOS 15+, verified transactions only, finishes them, listens to `Transaction.updates`); `appStore()` stays on StoreKit 1. The sample's iOS target holds an identical copy at `sample/iosApp/iosApp/BksdStoreKit2Bridge.swift`: change both together. `push-messaging`: `PushMessaging(notifier)` with `registration: StateFlow<PushRegistration>`, `onNewToken`, `onRegistrationFailed`, `onMessage(data)`; iOS `registerWithApns()` / `onApnsToken(NSData)` (lowercase hex); Android apps forward their own `FirebaseMessagingService`. Sample: Diagnostics screen (push registration, simulated push, secure-storage round trip), `AppDelegate.swift`, dependency on `:store:secure`. Not verified: a StoreKit 2 purchase, a delivered push (the sample has no Push Notifications capability or Firebase project), secure storage on physical phones. Metro DI stays deferred.
 
+**0.5.0 is complete** (change `lint-gates-and-docs`, `version=0.5.0`, no SDK change; tagging and pushing are Burak's call). Burak chose no Maven Central for now (and no publishing setup) and local-only API docs. `ktlintCheck` and `detekt` are gates; the whole repository was formatted once, and the sample's iOS `MainViewController` carries `@Suppress("ktlint:standard:function-naming")`. Dokka 2.3.0 is applied by the publish convention to every published Kotlin module and aggregated in the root build: `./gradlew dokkaGenerate` → `build/dokka/html`.
+
 ---
 
 ## Tech stack
@@ -82,7 +84,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 | Paging | AndroidX Paging (multiplatform `paging-common`, `paging-compose` in `paging-ui`) |
 | DI | No DI framework in 0.1 (decided in add-navigation D10): SDK modules expose constructors and factory functions and no DI types; the sample passes its few app-lifetime objects explicitly. Metro is the candidate once the sample's graph outgrows that. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
-| Lint / format | ktlint and detekt through convention plugins. On demand, not part of `check`. |
+| Lint / format | ktlint and detekt through convention plugins. Gates, but not part of `check`. |
+| API docs | Dokka 2.3.x through the publish convention; `dokkaGenerate` on the root, local only |
 | Coverage | Kover, on demand |
 | API stability | Explicit API mode and committed ABI dumps |
 
@@ -211,14 +214,15 @@ Don't create a new module without asking.
 | `./gradlew verifyRoborazziIosSimulatorArm64` | Compare screenshots with the baselines in `<module>/src/screenshots`. A gate. Re-record a deliberate change with `recordRoborazziIosSimulatorArm64` and commit the images. |
 | `./gradlew checkComposeStability` | Fail when a restartable composable has a parameter the Compose compiler does not infer stable (full, non-incremental compile). A gate. |
 | `./gradlew updateLegacyAbi` | Regenerate the committed ABI dumps after an intended API change |
-| `./gradlew ktlintCheck` / `ktlintFormat` | Check or fix formatting. Not a gate. |
-| `./gradlew detekt` | Static analysis. Not a gate. |
+| `./gradlew ktlintCheck` / `ktlintFormat` | Check or fix formatting. `ktlintCheck` is a gate. |
+| `./gradlew detekt` | Static analysis. A gate. |
+| `./gradlew dokkaGenerate` | Build the API reference site into `build/dokka/html`. Not a gate. |
 | `openspec schema validate careful-planning` | Validate the planning schema |
 | `openspec validate --strict` | Validate changes and specs |
 
 The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api` for iOS, `android/<name>.api` for Android). `checkLegacyAbi` and `updateLegacyAbi` delegate to `checkKotlinAbi` and `updateKotlinAbi`; both spellings work.
 
-**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check, `checkComposeStability` and `verifyRoborazziIosSimulatorArm64` must all pass before a commit. Releases also run `checkBomCoverage`.
+**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check, `checkComposeStability`, `verifyRoborazziIosSimulatorArm64`, `ktlintCheck` and `detekt` must all pass before a commit. Releases also run `checkBomCoverage`.
 
 ---
 

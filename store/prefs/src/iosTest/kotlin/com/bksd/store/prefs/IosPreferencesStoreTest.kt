@@ -6,14 +6,13 @@ import assertk.assertThat
 import assertk.assertions.endsWith
 import assertk.assertions.isEqualTo
 import assertk.assertions.isTrue
-import kotlin.test.AfterTest
-import kotlin.test.Test
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import platform.Foundation.NSFileManager
+import kotlin.test.AfterTest
+import kotlin.test.Test
 
 class IosPreferencesStoreTest {
-
     @AfterTest
     fun tearDown() =
         runTest {
@@ -30,7 +29,9 @@ class IosPreferencesStoreTest {
 
             assertThat(store.data.first()[key]).isEqualTo("value")
             val expectedFile = defaultDataStoreDirectory() / "ios-factory-test.preferences_pb"
-            assertThat(expectedFile.toString()).endsWith("Application Support/datastore/ios-factory-test.preferences_pb")
+            assertThat(
+                expectedFile.toString(),
+            ).endsWith("Application Support/datastore/ios-factory-test.preferences_pb")
             assertThat(NSFileManager.defaultManager.fileExistsAtPath(expectedFile.toString())).isTrue()
         }
 }

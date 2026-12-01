@@ -2,7 +2,6 @@ package com.bksd.network
 
 /** Supplies and refreshes the bearer token. Implementations read store:secure. */
 public interface AuthTokenProvider {
-
     /** The current access token, or null when logged out. Called per request. */
     public suspend fun accessToken(): String?
 

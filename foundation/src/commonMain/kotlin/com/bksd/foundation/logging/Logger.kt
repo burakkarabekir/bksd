@@ -10,13 +10,22 @@ public interface Logger {
 
     public fun info(message: () -> String)
 
-    public fun warn(throwable: Throwable? = null, message: () -> String)
+    public fun warn(
+        throwable: Throwable? = null,
+        message: () -> String,
+    )
 
-    public fun error(throwable: Throwable? = null, message: () -> String)
+    public fun error(
+        throwable: Throwable? = null,
+        message: () -> String,
+    )
 }
 
 /** Creates a [Logger] for [tag] that fans entries out to [sinks] in order. */
-public fun Logger(tag: String, sinks: List<LogSink>): Logger = SinkLogger(tag, sinks.toList())
+public fun Logger(
+    tag: String,
+    sinks: List<LogSink>,
+): Logger = SinkLogger(tag, sinks.toList())
 
 private class SinkLogger(
     private val tag: String,
@@ -26,11 +35,21 @@ private class SinkLogger(
 
     override fun info(message: () -> String) = log(LogLevel.INFO, null, message)
 
-    override fun warn(throwable: Throwable?, message: () -> String) = log(LogLevel.WARN, throwable, message)
+    override fun warn(
+        throwable: Throwable?,
+        message: () -> String,
+    ) = log(LogLevel.WARN, throwable, message)
 
-    override fun error(throwable: Throwable?, message: () -> String) = log(LogLevel.ERROR, throwable, message)
+    override fun error(
+        throwable: Throwable?,
+        message: () -> String,
+    ) = log(LogLevel.ERROR, throwable, message)
 
-    private fun log(level: LogLevel, throwable: Throwable?, message: () -> String) {
+    private fun log(
+        level: LogLevel,
+        throwable: Throwable?,
+        message: () -> String,
+    ) {
         val loggable = sinks.filter { it.isLoggable(level) }
         if (loggable.isEmpty()) return
         val text = message()

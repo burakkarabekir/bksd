@@ -50,12 +50,16 @@ public inline fun <T, U, E : Fault, R> Outcome<T, E>.zip(
     transform: (T, U) -> R,
 ): Outcome<R, E> =
     when (this) {
-        is Outcome.Failure -> this
-        is Outcome.Success ->
+        is Outcome.Failure -> {
+            this
+        }
+
+        is Outcome.Success -> {
             when (other) {
                 is Outcome.Failure -> other
                 is Outcome.Success -> Outcome.Success(transform(value, other.value))
             }
+        }
     }
 
 /** Runs [action] with the value when this is a success, then returns this. */

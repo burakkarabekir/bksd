@@ -18,6 +18,7 @@ dependencies {
     compileOnly(libs.composeMultiplatform.gradlePlugin)
     compileOnly(libs.kover.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
+    compileOnly(libs.dokka.gradlePlugin)
     compileOnly(libs.ktlint.gradlePlugin)
     compileOnly(libs.room3.gradlePlugin)
     compileOnly(libs.roborazzi.gradlePlugin)

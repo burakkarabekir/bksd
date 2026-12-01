@@ -5,20 +5,23 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isNull
 import assertk.assertions.isSameInstanceAs
+import kotlinx.coroutines.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
-import kotlinx.coroutines.CancellationException
 
-private data class TestFault(val code: Int) : Fault
+private data class TestFault(
+    val code: Int,
+) : Fault
 
-private data class OtherFault(val reason: String) : Fault
+private data class OtherFault(
+    val reason: String,
+) : Fault
 
 private val fault = TestFault(code = 1)
 private val success: Outcome<Int, TestFault> = Outcome.Success(42)
 private val failure: Outcome<Int, TestFault> = Outcome.Failure(fault)
 
 class OutcomeTest {
-
     @Test
     fun `success carries the value`() {
         val result: Int =

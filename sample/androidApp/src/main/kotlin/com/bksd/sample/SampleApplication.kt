@@ -5,10 +5,10 @@ import android.app.Application
 import android.os.Bundle
 import com.bksd.sample.composeapp.SampleDependencies
 import com.bksd.sample.composeapp.sampleDependencies
-import java.lang.ref.WeakReference
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import java.lang.ref.WeakReference
 
 class SampleApplication : Application() {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

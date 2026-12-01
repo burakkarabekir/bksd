@@ -2,8 +2,8 @@ package com.bksd.foundation.testing
 
 import assertk.assertThat
 import assertk.assertions.isSameInstanceAs
-import kotlin.test.Test
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlin.test.Test
 
 class TestDispatcherProviderTest {
     @Test

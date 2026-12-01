@@ -4,7 +4,6 @@ import com.bksd.foundation.Fault
 
 /** Failures of the platform secure-storage facility. */
 public sealed interface SecureStoreFault : Fault {
-
     /** The platform key facility is unavailable or locked. */
     public data object Unavailable : SecureStoreFault
 
@@ -12,5 +11,7 @@ public sealed interface SecureStoreFault : Fault {
     public data object Corrupted : SecureStoreFault
 
     /** An unmapped platform error, carrying the platform's [code] when it has one. */
-    public data class Unknown(public val code: Int?) : SecureStoreFault
+    public data class Unknown(
+        public val code: Int?,
+    ) : SecureStoreFault
 }

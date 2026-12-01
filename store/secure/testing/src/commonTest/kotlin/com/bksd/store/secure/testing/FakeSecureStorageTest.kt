@@ -6,11 +6,10 @@ import assertk.assertions.isNull
 import com.bksd.foundation.Outcome
 import com.bksd.foundation.getOrNull
 import com.bksd.store.secure.SecureStoreFault
-import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
 
 class FakeSecureStorageTest {
-
     private val fake = FakeSecureStorage()
 
     @Test

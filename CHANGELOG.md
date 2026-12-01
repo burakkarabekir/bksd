@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 — 2026-12-02
+
+No SDK API or behavior change.
+
+### Added
+
+- **Build**: `./gradlew dokkaGenerate` builds an API reference site for every module into `build/dokka/html` (Dokka 2.3.0). Not hosted.
+
+### Changed
+
+- **Build**: `ktlintCheck` and `detekt` are gates. Every module was reformatted to pass.
+
 ## 0.4.0 — 2026-12-01
 
 Additive against 0.3.0.

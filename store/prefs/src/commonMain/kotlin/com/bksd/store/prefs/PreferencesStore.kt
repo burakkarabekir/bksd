@@ -11,13 +11,13 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import com.bksd.foundation.coroutines.DispatcherProvider
-import kotlin.concurrent.atomics.AtomicReference
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.job
 import okio.Path
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 /**
  * Creates or returns the preferences store for [path]. One instance exists per
@@ -94,6 +94,7 @@ internal suspend fun closePreferencesStores() {
     cache.store(emptyMap())
     entries.values.forEach { entry ->
         entry.scope.cancel()
-        entry.scope.coroutineContext.job.join()
+        entry.scope.coroutineContext.job
+            .join()
     }
 }

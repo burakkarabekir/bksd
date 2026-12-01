@@ -1,4 +1,6 @@
+import com.bksd.convention.libs
 import com.bksd.convention.pathToArtifactId
+import com.bksd.convention.plugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.publish.PublishingExtension
@@ -15,6 +17,9 @@ class PublishConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("maven-publish")
+            pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+                pluginManager.apply(libs.plugin("dokka"))
+            }
 
             val artifactIdBase = pathToArtifactId()
             val modulePath = path

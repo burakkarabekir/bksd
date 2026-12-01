@@ -12,25 +12,30 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
+import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
-import kotlinx.coroutines.CancellationException
-import kotlinx.io.IOException
-import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.Serializable
 
 @Serializable
-private data class Product(val id: Int, val title: String)
+private data class Product(
+    val id: Int,
+    val title: String,
+)
 
 private val jsonHeaders = headersOf(HttpHeaders.ContentType, "application/json")
 
-private fun client(status: HttpStatusCode, body: String): HttpClient =
+private fun client(
+    status: HttpStatusCode,
+    body: String,
+): HttpClient =
     HttpClient(MockEngine { respond(content = body, status = status, headers = jsonHeaders) }) {
         install(ContentNegotiation) { json(networkJson) }
     }
 
 class SafeCallTest {
-
     @Test
     fun `2xx parses the body`() =
         runTest {
@@ -50,7 +55,10 @@ class SafeCallTest {
     @Test
     fun `statuses map to grouped faults with the body code`() =
         runTest {
-            suspend fun faultFor(status: HttpStatusCode, body: String = """{"code":"oops"}"""): NetworkFault {
+            suspend fun faultFor(
+                status: HttpStatusCode,
+                body: String = """{"code":"oops"}""",
+            ): NetworkFault {
                 val http = client(status, body)
                 return (safeCall<Product> { http.get("/x") } as Outcome.Failure).error
             }

@@ -6,9 +6,13 @@ package com.bksd.foundation.logging
  * the logging thread; exceptions a sink throws propagate to the log call.
  */
 public interface LogSink {
-
     /** Whether an entry at [level] would be recorded. Defaults to true. */
     public fun isLoggable(level: LogLevel): Boolean = true
 
-    public fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?)
+    public fun log(
+        level: LogLevel,
+        tag: String,
+        message: String,
+        throwable: Throwable?,
+    )
 }

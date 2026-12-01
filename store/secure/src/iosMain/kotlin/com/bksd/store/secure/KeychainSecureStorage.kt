@@ -33,6 +33,7 @@ import platform.Security.SecItemCopyMatching
 import platform.Security.SecItemDelete
 import platform.Security.errSecInteractionNotAllowed
 import platform.Security.errSecItemNotFound
+import platform.Security.errSecNotAvailable
 import platform.Security.errSecSuccess
 import platform.Security.kSecAttrAccessible
 import platform.Security.kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
@@ -40,7 +41,6 @@ import platform.Security.kSecAttrAccount
 import platform.Security.kSecAttrService
 import platform.Security.kSecClass
 import platform.Security.kSecClassGenericPassword
-import platform.Security.errSecNotAvailable
 import platform.Security.kSecMatchLimit
 import platform.Security.kSecMatchLimitOne
 import platform.Security.kSecReturnData
@@ -52,7 +52,6 @@ internal class KeychainSecureStorage(
     private val service: String,
     private val dispatcherProvider: DispatcherProvider,
 ) : SecureStorage {
-
     override suspend fun get(key: String): Outcome<String?, SecureStoreFault> =
         withContext(dispatcherProvider.io) {
             memScoped {
@@ -68,14 +67,26 @@ internal class KeychainSecureStorage(
                         val text = data?.toByteArray()?.decodeToString()
                         if (text == null) corruptedEntry(key) else Outcome.Success(text)
                     }
-                    errSecItemNotFound -> Outcome.Success(null)
-                    errSecInteractionNotAllowed, errSecNotAvailable -> Outcome.Failure(SecureStoreFault.Unavailable)
-                    else -> Outcome.Failure(SecureStoreFault.Unknown(code = status))
+
+                    errSecItemNotFound -> {
+                        Outcome.Success(null)
+                    }
+
+                    errSecInteractionNotAllowed, errSecNotAvailable -> {
+                        Outcome.Failure(SecureStoreFault.Unavailable)
+                    }
+
+                    else -> {
+                        Outcome.Failure(SecureStoreFault.Unknown(code = status))
+                    }
                 }
             }
         }
 
-    override suspend fun put(key: String, value: String): EmptyOutcome<SecureStoreFault> =
+    override suspend fun put(
+        key: String,
+        value: String,
+    ): EmptyOutcome<SecureStoreFault> =
         withContext(dispatcherProvider.io) {
             deleteItem(key)
             val query = baseQuery(key)
@@ -128,7 +139,10 @@ internal class KeychainSecureStorage(
         return dict
     }
 
-    private fun CFMutableDictionaryRef?.addString(attribute: CFStringRef?, value: String) {
+    private fun CFMutableDictionaryRef?.addString(
+        attribute: CFStringRef?,
+        value: String,
+    ) {
         @Suppress("CAST_NEVER_SUCCEEDS")
         val ref = CFBridgingRetain(value as NSString)
         CFDictionaryAddValue(this, attribute, ref)

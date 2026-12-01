@@ -10,7 +10,6 @@ import com.bksd.store.secure.SecureStoreFault
  * intended for single-threaded test bodies.
  */
 public class FakeSecureStorage : SecureStorage {
-
     private val secrets = mutableMapOf<String, String>()
     private var nextFault: SecureStoreFault? = null
 
@@ -25,7 +24,10 @@ public class FakeSecureStorage : SecureStorage {
     override suspend fun get(key: String): Outcome<String?, SecureStoreFault> =
         takeFault() ?: Outcome.Success(secrets[key])
 
-    override suspend fun put(key: String, value: String): EmptyOutcome<SecureStoreFault> =
+    override suspend fun put(
+        key: String,
+        value: String,
+    ): EmptyOutcome<SecureStoreFault> =
         takeFault() ?: run {
             secrets[key] = value
             Outcome.Success(Unit)

@@ -4,14 +4,13 @@ import assertk.assertThat
 import assertk.assertions.isFalse
 import assertk.assertions.isNotSameInstanceAs
 import assertk.assertions.isTrue
-import kotlin.test.Test
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
 
 class DispatcherProviderTest {
-
     @Test
     fun `default provider exposes distinct main io and default dispatchers`() {
         val provider = DispatcherProvider()

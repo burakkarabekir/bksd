@@ -37,6 +37,11 @@ public fun defaultDataStoreDirectory(): Path {
             ),
         ) { "Application Support directory is unavailable" }
     val directory = requireNotNull(supportUrl.path) { "Application Support URL has no path" }.toPath() / "datastore"
-    fileManager.createDirectoryAtPath(directory.toString(), withIntermediateDirectories = true, attributes = null, error = null)
+    fileManager.createDirectoryAtPath(
+        directory.toString(),
+        withIntermediateDirectories = true,
+        attributes = null,
+        error = null,
+    )
     return directory
 }

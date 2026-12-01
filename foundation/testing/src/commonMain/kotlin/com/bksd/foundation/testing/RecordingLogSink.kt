@@ -8,7 +8,6 @@ import com.bksd.foundation.logging.LogSink
  * Not thread-safe; intended for single-threaded test bodies.
  */
 public class RecordingLogSink : LogSink {
-
     public class Entry(
         public val level: LogLevel,
         public val tag: String,
@@ -20,7 +19,12 @@ public class RecordingLogSink : LogSink {
 
     public val entries: List<Entry> get() = recorded
 
-    override fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?) {
+    override fun log(
+        level: LogLevel,
+        tag: String,
+        message: String,
+        throwable: Throwable?,
+    ) {
         recorded += Entry(level, tag, message, throwable)
     }
 }

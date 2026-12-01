@@ -10,13 +10,13 @@ import com.bksd.foundation.Outcome
 import com.bksd.foundation.coroutines.DispatcherProvider
 import com.bksd.foundation.getOrNull
 import com.bksd.foundation.testing.TestDispatcherProvider
-import kotlin.io.encoding.Base64
-import kotlin.test.Test
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlin.io.encoding.Base64
+import kotlin.test.Test
 
 private class FakeCipher : ValueCipher {
     var nextFault: SecureStoreFault? = null
@@ -39,7 +39,10 @@ private class InMemoryTextStore : CipherTextStore {
 
     override fun read(key: String): Outcome<String?, SecureStoreFault> = Outcome.Success(entries[key])
 
-    override fun write(key: String, value: String): EmptyOutcome<SecureStoreFault> {
+    override fun write(
+        key: String,
+        value: String,
+    ): EmptyOutcome<SecureStoreFault> {
         entries[key] = value
         return Outcome.Success(Unit)
     }
@@ -57,7 +60,6 @@ private object UnconfinedProvider : DispatcherProvider {
 }
 
 class CipherSecureStorageTest {
-
     private val cipher = FakeCipher()
     private val textStore = InMemoryTextStore()
     private val storage = CipherSecureStorage(textStore, cipher, UnconfinedProvider)
@@ -139,7 +141,9 @@ class CipherSecureStorageTest {
         runTest {
             cipher.nextFault = SecureStoreFault.Unknown(code = -25300)
 
-            assertThat(storage.put("token", "secret")).isEqualTo(Outcome.Failure(SecureStoreFault.Unknown(code = -25300)))
+            assertThat(
+                storage.put("token", "secret"),
+            ).isEqualTo(Outcome.Failure(SecureStoreFault.Unknown(code = -25300)))
         }
 
     @Test

@@ -24,4 +24,7 @@ public fun preferencesStore(
 ): DataStore<Preferences> =
     preferencesStore(defaultDataStoreDirectory(context) / "$name.preferences_pb", dispatcherProvider)
 
-internal fun defaultPreferencesPath(filesDir: String, name: String): Path = defaultDataStoreDirectory(filesDir) / "$name.preferences_pb"
+internal fun defaultPreferencesPath(
+    filesDir: String,
+    name: String,
+): Path = defaultDataStoreDirectory(filesDir) / "$name.preferences_pb"

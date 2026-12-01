@@ -6,12 +6,15 @@ package com.bksd.foundation
  * The hierarchy is sealed, so a `when` over it is exhaustive.
  */
 public sealed interface Outcome<out T, out E : Fault> {
-
     /** Successful result carrying [value]. */
-    public data class Success<out T>(public val value: T) : Outcome<T, Nothing>
+    public data class Success<out T>(
+        public val value: T,
+    ) : Outcome<T, Nothing>
 
     /** Failed result carrying the typed [error]. */
-    public data class Failure<out E : Fault>(public val error: E) : Outcome<Nothing, E>
+    public data class Failure<out E : Fault>(
+        public val error: E,
+    ) : Outcome<Nothing, E>
 }
 
 /** An [Outcome] whose success carries no meaningful value. */

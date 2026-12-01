@@ -5,15 +5,17 @@ import androidx.datastore.core.okio.OkioSerializer
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isSameInstanceAs
-import kotlin.test.AfterTest
-import kotlin.test.Test
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okio.BufferedSink
 import okio.BufferedSource
 import okio.Path
+import kotlin.test.AfterTest
+import kotlin.test.Test
 
-private data class Counter(val value: Int)
+private data class Counter(
+    val value: Int,
+)
 
 private object CounterSerializer : OkioSerializer<Counter> {
     override val defaultValue: Counter = Counter(0)
@@ -24,13 +26,15 @@ private object CounterSerializer : OkioSerializer<Counter> {
         return Counter(value)
     }
 
-    override suspend fun writeTo(t: Counter, sink: BufferedSink) {
+    override suspend fun writeTo(
+        t: Counter,
+        sink: BufferedSink,
+    ) {
         sink.writeUtf8(t.value.toString())
     }
 }
 
 class TypedDataStoreTest {
-
     private val tempDir = testTempDirectory()
 
     private fun newPath(name: String): Path = tempDir / "$name.counter"

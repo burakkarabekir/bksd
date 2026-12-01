@@ -22,7 +22,6 @@ private const val TAG_LENGTH_BITS = 128
 internal class KeystoreValueCipher(
     private val alias: String,
 ) : ValueCipher {
-
     override fun encrypt(plaintext: ByteArray): Outcome<ByteArray, SecureStoreFault> =
         runMapping {
             val cipher = Cipher.getInstance(TRANSFORMATION)

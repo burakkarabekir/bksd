@@ -8,7 +8,6 @@ import com.bksd.foundation.getOrNull
 import kotlin.test.Test
 
 class AndroidSecureStorageTest {
-
     @Test
     fun `namespace derives file name and key alias from the store name`() {
         assertThat(secureStoreNamespace("session")).isEqualTo("bksd.secure.session")

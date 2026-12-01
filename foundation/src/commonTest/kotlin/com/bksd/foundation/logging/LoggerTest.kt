@@ -12,19 +12,28 @@ import kotlin.test.Test
 private class TestSink(
     private val minLevel: LogLevel = LogLevel.DEBUG,
 ) : LogSink {
-    data class Entry(val level: LogLevel, val tag: String, val message: String, val throwable: Throwable?)
+    data class Entry(
+        val level: LogLevel,
+        val tag: String,
+        val message: String,
+        val throwable: Throwable?,
+    )
 
     val entries = mutableListOf<Entry>()
 
     override fun isLoggable(level: LogLevel): Boolean = level >= minLevel
 
-    override fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?) {
+    override fun log(
+        level: LogLevel,
+        tag: String,
+        message: String,
+        throwable: Throwable?,
+    ) {
         entries += Entry(level, tag, message, throwable)
     }
 }
 
 class LoggerTest {
-
     @Test
     fun `entry reaches the sink with tag level and message`() {
         val sink = TestSink()
@@ -75,13 +84,23 @@ class LoggerTest {
         val order = mutableListOf<String>()
         val first =
             object : LogSink {
-                override fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?) {
+                override fun log(
+                    level: LogLevel,
+                    tag: String,
+                    message: String,
+                    throwable: Throwable?,
+                ) {
                     order += "first"
                 }
             }
         val second =
             object : LogSink {
-                override fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?) {
+                override fun log(
+                    level: LogLevel,
+                    tag: String,
+                    message: String,
+                    throwable: Throwable?,
+                ) {
                     order += "second"
                 }
             }

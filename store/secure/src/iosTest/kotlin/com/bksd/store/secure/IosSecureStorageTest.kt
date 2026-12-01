@@ -5,8 +5,8 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import com.bksd.foundation.Outcome
 import com.bksd.foundation.getOrNull
-import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
 
 /**
  * The simulator test executable has no app identity, so the Keychain may be
@@ -16,7 +16,6 @@ import kotlinx.coroutines.test.runTest
  * (decisions.md, Deferred).
  */
 class IosSecureStorageTest {
-
     private val storage = secureStorage(name = "bksd-test")
 
     private suspend fun keychainAvailable(): Boolean = storage.put("probe", "x") is Outcome.Success

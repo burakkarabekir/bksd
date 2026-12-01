@@ -21,12 +21,14 @@ import io.ktor.client.request.post
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
+import kotlin.test.Test
 
 @Serializable
-private data class Pong(val ok: Boolean)
+private data class Pong(
+    val ok: Boolean,
+)
 
 private val jsonHeaders = headersOf(HttpHeaders.ContentType, "application/json")
 
@@ -36,7 +38,6 @@ private fun engineFactoryOf(engine: MockEngine): HttpClientEngineFactory<HttpCli
     }
 
 class HttpClientFactoryTest {
-
     @Test
     fun `relative requests resolve against the base url`() =
         runTest {
@@ -88,7 +89,8 @@ class HttpClientFactoryTest {
                         else -> respond("""{"code":"expired"}""", HttpStatusCode.Unauthorized, jsonHeaders)
                     }
                 }
-            val http = httpClient(engineFactoryOf(engine), baseUrl = "https://api.example.com/", tokenProvider = provider)
+            val http =
+                httpClient(engineFactoryOf(engine), baseUrl = "https://api.example.com/", tokenProvider = provider)
             val result = safeCall<Pong> { http.get("me") }
             assertThat(result.getOrNull()).isEqualTo(Pong(ok = true))
             assertThat(refreshes).isEqualTo(1)
@@ -105,7 +107,8 @@ class HttpClientFactoryTest {
                 }
             val engine =
                 MockEngine { respond("""{"code":"expired"}""", HttpStatusCode.Unauthorized, jsonHeaders) }
-            val http = httpClient(engineFactoryOf(engine), baseUrl = "https://api.example.com/", tokenProvider = provider)
+            val http =
+                httpClient(engineFactoryOf(engine), baseUrl = "https://api.example.com/", tokenProvider = provider)
             val result = safeCall<Pong> { http.get("me") }
             assertThat(result).isEqualTo(Outcome.Failure(NetworkFault.Unauthorized("expired")))
         }

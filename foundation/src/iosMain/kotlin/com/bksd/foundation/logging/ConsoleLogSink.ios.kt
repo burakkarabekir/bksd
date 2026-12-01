@@ -30,7 +30,12 @@ private class OsLogSink(
 ) : LogSink {
     override fun isLoggable(level: LogLevel): Boolean = level >= minLevel
 
-    override fun log(level: LogLevel, tag: String, message: String, throwable: Throwable?) {
+    override fun log(
+        level: LogLevel,
+        tag: String,
+        message: String,
+        throwable: Throwable?,
+    ) {
         if (level < minLevel) return
         val text =
             if (throwable == null) {
