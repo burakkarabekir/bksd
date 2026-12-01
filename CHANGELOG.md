@@ -6,7 +6,7 @@
 
 - MIT license; published POMs declare it.
 - **Design tokens**: spring motion tokens (`MotionSpring`; fast/default/slow springs for spatial movement and for effects), reduced motion (`ProvideTheme(reduceMotion = …)`, `Tokens.reduceMotion`, `systemReduceMotion()`); glass tokens (`GlassTokens`: tint, blur radius, rim).
-- **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`; `Screen` draws content under its bars, has a `bottomBar` slot and handles system-bar insets; `BarScrollState` for bars that react to scrolling; glass `TopBar` that covers the status bar, fades in on scroll and can collapse a large title; `PullToRefreshBox(indicatorPadding)`.
+- **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`; `Screen` draws content under its bars, has a `bottomBar` slot and handles system-bar insets; `BarScrollState` for bars that react to scrolling; glass `TopBar` that covers the status bar, fades in on scroll and can collapse a large title; `PullToRefreshBox(indicatorPadding)`. Controls animate: button press and colors, sliding segmented selection, text field focus and error, snackbar, page indicator.
 - **Navigation**: floating glass `TabBar` with icons, a sliding selection capsule, optional accessory and trailing action, and minimize-on-scroll.
 
 ### Changed

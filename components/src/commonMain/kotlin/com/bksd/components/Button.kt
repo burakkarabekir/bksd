@@ -1,5 +1,6 @@
 package com.bksd.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,18 +36,21 @@ public fun Button(
     loading: Boolean = false,
 ) {
     val colors = Tokens.colors
-    val background =
+    val effects = Tokens.motion.defaultEffects
+    val targetBackground =
         when (style) {
             ButtonStyle.Primary -> colors.accent
             ButtonStyle.Secondary -> colors.surfaceVariant
             ButtonStyle.Ghost -> Color.Transparent
         }
-    val contentColor =
+    val targetContentColor =
         when (style) {
             ButtonStyle.Primary -> colors.onAccent
             ButtonStyle.Secondary -> colors.onSurfaceVariant
             ButtonStyle.Ghost -> colors.accent
         }.let { if (enabled) it else it.copy(alpha = 0.38f) }
+    val background by animateColorAsState(targetBackground, effects.spec())
+    val contentColor by animateColorAsState(targetContentColor, effects.spec())
     val shape = Tokens.shapes.medium
     val borderModifier =
         if (style == ButtonStyle.Secondary) {
@@ -60,8 +65,12 @@ public fun Button(
                 .clip(shape)
                 .background(background)
                 .then(borderModifier)
-                .rippleClickable(enabled = enabled && !loading, role = Role.Button, onClick = onClick)
-                .padding(horizontal = Tokens.spacing.space4, vertical = Tokens.spacing.space2),
+                .rippleClickable(
+                    enabled = enabled && !loading,
+                    role = Role.Button,
+                    pressScale = true,
+                    onClick = onClick,
+                ).padding(horizontal = Tokens.spacing.space4, vertical = Tokens.spacing.space2),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {

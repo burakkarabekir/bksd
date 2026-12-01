@@ -1,10 +1,17 @@
 package com.bksd.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.design.tokens.Tokens
 import kotlinx.coroutines.delay
 
 /**
@@ -17,23 +24,37 @@ public fun SnackbarHost(
     modifier: Modifier = Modifier,
     displayMillis: Int = 4_000,
 ) {
-    val message = state.current ?: return
-    LaunchedEffect(message.id) {
-        delay(displayMillis.toLong())
-        state.dismiss()
+    val message = state.current
+    val motion = Tokens.motion
+    LaunchedEffect(message?.id) {
+        if (message != null) {
+            delay(displayMillis.toLong())
+            state.dismiss()
+        }
     }
-    Snackbar(
-        message = message.text,
+    AnimatedContent(
+        targetState = message,
         modifier = modifier,
-        actionLabel = message.actionLabel,
-        onAction =
-            message.onAction?.let { action ->
-                {
-                    action()
-                    state.dismiss()
-                }
-            },
-    )
+        transitionSpec = {
+            (slideInVertically(motion.defaultSpatial.spec()) { it } + fadeIn(motion.defaultEffects.spec())) togetherWith
+                (slideOutVertically(motion.defaultEffects.spec()) { it } + fadeOut(motion.defaultEffects.spec()))
+        },
+        contentKey = { shown -> shown?.id },
+    ) { shown ->
+        if (shown != null) {
+            Snackbar(
+                message = shown.text,
+                actionLabel = shown.actionLabel,
+                onAction =
+                    shown.onAction?.let { action ->
+                        {
+                            action()
+                            state.dismiss()
+                        }
+                    },
+            )
+        }
+    }
 }
 
 @Preview

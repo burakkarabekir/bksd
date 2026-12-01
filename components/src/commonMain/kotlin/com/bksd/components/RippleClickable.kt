@@ -50,11 +50,14 @@ private class TokenRipple(
 internal fun Modifier.rippleClickable(
     enabled: Boolean = true,
     role: Role? = null,
+    pressScale: Boolean = false,
     onClick: () -> Unit,
 ): Modifier {
     val rippleColor = Tokens.colors.onSurface
-    return clickable(
-        interactionSource = remember { MutableInteractionSource() },
+    val interactions = remember { MutableInteractionSource() }
+    val scaled = if (pressScale) pressScale(interactions) else this
+    return scaled.clickable(
+        interactionSource = interactions,
         indication = remember(rippleColor) { TokenRipple(rippleColor) },
         enabled = enabled,
         role = role,

@@ -1,7 +1,15 @@
 package com.bksd.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -45,15 +53,31 @@ public fun TextField(
     singleLine: Boolean = true,
 ) {
     val colors = Tokens.colors
+    val motion = Tokens.motion
     val hasError = errorText != null
+    val interactions = remember { MutableInteractionSource() }
+    val focused by interactions.collectIsFocusedAsState()
+    val borderColor by animateColorAsState(
+        when {
+            hasError -> colors.error
+            focused -> colors.accent
+            else -> colors.outline
+        },
+        motion.defaultEffects.spec(),
+    )
+    val labelColor by animateColorAsState(
+        when {
+            hasError -> colors.error
+            focused -> colors.accent
+            else -> colors.onSurfaceVariant
+        },
+        motion.defaultEffects.spec(),
+    )
     Column(modifier = modifier) {
         if (label != null) {
             BasicText(
                 text = label,
-                style =
-                    Tokens.typography.labelMedium.copy(
-                        color = if (hasError) colors.error else colors.onSurfaceVariant,
-                    ),
+                style = Tokens.typography.labelMedium.copy(color = labelColor),
             )
             Spacer(modifier = Modifier.height(Tokens.spacing.space1))
         }
@@ -66,7 +90,7 @@ public fun TextField(
                     .background(colors.surface)
                     .border(
                         width = 1.dp,
-                        color = if (hasError) colors.error else colors.outline,
+                        color = borderColor,
                         shape = Tokens.shapes.small,
                     ).padding(horizontal = Tokens.spacing.space3, vertical = Tokens.spacing.space2),
             contentAlignment = Alignment.CenterStart,
@@ -80,6 +104,7 @@ public fun TextField(
                         .semantics { if (errorText != null) error(errorText) },
                 enabled = enabled,
                 singleLine = singleLine,
+                interactionSource = interactions,
                 visualTransformation =
                     if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 textStyle = Tokens.typography.bodyLarge.copy(color = colors.onSurface),
@@ -92,12 +117,20 @@ public fun TextField(
                 )
             }
         }
-        if (errorText != null) {
-            Spacer(modifier = Modifier.height(Tokens.spacing.space1))
-            BasicText(
-                text = errorText,
-                style = Tokens.typography.bodySmall.copy(color = colors.error),
-            )
+        AnimatedContent(
+            targetState = errorText,
+            transitionSpec = {
+                fadeIn(motion.defaultEffects.spec()) togetherWith fadeOut(motion.defaultEffects.spec()) using
+                    SizeTransform(clip = false) { _, _ -> motion.defaultSpatial.spec() }
+            },
+        ) { shownError ->
+            if (shownError != null) {
+                BasicText(
+                    text = shownError,
+                    style = Tokens.typography.bodySmall.copy(color = colors.error),
+                    modifier = Modifier.padding(top = Tokens.spacing.space1),
+                )
+            }
         }
     }
 }
