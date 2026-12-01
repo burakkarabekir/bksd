@@ -12,11 +12,11 @@
 ## 3. Integration
 
 - [x] 3.1 Run every gate, check no `GitHubPackages` task remains, `openspec validate --strict`; all pass
-- [ ] 3.2 Archive and commit
+- [x] 3.2 Archive and commit
 
 ## 4. GitHub
 
-- [ ] 4.1 Delete every bksd package on GitHub (needs Burak's token scope)
+- [x] 4.1 Delete every bksd package on GitHub (needs Burak's token scope)
 
 ## Workflow follow-up
 
