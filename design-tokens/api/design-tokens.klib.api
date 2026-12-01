@@ -36,10 +36,12 @@ final class com.bksd.design.tokens/ColorTokens { // com.bksd.design.tokens/Color
 }
 
 final class com.bksd.design.tokens/DesignTokens { // com.bksd.design.tokens/DesignTokens|null[0]
-    constructor <init>(com.bksd.design.tokens/ColorTokens, com.bksd.design.tokens/TypographyTokens, com.bksd.design.tokens/SpacingTokens, com.bksd.design.tokens/ShapeTokens, com.bksd.design.tokens/MotionTokens) // com.bksd.design.tokens/DesignTokens.<init>|<init>(com.bksd.design.tokens.ColorTokens;com.bksd.design.tokens.TypographyTokens;com.bksd.design.tokens.SpacingTokens;com.bksd.design.tokens.ShapeTokens;com.bksd.design.tokens.MotionTokens){}[0]
+    constructor <init>(com.bksd.design.tokens/ColorTokens, com.bksd.design.tokens/TypographyTokens, com.bksd.design.tokens/SpacingTokens, com.bksd.design.tokens/ShapeTokens, com.bksd.design.tokens/MotionTokens, com.bksd.design.tokens/GlassTokens) // com.bksd.design.tokens/DesignTokens.<init>|<init>(com.bksd.design.tokens.ColorTokens;com.bksd.design.tokens.TypographyTokens;com.bksd.design.tokens.SpacingTokens;com.bksd.design.tokens.ShapeTokens;com.bksd.design.tokens.MotionTokens;com.bksd.design.tokens.GlassTokens){}[0]
 
     final val colors // com.bksd.design.tokens/DesignTokens.colors|{}colors[0]
         final fun <get-colors>(): com.bksd.design.tokens/ColorTokens // com.bksd.design.tokens/DesignTokens.colors.<get-colors>|<get-colors>(){}[0]
+    final val glass // com.bksd.design.tokens/DesignTokens.glass|{}glass[0]
+        final fun <get-glass>(): com.bksd.design.tokens/GlassTokens // com.bksd.design.tokens/DesignTokens.glass.<get-glass>|<get-glass>(){}[0]
     final val motion // com.bksd.design.tokens/DesignTokens.motion|{}motion[0]
         final fun <get-motion>(): com.bksd.design.tokens/MotionTokens // com.bksd.design.tokens/DesignTokens.motion.<get-motion>|<get-motion>(){}[0]
     final val shapes // com.bksd.design.tokens/DesignTokens.shapes|{}shapes[0]
@@ -48,6 +50,19 @@ final class com.bksd.design.tokens/DesignTokens { // com.bksd.design.tokens/Desi
         final fun <get-spacing>(): com.bksd.design.tokens/SpacingTokens // com.bksd.design.tokens/DesignTokens.spacing.<get-spacing>|<get-spacing>(){}[0]
     final val typography // com.bksd.design.tokens/DesignTokens.typography|{}typography[0]
         final fun <get-typography>(): com.bksd.design.tokens/TypographyTokens // com.bksd.design.tokens/DesignTokens.typography.<get-typography>|<get-typography>(){}[0]
+}
+
+final class com.bksd.design.tokens/GlassTokens { // com.bksd.design.tokens/GlassTokens|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color, androidx.compose.ui.unit/Dp, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color) // com.bksd.design.tokens/GlassTokens.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.unit.Dp;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
+
+    final val blurRadius // com.bksd.design.tokens/GlassTokens.blurRadius|{}blurRadius[0]
+        final fun <get-blurRadius>(): androidx.compose.ui.unit/Dp // com.bksd.design.tokens/GlassTokens.blurRadius.<get-blurRadius>|<get-blurRadius>(){}[0]
+    final val edgeHighlight // com.bksd.design.tokens/GlassTokens.edgeHighlight|{}edgeHighlight[0]
+        final fun <get-edgeHighlight>(): androidx.compose.ui.graphics/Color // com.bksd.design.tokens/GlassTokens.edgeHighlight.<get-edgeHighlight>|<get-edgeHighlight>(){}[0]
+    final val edgeShade // com.bksd.design.tokens/GlassTokens.edgeShade|{}edgeShade[0]
+        final fun <get-edgeShade>(): androidx.compose.ui.graphics/Color // com.bksd.design.tokens/GlassTokens.edgeShade.<get-edgeShade>|<get-edgeShade>(){}[0]
+    final val tint // com.bksd.design.tokens/GlassTokens.tint|{}tint[0]
+        final fun <get-tint>(): androidx.compose.ui.graphics/Color // com.bksd.design.tokens/GlassTokens.tint.<get-tint>|<get-tint>(){}[0]
 }
 
 final class com.bksd.design.tokens/MotionSpring { // com.bksd.design.tokens/MotionSpring|null[0]
@@ -176,6 +191,8 @@ final class com.bksd.design.tokens/TypographyTokens { // com.bksd.design.tokens/
 final object com.bksd.design.tokens/Tokens { // com.bksd.design.tokens/Tokens|null[0]
     final val colors // com.bksd.design.tokens/Tokens.colors|{}colors[0]
         final fun <get-colors>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/ColorTokens // com.bksd.design.tokens/Tokens.colors.<get-colors>|<get-colors>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final val glass // com.bksd.design.tokens/Tokens.glass|{}glass[0]
+        final fun <get-glass>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/GlassTokens // com.bksd.design.tokens/Tokens.glass.<get-glass>|<get-glass>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
     final val motion // com.bksd.design.tokens/Tokens.motion|{}motion[0]
         final fun <get-motion>(androidx.compose.runtime/Composer?, kotlin/Int): com.bksd.design.tokens/MotionTokens // com.bksd.design.tokens/Tokens.motion.<get-motion>|<get-motion>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
     final val reduceMotion // com.bksd.design.tokens/Tokens.reduceMotion|{}reduceMotion[0]
@@ -192,6 +209,7 @@ final val com.bksd.design.tokens/baselineTheme // com.bksd.design.tokens/baselin
     final fun <get-baselineTheme>(): com.bksd.design.tokens/Theme // com.bksd.design.tokens/baselineTheme.<get-baselineTheme>|<get-baselineTheme>(){}[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop|#static{}com_bksd_design_tokens_ColorTokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop|#static{}com_bksd_design_tokens_DesignTokens$stableprop[0]
+final val com.bksd.design.tokens/com_bksd_design_tokens_GlassTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_GlassTokens$stableprop|#static{}com_bksd_design_tokens_GlassTokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_MotionSpring$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_MotionSpring$stableprop|#static{}com_bksd_design_tokens_MotionSpring$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop|#static{}com_bksd_design_tokens_MotionTokens$stableprop[0]
 final val com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop // com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop|#static{}com_bksd_design_tokens_ShapeTokens$stableprop[0]
@@ -208,6 +226,7 @@ final val com.bksd.design_tokens.generated.resources/com_bksd_design_tokens_gene
 final fun com.bksd.design.tokens/ProvideTheme(com.bksd.design.tokens/Theme, kotlin/Boolean, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.bksd.design.tokens/ProvideTheme|ProvideTheme(com.bksd.design.tokens.Theme;kotlin.Boolean;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_ColorTokens$stableprop_getter|com_bksd_design_tokens_ColorTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_DesignTokens$stableprop_getter|com_bksd_design_tokens_DesignTokens$stableprop_getter(){}[0]
+final fun com.bksd.design.tokens/com_bksd_design_tokens_GlassTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_GlassTokens$stableprop_getter|com_bksd_design_tokens_GlassTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_MotionSpring$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_MotionSpring$stableprop_getter|com_bksd_design_tokens_MotionSpring$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_MotionTokens$stableprop_getter|com_bksd_design_tokens_MotionTokens$stableprop_getter(){}[0]
 final fun com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop_getter(): kotlin/Int // com.bksd.design.tokens/com_bksd_design_tokens_ShapeTokens$stableprop_getter|com_bksd_design_tokens_ShapeTokens$stableprop_getter(){}[0]

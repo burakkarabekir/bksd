@@ -5,11 +5,12 @@
 ### Added
 
 - MIT license; published POMs declare it.
-- **Design tokens**: spring motion tokens (`MotionSpring`; fast/default/slow springs for spatial movement and for effects), reduced motion (`ProvideTheme(reduceMotion = …)`, `Tokens.reduceMotion`, `systemReduceMotion()`).
+- **Design tokens**: spring motion tokens (`MotionSpring`; fast/default/slow springs for spatial movement and for effects), reduced motion (`ProvideTheme(reduceMotion = …)`, `Tokens.reduceMotion`, `systemReduceMotion()`); glass tokens (`GlassTokens`: tint, blur radius, rim).
+- **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`.
 
 ### Changed
 
-- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`.
+- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`; `DesignTokens` takes `glass`.
 
 ## 0.1.0 — 2026-11-30
 

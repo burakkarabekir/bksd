@@ -70,6 +70,22 @@ private val baselineMotion: MotionTokens =
         slowEffects = MotionSpring(dampingRatio = 1f, stiffness = 800f),
     )
 
+private val baselineLightGlass: GlassTokens =
+    GlassTokens(
+        tint = Color(0xB3FFFFFF),
+        blurRadius = 24.dp,
+        edgeHighlight = Color(0xCCFFFFFF),
+        edgeShade = Color(0x1F000000),
+    )
+
+private val baselineDarkGlass: GlassTokens =
+    GlassTokens(
+        tint = Color(0x99242424),
+        blurRadius = 24.dp,
+        edgeHighlight = Color(0x33FFFFFF),
+        edgeShade = Color(0x14FFFFFF),
+    )
+
 /**
  * A deliberately plain placeholder theme (grayscale plus one accent), complete
  * for light and dark: for previews, tests and quick starts, not shipping UIs.
@@ -97,6 +113,7 @@ public val baselineTheme: Theme =
                 spacing = baselineSpacing,
                 shapes = baselineShapes,
                 motion = baselineMotion,
+                glass = baselineLightGlass,
             ),
         dark =
             DesignTokens(
@@ -119,5 +136,6 @@ public val baselineTheme: Theme =
                 spacing = baselineSpacing,
                 shapes = baselineShapes,
                 motion = baselineMotion,
+                glass = baselineDarkGlass,
             ),
     )

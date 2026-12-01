@@ -12,6 +12,7 @@ kotlin {
             api(projects.designTokens)
             api(libs.kotlinx.collections.immutable)
             implementation(libs.compose.materialRipple)
+            implementation(libs.haze)
         }
         commonTest.dependencies {
             implementation(libs.compose.uiTest)

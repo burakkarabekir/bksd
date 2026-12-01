@@ -26,6 +26,7 @@ import com.bksd.components.ConsentPage
 import com.bksd.components.ConsentScreen
 import com.bksd.components.EmptyView
 import com.bksd.components.ErrorView
+import com.bksd.components.GlassSurface
 import com.bksd.components.ListItem
 import com.bksd.components.LoadingView
 import com.bksd.components.OnboardingPage
@@ -113,6 +114,13 @@ internal fun CatalogScreen(
                 BasicText(
                     text = "Card content",
                     style = Tokens.typography.bodyMedium.copy(color = Tokens.colors.onSurface),
+                )
+            }
+            GlassSurface {
+                BasicText(
+                    text = "Glass surface",
+                    style = Tokens.typography.bodyMedium.copy(color = Tokens.colors.onSurface),
+                    modifier = Modifier.padding(Tokens.spacing.space4),
                 )
             }
 

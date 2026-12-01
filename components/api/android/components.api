@@ -29,6 +29,12 @@ public final class com/bksd/components/ComposableSingletons$CardKt {
 	public final fun getLambda$-219106742$com_bksd_components ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class com/bksd/components/ComposableSingletons$GlassSurfaceKt {
+	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$GlassSurfaceKt;
+	public fun <init> ()V
+	public final fun getLambda$-677927951$com_bksd_components ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/bksd/components/ComposableSingletons$PullToRefreshBoxKt {
 	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$PullToRefreshBoxKt;
 	public fun <init> ()V
@@ -67,6 +73,19 @@ public final class com/bksd/components/ErrorViewKt {
 	public static final fun ErrorView (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/bksd/components/GlassBackdropState {
+	public static final field $stable I
+}
+
+public final class com/bksd/components/GlassBackdropStateKt {
+	public static final fun getLocalGlassBackdrop ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun glassBackdrop (Landroidx/compose/ui/Modifier;Lcom/bksd/components/GlassBackdropState;)Landroidx/compose/ui/Modifier;
+}
+
+public final class com/bksd/components/GlassSurfaceKt {
+	public static final fun GlassSurface (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Lcom/bksd/components/GlassBackdropState;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/bksd/components/ListItemKt {
 	public static final fun ListItem (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
@@ -90,6 +109,10 @@ public final class com/bksd/components/OnboardingScreenKt {
 
 public final class com/bksd/components/PullToRefreshBoxKt {
 	public static final fun PullToRefreshBox (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/components/RememberGlassBackdropStateKt {
+	public static final fun rememberGlassBackdropState (Landroidx/compose/runtime/Composer;I)Lcom/bksd/components/GlassBackdropState;
 }
 
 public final class com/bksd/components/ScreenKt {

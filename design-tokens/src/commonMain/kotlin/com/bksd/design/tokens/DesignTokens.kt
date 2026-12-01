@@ -10,4 +10,5 @@ public class DesignTokens(
     public val spacing: SpacingTokens,
     public val shapes: ShapeTokens,
     public val motion: MotionTokens,
+    public val glass: GlassTokens,
 )

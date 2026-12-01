@@ -16,6 +16,7 @@ private fun tokensWith(
         spacing = base.spacing,
         shapes = base.shapes,
         motion = base.motion,
+        glass = base.glass,
     )
 
 internal val sampleThemeA: Theme =

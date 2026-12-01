@@ -10,6 +10,7 @@ private val LocalTypography = staticCompositionLocalOf { baselineTheme.light.typ
 private val LocalSpacing = staticCompositionLocalOf { baselineTheme.light.spacing }
 private val LocalShapes = staticCompositionLocalOf { baselineTheme.light.shapes }
 private val LocalMotion = staticCompositionLocalOf { baselineTheme.light.motion }
+private val LocalGlass = staticCompositionLocalOf { baselineTheme.light.glass }
 private val LocalReduceMotion = staticCompositionLocalOf { false }
 
 /**
@@ -35,6 +36,7 @@ public fun ProvideTheme(
         LocalSpacing provides tokens.spacing,
         LocalShapes provides tokens.shapes,
         LocalMotion provides motion,
+        LocalGlass provides tokens.glass,
         LocalReduceMotion provides reduceMotion,
         content = content,
     )
@@ -56,6 +58,8 @@ public object Tokens {
         @Composable get() = LocalShapes.current
     public val motion: MotionTokens
         @Composable get() = LocalMotion.current
+    public val glass: GlassTokens
+        @Composable get() = LocalGlass.current
     public val reduceMotion: Boolean
         @Composable get() = LocalReduceMotion.current
 }

@@ -21,12 +21,22 @@ public final class com/bksd/design/tokens/ColorTokens {
 
 public final class com/bksd/design/tokens/DesignTokens {
 	public static final field $stable I
-	public fun <init> (Lcom/bksd/design/tokens/ColorTokens;Lcom/bksd/design/tokens/TypographyTokens;Lcom/bksd/design/tokens/SpacingTokens;Lcom/bksd/design/tokens/ShapeTokens;Lcom/bksd/design/tokens/MotionTokens;)V
+	public fun <init> (Lcom/bksd/design/tokens/ColorTokens;Lcom/bksd/design/tokens/TypographyTokens;Lcom/bksd/design/tokens/SpacingTokens;Lcom/bksd/design/tokens/ShapeTokens;Lcom/bksd/design/tokens/MotionTokens;Lcom/bksd/design/tokens/GlassTokens;)V
 	public final fun getColors ()Lcom/bksd/design/tokens/ColorTokens;
+	public final fun getGlass ()Lcom/bksd/design/tokens/GlassTokens;
 	public final fun getMotion ()Lcom/bksd/design/tokens/MotionTokens;
 	public final fun getShapes ()Lcom/bksd/design/tokens/ShapeTokens;
 	public final fun getSpacing ()Lcom/bksd/design/tokens/SpacingTokens;
 	public final fun getTypography ()Lcom/bksd/design/tokens/TypographyTokens;
+}
+
+public final class com/bksd/design/tokens/GlassTokens {
+	public static final field $stable I
+	public synthetic fun <init> (JFJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBlurRadius-D9Ej5fM ()F
+	public final fun getEdgeHighlight-0d7_KjU ()J
+	public final fun getEdgeShade-0d7_KjU ()J
+	public final fun getTint-0d7_KjU ()J
 }
 
 public final class com/bksd/design/tokens/MotionSpring {
@@ -96,6 +106,7 @@ public final class com/bksd/design/tokens/Tokens {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/bksd/design/tokens/Tokens;
 	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ColorTokens;
+	public final fun getGlass (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/GlassTokens;
 	public final fun getMotion (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/MotionTokens;
 	public final fun getReduceMotion (Landroidx/compose/runtime/Composer;I)Z
 	public final fun getShapes (Landroidx/compose/runtime/Composer;I)Lcom/bksd/design/tokens/ShapeTokens;

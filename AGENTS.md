@@ -47,6 +47,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 **0.2.0 in progress — UI and motion** (`docs/ui-motion-plan.md`, eight changes). Done so far:
 
 - `motion-springs`: `MotionSpring(dampingRatio, stiffness)` with `spec<T>()`, six springs in `MotionTokens` (fast/default/slow for spatial movement and for effects), `ProvideTheme(…, reduceMotion)` removing spatial overshoot, `Tokens.reduceMotion`, and `systemReduceMotion()` (Android animator scale 0, iOS Reduce Motion). BREAKING against 0.1.0.
+- `glass-material`: `GlassTokens(tint, blurRadius, edgeHighlight, edgeShade)` as a sixth token group (BREAKING), and in `:components` `GlassSurface`, `rememberGlassBackdropState()`, `Modifier.glassBackdrop(state)` and `LocalGlassBackdrop`. Blur is Haze 1.7.2, an `implementation` detail of `:components` (wrapped; never in a public signature). No backdrop, or no platform blur (Android below 12), renders the tint alone.
 
 ---
 
@@ -61,6 +62,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 | Navigation | Navigation 3 (`NavKey`, `NavBackStack`, `NavDisplay`), wrapped by the `navigation` modules |
 | Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
 | Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
+| Blur | Haze 1.x, wrapped by `:components`' glass surface; never exposed |
 | Paging | AndroidX Paging (multiplatform `paging-common`, `paging-compose` in `paging-ui`) |
 | DI | No DI framework in 0.1 (decided in add-navigation D10): SDK modules expose constructors and factory functions and no DI types; the sample passes its few app-lifetime objects explicitly. Metro is the candidate once the sample's graph outgrows that. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |

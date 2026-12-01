@@ -60,6 +60,15 @@ class TokenContractTest {
     }
 
     @Test
+    fun `baseline glass is translucent and differs per mode`() {
+        val light = baselineTheme.light.glass
+        val dark = baselineTheme.dark.glass
+        assertThat(light.tint.alpha).isLessThan(1f)
+        assertThat(dark.tint.alpha).isLessThan(1f)
+        assertThat(light.tint).isNotEqualTo(dark.tint)
+    }
+
+    @Test
     fun `baseline light and dark are distinct complete sets`() {
         val light = baselineTheme.light
         val dark = baselineTheme.dark
