@@ -33,6 +33,7 @@ ksp = "2.3.14"
 ktor = "3.6.1"
 okio = "3.17.0"
 room3 = "3.0.3"
+roborazzi = "1.80.0"
 turbine = "1.2.1"
 
 [libraries]
@@ -79,6 +80,8 @@ jetbrains-navigationevent-compose = { module = "org.jetbrains.androidx.navigatio
 room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
 room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
 room3-paging = { module = "androidx.room3:room3-paging", version.ref = "room3" }
+roborazzi-compose-ios = { module = "io.github.takahirom.roborazzi:roborazzi-compose-ios", version.ref = "roborazzi" }
+roborazzi-gradlePlugin = { module = "io.github.takahirom.roborazzi:roborazzi-gradle-plugin", version.ref = "roborazzi" }
 room3-gradlePlugin = { module = "androidx.room3:room3-gradle-plugin", version.ref = "room3" }
 androidx-savedstate = { module = "androidx.savedstate:savedstate", version.ref = "androidx-savedstate" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
@@ -104,6 +107,7 @@ detekt = { id = "dev.detekt", version.ref = "detekt" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room3 = { id = "androidx.room3", version.ref = "room3" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 
 convention-kmp-library = { id = "com.bksd.convention.kmp.library" }
 convention-cmp-library = { id = "com.bksd.convention.cmp.library" }
@@ -116,3 +120,4 @@ convention-kover = { id = "com.bksd.convention.kover" }
 convention-cmp-application = { id = "com.bksd.convention.cmp.application" }
 convention-android-application = { id = "com.bksd.convention.android.application" }
 convention-room = { id = "com.bksd.convention.room" }
+convention-screenshot = { id = "com.bksd.convention.screenshot" }

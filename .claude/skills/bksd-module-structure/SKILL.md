@@ -22,6 +22,7 @@ description: Module layout, naming, dependency rules, Gradle convention plugins 
 | `com.bksd.convention.cmp.library` | `kmp.library` plus the Compose compiler and Compose Multiplatform | Modules with composables |
 | `com.bksd.convention.serialization` | Serialization plugin and runtime | Modules with `@Serializable` types |
 | `com.bksd.convention.room` | KSP and Room 3 | `:store:db` |
+| `com.bksd.convention.screenshot` | Roborazzi on the iOS simulator, baselines in `src/screenshots` | UI modules with `*ScreenshotTest` classes |
 | `com.bksd.convention.publish` | `maven-publish` with coordinates from the naming rules | Every published module |
 | `com.bksd.convention.ktlint`, `.detekt`, `.kover` | The tool, never wired into `check` | Every module |
 | `com.bksd.convention.cmp.application`, `.android.application` | App setup | `sample` only |

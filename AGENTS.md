@@ -60,7 +60,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.2.2** (change `release-0-2-2`, 2026-12-01, no SDK change): the sample hides the tab bar on the component catalog; iOS edge-swipe back and Android with animations removed were checked on the simulator and emulator. Still unchecked: reduced motion on iOS, low-end blur cost, Android below 12 (no system image installed), physical devices. **Compose Styles API: not adopted.** It is experimental, already broke binary compatibility once, and Foundation 1.14 alpha deprecates `Style` / `styleable()` for a `StyleResolver` design; revisit when Compose Multiplatform ships that as non-deprecated, and never put it in a public signature (now a `build-logic` requirement).
 
-**0.3.0 in progress** (version still 0.2.2; not tagged). Done: `paged-state-crossfade` (`PagedColumn` fades between loading / failed / empty / content on the effects spring, immediately within 250 ms of first composition so returning to a cached list does not flash a spinner) and `shared-elements` (`Modifier.sharedElement(key)` / `Modifier.sharedBounds(key)` in `:navigation-ui`; `NavHost` hosts a `SharedTransitionLayout` and an internal scope local, no upstream scope types in bksd signatures; no-op outside a host, in sheets and with reduced motion; Nav3's own `sharedTransitionScope` parameter is deliberately not passed). Checked on the Android emulator and the iOS simulator with the sample's product row growing into its page. Open: screenshot tests need a new test dependency, which is Burak's call.
+**0.3.0 is complete** (`version=0.3.0`; committed, tagging and pushing are Burak's call): `paged-state-crossfade` (`PagedColumn` fades between loading / failed / empty / content on the effects spring, immediately within 250 ms of first composition so returning to a cached list does not flash a spinner) and `shared-elements` (`Modifier.sharedElement(key)` / `Modifier.sharedBounds(key)` in `:navigation-ui`; `NavHost` hosts a `SharedTransitionLayout` and an internal scope local, no upstream scope types in bksd signatures; no-op outside a host, in sheets and with reduced motion; Nav3's own `sharedTransitionScope` parameter is deliberately not passed). Checked on the Android emulator and the iOS simulator with the sample's product row growing into its page. `screenshot-tests`: Roborazzi 1.80.0 on the iOS simulator (approved by Burak), the `com.bksd.convention.screenshot` plugin, `*ScreenshotTest` classes in `src/iosTest` of `:components` and `:navigation-ui`, baselines in `src/screenshots`, and `verifyRoborazziIosSimulatorArm64` as a gate. Static frames only. The plugin prints an `isIncludeAndroidResources` advisory on configuration that does not apply.
 
 ---
 
@@ -76,6 +76,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 | Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
 | Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
 | Blur | Haze 1.x, wrapped by `:components`' glass surface; never exposed |
+| Screenshot tests | Roborazzi 1.80.x on the iOS simulator (`roborazzi-compose-ios`), test-only, through the `screenshot` convention |
 | Paging | AndroidX Paging (multiplatform `paging-common`, `paging-compose` in `paging-ui`) |
 | DI | No DI framework in 0.1 (decided in add-navigation D10): SDK modules expose constructors and factory functions and no DI types; the sample passes its few app-lifetime objects explicitly. Metro is the candidate once the sample's graph outgrows that. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
@@ -205,6 +206,7 @@ Don't create a new module without asking.
 | `./gradlew :sample:composeApp:linkDebugFrameworkIosSimulatorArm64` | Link the sample iOS framework |
 | `./gradlew publishToMavenLocal` | Publish every SDK module to Maven local |
 | `./gradlew checkLegacyAbi` | Check the current ABI against the committed dumps. A gate. |
+| `./gradlew verifyRoborazziIosSimulatorArm64` | Compare screenshots with the baselines in `<module>/src/screenshots`. A gate. Re-record a deliberate change with `recordRoborazziIosSimulatorArm64` and commit the images. |
 | `./gradlew checkComposeStability` | Fail when a restartable composable has a parameter the Compose compiler does not infer stable (full, non-incremental compile). A gate. |
 | `./gradlew updateLegacyAbi` | Regenerate the committed ABI dumps after an intended API change |
 | `./gradlew ktlintCheck` / `ktlintFormat` | Check or fix formatting. Not a gate. |
@@ -214,7 +216,7 @@ Don't create a new module without asking.
 
 The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api` for iOS, `android/<name>.api` for Android). `checkLegacyAbi` and `updateLegacyAbi` delegate to `checkKotlinAbi` and `updateKotlinAbi`; both spellings work.
 
-**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check and `checkComposeStability` must all pass before a commit. Releases also run `checkBomCoverage`.
+**The gates:** `:sample:androidApp:assembleDebug`, `testAndroidHostTest`, `iosSimulatorArm64Test`, the sample iOS framework link, the ABI check, `checkComposeStability` and `verifyRoborazziIosSimulatorArm64` must all pass before a commit. Releases also run `checkBomCoverage`.
 
 ---
 

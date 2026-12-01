@@ -51,3 +51,14 @@ A public bksd declaration SHALL NOT expose a type or require an opt-in from an u
 #### Scenario: Compose Styles API
 - **WHEN** a component could take an upstream experimental `Style` as a parameter
 - **THEN** it does not; styling stays driven by bksd tokens and bksd's own parameters
+
+### Requirement: Screenshots are verified against committed baselines
+A module that applies the screenshot convention SHALL keep its baseline images under `src/screenshots`, and a verification task SHALL fail when a rendered screen differs from its baseline.
+
+#### Scenario: Unchanged UI
+- **WHEN** verification runs and no rendering changed
+- **THEN** it passes
+
+#### Scenario: Changed UI
+- **WHEN** a rendered screen differs from its committed baseline
+- **THEN** verification fails and writes the actual image and a comparison image to the build output

@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased (0.3.0)
+## 0.3.0 — 2026-12-01
+
+Additive against 0.2.x.
 
 ### Added
 
 - **Navigation**: shared elements between screens. Tag content on two screens with `Modifier.sharedElement(key)` (same content) or `Modifier.sharedBounds(key)` (a container whose content differs) and it moves between them on a push or pop.
 - **Paging**: `PagedColumn` fades between its loading, error, empty and list states.
+- **Build**: screenshot tests for the controls, the glass surface, the top bar and the tab bar (Roborazzi on the iOS simulator), verified against committed baselines as a gate.
 
 ## 0.2.2 — 2026-12-01
 

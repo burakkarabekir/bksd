@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.convention.ktlint)
     alias(libs.plugins.convention.detekt)
     alias(libs.plugins.convention.kover)
+    alias(libs.plugins.convention.screenshot)
 }
 
 kotlin {

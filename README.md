@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.2.2** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.3.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -52,7 +52,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.2.2"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.3.0"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")
@@ -205,7 +205,7 @@ val isPremium = "premium" in entitlements.active.value
 
 - `AGENTS.md`: project rules, decisions and current state. `CLAUDE.md` imports it.
 - `openspec/`: the `careful-planning` schema, living specs (`openspec/specs/`) and archived changes, one per module.
-- Gates before every commit: `./gradlew :sample:androidApp:assembleDebug testAndroidHostTest iosSimulatorArm64Test :sample:composeApp:linkDebugFrameworkIosSimulatorArm64 checkLegacyAbi checkComposeStability`, plus `checkBomCoverage` for releases.
+- Gates before every commit: `./gradlew :sample:androidApp:assembleDebug testAndroidHostTest iosSimulatorArm64Test :sample:composeApp:linkDebugFrameworkIosSimulatorArm64 checkLegacyAbi checkComposeStability verifyRoborazziIosSimulatorArm64`, plus `checkBomCoverage` for releases.
 - Releasing: set `version` in `gradle.properties`, run the gates with `checkBomCoverage`, commit, and tag `v<version>`. Tags mark the source of a release; nothing is uploaded.
 - `docs/plan.md`: the plan the repo started from.
 
