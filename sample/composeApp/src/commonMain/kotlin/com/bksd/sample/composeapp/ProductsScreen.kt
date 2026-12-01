@@ -18,6 +18,7 @@ import com.bksd.components.barScroll
 import com.bksd.components.rememberBarScrollState
 import com.bksd.design.tokens.Tokens
 import com.bksd.foundation.Fault
+import com.bksd.navigation.ui.sharedBounds
 import com.bksd.network.NetworkFault
 import com.bksd.paging.ui.PagedColumn
 import com.bksd.paging.ui.PagedItems
@@ -57,6 +58,7 @@ internal fun ProductsScreen(
             ListItem(
                 headline = product.title,
                 supportingText = product.description,
+                modifier = Modifier.sharedBounds(key = productSharedKey(product.id)),
                 onClick = { onOpenProduct(product.id) },
             )
         }

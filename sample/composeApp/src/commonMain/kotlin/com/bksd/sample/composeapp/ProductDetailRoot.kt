@@ -23,5 +23,5 @@ internal fun ProductDetailRoot(
                 is Outcome.Failure -> ProductDetailState.Failed
             }
     }
-    ProductDetailScreen(state = state, onBack = onBack, onRetry = { attempt++ })
+    ProductDetailScreen(productId = id, state = state, onBack = onBack, onRetry = { attempt++ })
 }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -90,7 +91,9 @@ internal fun SheetContainer(
                         .clip(Tokens.shapes.full)
                         .background(Tokens.colors.outline),
             )
-            Box(modifier = Modifier.padding(top = Tokens.spacing.space3)) { content() }
+            CompositionLocalProvider(LocalSharedTransitionScope provides null) {
+                Box(modifier = Modifier.padding(top = Tokens.spacing.space3)) { content() }
+            }
         }
     }
 }

@@ -59,3 +59,14 @@ Given a bar scroll state, the tab bar SHALL minimize to the selected tab once at
 #### Scenario: Short content
 - **WHEN** attached content cannot scroll and is dragged
 - **THEN** the bar stays expanded
+
+### Requirement: Shared elements between screens
+Content tagged with an equal key on two screens of the host SHALL move from its place on the screen being left to its place on the screen being entered, on the theme's spatial spring without overshoot. Tags SHALL do nothing outside a host, in sheet routes, and with reduced motion.
+
+#### Scenario: Row opens its page
+- **WHEN** a screen pushes another and both tag content with the same key
+- **THEN** the tagged content travels between its two places and both screens settle with only the entered one present
+
+#### Scenario: No host
+- **WHEN** tagged content is composed outside a host
+- **THEN** it renders unchanged

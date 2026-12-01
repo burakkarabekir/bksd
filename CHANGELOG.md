@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (0.3.0)
+
+### Added
+
+- **Navigation**: shared elements between screens. Tag content on two screens with `Modifier.sharedElement(key)` (same content) or `Modifier.sharedBounds(key)` (a container whose content differs) and it moves between them on a push or pop.
+- **Paging**: `PagedColumn` fades between its loading, error, empty and list states.
+
 ## 0.2.2 — 2026-12-01
 
 No SDK API or behavior change.

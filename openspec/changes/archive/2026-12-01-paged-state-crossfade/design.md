@@ -1,0 +1,3 @@
+# Design
+
+`pagedPhase(itemCount, loadState)` maps the list to one of four `PagedPhase` values with the same precedence the `when` in `PagedContent` had. `PagedContent` wraps the phases in `AnimatedContent(targetState = phase)` with `fadeIn togetherWith fadeOut` on `Tokens.motion.defaultEffects` and no size transform. The outgoing phase keeps composing against the current items, so the failed branch reads the failure null-safely. `PagedContent` remembers a monotonic time mark at first composition; the transition spec returns `EnterTransition.None togetherWith ExitTransition.None` while less than 250 ms have passed.

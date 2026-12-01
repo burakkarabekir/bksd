@@ -16,9 +16,11 @@ import com.bksd.components.LoadingView
 import com.bksd.components.Screen
 import com.bksd.components.TopBar
 import com.bksd.design.tokens.Tokens
+import com.bksd.navigation.ui.sharedBounds
 
 @Composable
 internal fun ProductDetailScreen(
+    productId: Int,
     state: ProductDetailState,
     onBack: () -> Unit,
     onRetry: () -> Unit,
@@ -31,7 +33,13 @@ internal fun ProductDetailScreen(
             )
         },
     ) { padding ->
-        Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .sharedBounds(key = productSharedKey(productId)),
+        ) {
             when (state) {
                 ProductDetailState.Loading -> {
                     LoadingView()
@@ -65,6 +73,7 @@ internal fun ProductDetailScreen(
 @Composable
 private fun ProductDetailScreenPreview() {
     ProductDetailScreen(
+        productId = 1,
         state =
             ProductDetailState.Loaded(
                 Product(id = 1, title = "Red Lipstick", description = "A classic bold choice."),

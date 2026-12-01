@@ -1,10 +1,11 @@
 package com.bksd.navigation.ui
 
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Animatable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -33,7 +34,8 @@ private const val SWITCH_START_SCALE = 0.98f
  * screen state survives switching tabs and equal routes in two tabs never collide. Root
  * and tab switches fade the new
  * content in; pushes and pops slide on the theme's spring tokens, and a back gesture previews
- * the pop by shrinking the screen being left. Dialog
+ * the pop by shrinking the screen being left. Elements tagged with [sharedElement] or
+ * [sharedBounds] under the same key on two screens move between them. Dialog
  * routes use `DialogSceneStrategy.dialog()` metadata, sheet routes
  * `SheetSceneStrategy.sheet()`. Nav3's result bus is installed for typed results. Back on a
  * non-start tab's root selects the start tab.
@@ -59,28 +61,30 @@ public fun NavHost(
     val displayKey = if (root == AppRoot.Main) navigator.selectedTab?.id else null
 
     val firstDisplay = remember { booleanArrayOf(true) }
-    Box(modifier = modifier) {
-        key(root, displayKey) {
-            val entrance = remember { Animatable(if (firstDisplay[0]) 1f else 0f) }
-            LaunchedEffect(Unit) {
-                firstDisplay[0] = false
-                entrance.animateTo(1f, motion.defaultEffects.spec())
+    SharedTransitionLayout(modifier = modifier) {
+        CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+            key(root, displayKey) {
+                val entrance = remember { Animatable(if (firstDisplay[0]) 1f else 0f) }
+                LaunchedEffect(Unit) {
+                    firstDisplay[0] = false
+                    entrance.animateTo(1f, motion.defaultEffects.spec())
+                }
+                NavDisplay<Route>(
+                    entries = visibleEntries,
+                    modifier =
+                        Modifier.fillMaxSize().graphicsLayer {
+                            alpha = entrance.value
+                            val scale = SWITCH_START_SCALE + (1f - SWITCH_START_SCALE) * entrance.value
+                            scaleX = scale
+                            scaleY = scale
+                        },
+                    sceneStrategies = sceneStrategies,
+                    transitionSpec = push,
+                    popTransitionSpec = pop,
+                    predictivePopTransitionSpec = { _ -> predictivePop() },
+                    onBack = { navigator.back() },
+                )
             }
-            NavDisplay<Route>(
-                entries = visibleEntries,
-                modifier =
-                    Modifier.fillMaxSize().graphicsLayer {
-                        alpha = entrance.value
-                        val scale = SWITCH_START_SCALE + (1f - SWITCH_START_SCALE) * entrance.value
-                        scaleX = scale
-                        scaleY = scale
-                    },
-                sceneStrategies = sceneStrategies,
-                transitionSpec = push,
-                popTransitionSpec = pop,
-                predictivePopTransitionSpec = { _ -> predictivePop() },
-                onBack = { navigator.back() },
-            )
         }
     }
 

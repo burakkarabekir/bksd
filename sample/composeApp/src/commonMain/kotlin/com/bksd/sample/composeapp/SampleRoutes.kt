@@ -57,3 +57,5 @@ internal val sampleRoutes =
     }
 
 internal fun tabLabel(tab: Tab): String = if (tab == settingsTab) "Settings" else "Home"
+
+internal fun productSharedKey(id: Int): String = "product-$id"

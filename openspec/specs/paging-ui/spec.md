@@ -55,3 +55,14 @@ When a refresh fails while items are on screen, the paged column SHALL keep show
 #### Scenario: Callback fires once with the fault
 - **WHEN** items are shown and a refresh fails with a fault
 - **THEN** the callback receives exactly that fault once and the items stay on screen
+
+### Requirement: Refresh states fade into each other
+The paged column SHALL fade between its loading, error, empty and list states. A change that happens right after the column first appears SHALL be immediate.
+
+#### Scenario: First load finishes
+- **WHEN** the first page arrives after the loading view has been on screen
+- **THEN** the loading view fades out as the list fades in
+
+#### Scenario: Cached items return
+- **WHEN** the column appears and its items arrive within a quarter of a second
+- **THEN** the list is shown without a fade

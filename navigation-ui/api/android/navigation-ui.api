@@ -33,6 +33,14 @@ public final class com/bksd/navigation/ui/NavHostKt {
 	public static final fun NavHost (Lcom/bksd/navigation/Navigator;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/bksd/navigation/ui/SharedBoundsKt {
+	public static final fun sharedBounds (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+}
+
+public final class com/bksd/navigation/ui/SharedElementKt {
+	public static final fun sharedElement (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/bksd/navigation/ui/SheetSceneStrategy : androidx/navigation3/scene/SceneStrategy {
 	public static final field $stable I
 	public static final field Companion Lcom/bksd/navigation/ui/SheetSceneStrategy$Companion;

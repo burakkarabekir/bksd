@@ -60,6 +60,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.2.2** (change `release-0-2-2`, 2026-12-01, no SDK change): the sample hides the tab bar on the component catalog; iOS edge-swipe back and Android with animations removed were checked on the simulator and emulator. Still unchecked: reduced motion on iOS, low-end blur cost, Android below 12 (no system image installed), physical devices. **Compose Styles API: not adopted.** It is experimental, already broke binary compatibility once, and Foundation 1.14 alpha deprecates `Style` / `styleable()` for a `StyleResolver` design; revisit when Compose Multiplatform ships that as non-deprecated, and never put it in a public signature (now a `build-logic` requirement).
 
+**0.3.0 in progress** (version still 0.2.2; not tagged). Done: `paged-state-crossfade` (`PagedColumn` fades between loading / failed / empty / content on the effects spring, immediately within 250 ms of first composition so returning to a cached list does not flash a spinner) and `shared-elements` (`Modifier.sharedElement(key)` / `Modifier.sharedBounds(key)` in `:navigation-ui`; `NavHost` hosts a `SharedTransitionLayout` and an internal scope local, no upstream scope types in bksd signatures; no-op outside a host, in sheets and with reduced motion; Nav3's own `sharedTransitionScope` parameter is deliberately not passed). Checked on the Android emulator and the iOS simulator with the sample's product row growing into its page. Open: screenshot tests need a new test dependency, which is Burak's call.
+
 ---
 
 ## Tech stack
