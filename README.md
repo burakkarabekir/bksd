@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.1.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.2.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -18,14 +18,14 @@ All artifacts use the group `com.bksd`; versions come from the BOM.
 | `bksd-store-secure-testing` | `FakeSecureStorage` |
 | `bksd-store-db` | Room 3 builders preconfigured with the bundled SQLite driver |
 | `bksd-state` | AppState `StateStore` with persisted shared keys (session, theme, locale, onboarding, pending deep link) |
-| `bksd-design-tokens` | The token contract (colors, type, spacing, shapes, motion) and theming |
-| `bksd-components` | Token-only UI kit: controls, containers, feedback views, snackbar, templates, pull-to-refresh |
+| `bksd-design-tokens` | The token contract (colors, type, spacing, shapes, spring motion, glass) and theming |
+| `bksd-components` | Token-only UI kit: controls, glass surfaces and bars, an overlay screen scaffold, feedback views, snackbar, templates, pull-to-refresh |
 | `bksd-network` | Configured Ktor `httpClient` and `safeCall` mapping to `NetworkFault` |
 | `bksd-paging` | Offset/cursor paging sources and a cached offset pager over a local database |
 | `bksd-paging-ui` | `PagedColumn` with loading, empty, error and append states |
 | `bksd-navigation` | `Route`, `Navigator`, root trees, per-tab stacks, deep links with replay after login |
 | `bksd-navigation-testing` | `FakeNavigator` |
-| `bksd-navigation-ui` | `NavHost`, dialog and sheet routes, `TabBar` |
+| `bksd-navigation-ui` | `NavHost` with spring transitions, dialog and sheet routes, floating `TabBar` |
 | `bksd-permissions` | One permission status model and Compose requests |
 | `bksd-permissions-testing` | `FakePermissionState` |
 | `bksd-notifications` | Local notifications with deep-link taps, push payload seam |
@@ -62,7 +62,7 @@ To try local changes, `./gradlew publishToMavenLocal` in this repo and add `mave
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.1.0"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.2.0"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")
@@ -105,6 +105,22 @@ fun ProductList() {
 ```
 
 `cachedOffsetPager(pageSize, fetch, cachedCount, writePage, cachedPagingSource)` pages from a Room table filled from the network, so lists work offline; `PagedColumn(onRefreshError = …)` reports refresh failures while cached rows stay visible.
+
+### Theme, motion and glass
+
+```kotlin
+ProvideTheme(theme = myTheme, useDark = isSystemInDarkTheme(), reduceMotion = systemReduceMotion()) {
+    val barScroll = rememberBarScrollState(mode = BarScrollMode.ExpandAtTop, collapseDistance = 56.dp)
+    Screen(
+        modifier = Modifier.barScroll(barScroll),
+        topBar = { TopBar(title = "Products", largeTitle = true, scrollState = barScroll) },
+    ) { padding ->
+        PagedColumn(items = items, contentPadding = padding) { product -> ListItem(headline = product.title) }
+    }
+}
+```
+
+`Screen` draws content under its bars and passes the padding that clears them; bars are glass that blurs the content behind. A theme supplies `GlassTokens` (tint, blur radius, rim) and `MotionTokens` (durations, easings and six springs); animate with `Tokens.motion.defaultSpatial.spec()` for movement and `defaultEffects.spec()` for color and opacity. `GlassSurface` is the material on its own; outside a `Screen`, mark what it should blur with `Modifier.glassBackdrop(rememberGlassBackdropState())` and give that content an opaque background.
 
 ### App state
 

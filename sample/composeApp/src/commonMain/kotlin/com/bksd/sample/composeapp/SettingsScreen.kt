@@ -4,14 +4,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.components.BarScrollMode
 import com.bksd.components.Screen
 import com.bksd.components.SegmentedControl
 import com.bksd.components.SettingsRow
 import com.bksd.components.TopBar
+import com.bksd.components.barScroll
+import com.bksd.components.rememberBarScrollState
 import com.bksd.design.tokens.Tokens
 import com.bksd.permissions.PermissionStatus
 import com.bksd.state.ThemeMode
@@ -37,9 +42,23 @@ internal fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
 ) {
-    Screen(topBar = { TopBar(title = "Settings", largeTitle = true) }) { padding ->
+    val barScroll =
+        rememberBarScrollState(
+            mode = BarScrollMode.ExpandAtTop,
+            collapseDistance =
+                Tokens.spacing.space7 * 2,
+        )
+    Screen(
+        modifier = Modifier.barScroll(barScroll),
+        topBar = { TopBar(title = "Settings", largeTitle = true, scrollState = barScroll) },
+    ) { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(Tokens.spacing.space4),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(padding)
+                    .padding(Tokens.spacing.space4),
             verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
         ) {
             BasicText(

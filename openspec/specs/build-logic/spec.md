@@ -52,3 +52,10 @@ Every POM the publish convention generates SHALL declare the MIT license with it
 #### Scenario: Module POM carries the license
 - **WHEN** the POM of a published module or the BOM is generated
 - **THEN** it lists the MIT License with the URL https://opensource.org/licenses/MIT
+
+### Requirement: Breaking releases bump the minor version
+Before 1.0, a release that changes or removes a published signature SHALL raise the minor version, and the changelog SHALL list each breaking change.
+
+#### Scenario: 0.2.0
+- **WHEN** the changes after 0.1.0 that alter published signatures are released
+- **THEN** the version is 0.2.0 and the changelog's Changed section names every altered signature

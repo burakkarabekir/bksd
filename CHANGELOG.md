@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — unreleased
+
+UI and motion: spring tokens, a glass material, floating bars that react to scrolling, and animated controls and navigation. Breaking against 0.1.0.
 
 ### Added
 
