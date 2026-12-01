@@ -120,7 +120,7 @@ ProvideTheme(theme = myTheme, useDark = isSystemInDarkTheme(), reduceMotion = sy
 }
 ```
 
-`Screen` draws content under its bars and passes the padding that clears them; bars are glass that blurs the content behind. A theme supplies `GlassTokens` (tint, blur radius, rim) and `MotionTokens` (durations, easings and six springs); animate with `Tokens.motion.defaultSpatial.spec()` for movement and `defaultEffects.spec()` for color and opacity. `GlassSurface` is the material on its own; outside a `Screen`, mark what it should blur with `Modifier.glassBackdrop(rememberGlassBackdropState())` and give that content an opaque background.
+`Screen` draws content under its bars and passes the padding that clears them; bars are glass that blurs the content behind. A theme supplies `GlassTokens` (tint, blur radius, rim) and `MotionTokens` (durations, easings and six springs); animate with `Tokens.motion.defaultSpatial.spec()` for movement and `defaultEffects.spec()` for color and opacity. Loading indicators (`LoadingIndicator`, `LoadingView`, loading buttons, pull-to-refresh) follow the platform — the system-style spinner on iOS, an arc on Android — unless `LocalLoadingIndicatorStyle` provides one style for both (in the release after 0.2.0). `GlassSurface` is the material on its own; outside a `Screen`, mark what it should blur with `Modifier.glassBackdrop(rememberGlassBackdropState())` and give that content an opaque background.
 
 ### App state
 

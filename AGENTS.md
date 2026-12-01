@@ -54,6 +54,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 - `control-motion`: Button press scale and animated colors, sliding SegmentedControl selection, TextField focus/error motion, animated SnackbarHost and page indicator, all on the spring tokens; no API change. Deferred: crossfading `PagedColumn`'s states (interferes with its scroll-anchor fix).
 - `nav-motion`: pushes and pops slide on `defaultSpatial.withoutOvershoot()` (now public), the back gesture previews the pop (outgoing screen shrinks to 90%), tab and root switches fade the entering content in (the display is still re-keyed; only the entering side animates), sheets show and settle on springs. Deferred: shared elements (experimental API in public signatures; overlay draws above glass bars). iOS edge-swipe back not checked. Sheets now install their own back handler (0.1.0 left the app on back with a sheet over a tab root) and pad their content by the screen padding.
 
+After 0.2.0 (unreleased): `platform-loading-indicator` — loading indicators follow the platform by default (`LoadingIndicatorStyle.Platform`: drawn iOS-style ticks on iOS, the arc on Android), overridable with `LocalLoadingIndicatorStyle`; public `LoadingIndicator`; `LoadingView`, loading `Button` and pull-to-refresh use it. Drawn, never an embedded UIKit view (Burak's choice): interop views do not take part in Compose clipping, alpha or blur. `:components` now has `androidMain`/`iosMain` for the platform default.
+
 ---
 
 ## Tech stack

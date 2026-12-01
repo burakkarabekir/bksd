@@ -75,7 +75,7 @@ public fun Button(
         horizontalArrangement = Arrangement.Center,
     ) {
         if (loading) {
-            LoadingArc(color = contentColor)
+            LoadingIndicator(color = contentColor)
         } else {
             BasicText(text = text, style = Tokens.typography.labelLarge.copy(color = contentColor))
         }

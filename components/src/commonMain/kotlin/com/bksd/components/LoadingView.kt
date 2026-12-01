@@ -17,7 +17,7 @@ public fun LoadingView(modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().padding(Tokens.spacing.space6),
         contentAlignment = Alignment.Center,
     ) {
-        LoadingArc(color = Tokens.colors.accent, size = 32.dp, strokeWidth = 3.dp)
+        LoadingIndicator(size = 32.dp)
     }
 }
 

@@ -31,7 +31,9 @@ internal fun PullIndicator(
                 .background(color = colors.surface, shape = Tokens.shapes.full),
         contentAlignment = Alignment.Center,
     ) {
-        if (refreshing) {
+        if (LocalLoadingIndicatorStyle.current.resolved() == LoadingIndicatorStyle.Ticks) {
+            LoadingTicks(color = colors.onSurfaceVariant, revealed = if (refreshing) null else progress)
+        } else if (refreshing) {
             LoadingArc(color = colors.accent)
         } else {
             val fraction = progress.coerceIn(0f, 1f)

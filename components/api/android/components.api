@@ -114,6 +114,23 @@ public final class com/bksd/components/ListItemKt {
 	public static final fun ListItem (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/bksd/components/LoadingIndicatorKt {
+	public static final fun LoadingIndicator-BazWgJc (Landroidx/compose/ui/Modifier;JFLcom/bksd/components/LoadingIndicatorStyle;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/components/LoadingIndicatorStyle : java/lang/Enum {
+	public static final field Arc Lcom/bksd/components/LoadingIndicatorStyle;
+	public static final field Platform Lcom/bksd/components/LoadingIndicatorStyle;
+	public static final field Ticks Lcom/bksd/components/LoadingIndicatorStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/components/LoadingIndicatorStyle;
+	public static fun values ()[Lcom/bksd/components/LoadingIndicatorStyle;
+}
+
+public final class com/bksd/components/LoadingIndicatorStyleKt {
+	public static final fun getLocalLoadingIndicatorStyle ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
 public final class com/bksd/components/LoadingViewKt {
 	public static final fun LoadingView (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }

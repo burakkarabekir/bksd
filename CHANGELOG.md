@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Components**: `LoadingIndicator`, and platform-styled loading everywhere: the iOS system-style spinner on iOS, the arc on Android (`LocalLoadingIndicatorStyle` forces one style).
+
 ## 0.2.0 — 2026-12-01
 
 UI and motion: spring tokens, a glass material, floating bars that react to scrolling, and animated controls and navigation. Breaking against 0.1.0.
