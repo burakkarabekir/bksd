@@ -77,6 +77,7 @@ final class com.bksd.design.tokens/MotionSpring { // com.bksd.design.tokens/Moti
     final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.design.tokens/MotionSpring.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.bksd.design.tokens/MotionSpring.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.bksd.design.tokens/MotionSpring.toString|toString(){}[0]
+    final fun withoutOvershoot(): com.bksd.design.tokens/MotionSpring // com.bksd.design.tokens/MotionSpring.withoutOvershoot|withoutOvershoot(){}[0]
 }
 
 final class com.bksd.design.tokens/MotionTokens { // com.bksd.design.tokens/MotionTokens|null[0]

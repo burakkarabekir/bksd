@@ -25,7 +25,7 @@ internal class SheetState {
     val offset: Float get() = (1f - shown.value) * height + dragOffset
 
     suspend fun show(motion: MotionTokens) {
-        shown.animateTo(1f, tween(motion.mediumMillis, easing = motion.emphasizedEasing))
+        shown.animateTo(1f, motion.defaultSpatial.withoutOvershoot().spec())
     }
 
     suspend fun hide(motion: MotionTokens) {
@@ -39,7 +39,7 @@ internal class SheetState {
     fun shouldDismiss(velocity: Float): Boolean = dragOffset > height * DISMISS_FRACTION || velocity > DISMISS_VELOCITY
 
     suspend fun settle(motion: MotionTokens) {
-        animate(dragOffset, 0f, animationSpec = tween(motion.fastMillis, easing = motion.standardEasing)) { value, _ ->
+        animate(dragOffset, 0f, animationSpec = motion.fastSpatial.withoutOvershoot().spec()) { value, _ ->
             dragOffset = value
         }
     }

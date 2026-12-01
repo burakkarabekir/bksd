@@ -60,6 +60,14 @@ class TokenContractTest {
     }
 
     @Test
+    fun `a spring without overshoot keeps its stiffness`() {
+        val bouncy = MotionSpring(dampingRatio = 0.8f, stiffness = 380f)
+        assertThat(bouncy.withoutOvershoot()).isEqualTo(MotionSpring(dampingRatio = 1f, stiffness = 380f))
+        val flat = MotionSpring(dampingRatio = 1f, stiffness = 1600f)
+        assertThat(flat.withoutOvershoot()).isEqualTo(flat)
+    }
+
+    @Test
     fun `baseline glass is translucent and differs per mode`() {
         val light = baselineTheme.light.glass
         val dark = baselineTheme.dark.glass

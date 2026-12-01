@@ -7,9 +7,11 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,6 +28,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import com.bksd.components.LocalScreenPadding
 import com.bksd.design.tokens.Tokens
 import kotlin.math.roundToInt
 
@@ -38,7 +44,15 @@ internal fun SheetContainer(
     content: @Composable () -> Unit,
 ) {
     val motion = Tokens.motion
+    val bottomClearance =
+        LocalScreenPadding.current?.calculateBottomPadding()
+            ?: WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LaunchedEffect(state) { state.show(motion) }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = true,
+        onBackCompleted = onDismiss,
+    )
     val draggableState = rememberDraggableState { delta -> state.dragBy(delta) }
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -65,7 +79,7 @@ internal fun SheetContainer(
                         },
                     ).clip(Tokens.shapes.large)
                     .background(Tokens.colors.surface)
-                    .navigationBarsPadding()
+                    .padding(bottom = bottomClearance)
                     .padding(Tokens.spacing.space4),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

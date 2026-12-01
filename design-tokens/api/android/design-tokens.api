@@ -49,6 +49,7 @@ public final class com/bksd/design/tokens/MotionSpring {
 	public final fun spec (Ljava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
 	public static synthetic fun spec$default (Lcom/bksd/design/tokens/MotionSpring;Ljava/lang/Object;ILjava/lang/Object;)Landroidx/compose/animation/core/SpringSpec;
 	public fun toString ()Ljava/lang/String;
+	public final fun withoutOvershoot ()Lcom/bksd/design/tokens/MotionSpring;
 }
 
 public final class com/bksd/design/tokens/MotionTokens {

@@ -75,3 +75,14 @@ Providing a theme SHALL accept a reduced-motion flag the app computes. With the 
 #### Scenario: Flag is readable
 - **WHEN** content under a theme provided with reduced motion set reads the flag
 - **THEN** it is true, and false when the theme was provided without it
+
+### Requirement: Spring without overshoot
+A spring token SHALL offer a variant with the same stiffness that does not overshoot, for movement whose edges must not expose what is behind them.
+
+#### Scenario: Overshoot removed
+- **WHEN** the variant of a spring with damping ratio 0.8 is taken
+- **THEN** its damping ratio is 1 and its stiffness is unchanged
+
+#### Scenario: Already without overshoot
+- **WHEN** the variant of a spring with damping ratio 1 is taken
+- **THEN** it equals the original

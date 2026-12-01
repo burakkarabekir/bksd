@@ -19,6 +19,6 @@ public class MotionSpring(
 
     override fun toString(): String = "MotionSpring(dampingRatio=$dampingRatio, stiffness=$stiffness)"
 
-    internal fun withoutOvershoot(): MotionSpring =
+    public fun withoutOvershoot(): MotionSpring =
         if (dampingRatio >= 1f) this else MotionSpring(dampingRatio = 1f, stiffness = stiffness)
 }
