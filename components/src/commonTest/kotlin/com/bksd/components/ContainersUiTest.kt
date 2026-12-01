@@ -41,7 +41,7 @@ class ContainersUiTest {
                 Screen(
                     topBar = { TopBar(title = "Title") },
                     snackbarHost = { BasicText(text = "Host") },
-                ) {
+                ) { _ ->
                     BasicText(text = "Content")
                 }
             }

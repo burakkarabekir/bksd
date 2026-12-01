@@ -6,11 +6,11 @@
 
 - MIT license; published POMs declare it.
 - **Design tokens**: spring motion tokens (`MotionSpring`; fast/default/slow springs for spatial movement and for effects), reduced motion (`ProvideTheme(reduceMotion = …)`, `Tokens.reduceMotion`, `systemReduceMotion()`); glass tokens (`GlassTokens`: tint, blur radius, rim).
-- **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`.
+- **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`; `Screen` draws content under its bars, has a `bottomBar` slot and handles system-bar insets; `BarScrollState` for bars that react to scrolling.
 
 ### Changed
 
-- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`; `DesignTokens` takes `glass`.
+- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`; `DesignTokens` takes `glass`; `Screen`'s content takes `PaddingValues`.
 
 ## 0.1.0 — 2026-11-30
 

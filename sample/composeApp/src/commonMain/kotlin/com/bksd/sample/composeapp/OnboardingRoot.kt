@@ -1,8 +1,11 @@
 package com.bksd.sample.composeapp
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import com.bksd.components.OnboardingPage
 import com.bksd.components.OnboardingScreen
+import com.bksd.components.Screen
 import kotlinx.collections.immutable.persistentListOf
 
 private val onboardingPages =
@@ -14,5 +17,7 @@ private val onboardingPages =
 
 @Composable
 internal fun OnboardingRoot(onDone: () -> Unit) {
-    OnboardingScreen(pages = onboardingPages, onDone = onDone)
+    Screen { padding ->
+        OnboardingScreen(pages = onboardingPages, onDone = onDone, modifier = Modifier.padding(padding))
+    }
 }

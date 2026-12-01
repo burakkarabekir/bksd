@@ -1,6 +1,7 @@
 package com.bksd.sample.composeapp
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -29,29 +30,31 @@ internal fun ProductDetailScreen(
                 navigation = { Button(text = "Back", onClick = onBack, style = ButtonStyle.Ghost) },
             )
         },
-    ) {
-        when (state) {
-            ProductDetailState.Loading -> {
-                LoadingView()
-            }
+    ) { padding ->
+        Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+            when (state) {
+                ProductDetailState.Loading -> {
+                    LoadingView()
+                }
 
-            ProductDetailState.Failed -> {
-                ErrorView(title = "Couldn't load this product", onAction = onRetry)
-            }
+                ProductDetailState.Failed -> {
+                    ErrorView(title = "Couldn't load this product", onAction = onRetry)
+                }
 
-            is ProductDetailState.Loaded -> {
-                Column(
-                    modifier = Modifier.fillMaxSize().padding(Tokens.spacing.space4),
-                    verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
-                ) {
-                    BasicText(
-                        text = state.product.title,
-                        style = Tokens.typography.headlineSmall.copy(color = Tokens.colors.onBackground),
-                    )
-                    BasicText(
-                        text = state.product.description,
-                        style = Tokens.typography.bodyLarge.copy(color = Tokens.colors.onSurfaceVariant),
-                    )
+                is ProductDetailState.Loaded -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize().padding(Tokens.spacing.space4),
+                        verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
+                    ) {
+                        BasicText(
+                            text = state.product.title,
+                            style = Tokens.typography.headlineSmall.copy(color = Tokens.colors.onBackground),
+                        )
+                        BasicText(
+                            text = state.product.description,
+                            style = Tokens.typography.bodyLarge.copy(color = Tokens.colors.onSurfaceVariant),
+                        )
+                    }
                 }
             }
         }

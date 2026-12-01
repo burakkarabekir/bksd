@@ -1,6 +1,8 @@
 package com.bksd.sample.composeapp
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -30,10 +32,11 @@ internal fun ProductsScreen(
         topBar = {
             TopBar(title = "Products")
         },
-    ) {
+    ) { padding ->
         PagedColumn(
             items = products,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
+            contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()),
             refreshable = true,
             emptyTitle = "No products",
             errorTitle = { fault -> if (fault == NetworkFault.NoConnection) "You're offline" else null },

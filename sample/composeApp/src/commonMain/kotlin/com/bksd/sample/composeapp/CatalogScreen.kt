@@ -64,12 +64,13 @@ internal fun CatalogScreen(
             )
         },
         snackbarHost = { SnackbarHost(state = snackbarState) },
-    ) {
+    ) { padding ->
         Column(
             modifier =
                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
+                    .padding(padding)
                     .padding(Tokens.spacing.space4),
             verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space4),
         ) {

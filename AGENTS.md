@@ -48,6 +48,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 - `motion-springs`: `MotionSpring(dampingRatio, stiffness)` with `spec<T>()`, six springs in `MotionTokens` (fast/default/slow for spatial movement and for effects), `ProvideTheme(…, reduceMotion)` removing spatial overshoot, `Tokens.reduceMotion`, and `systemReduceMotion()` (Android animator scale 0, iOS Reduce Motion). BREAKING against 0.1.0.
 - `glass-material`: `GlassTokens(tint, blurRadius, edgeHighlight, edgeShade)` as a sixth token group (BREAKING), and in `:components` `GlassSurface`, `rememberGlassBackdropState()`, `Modifier.glassBackdrop(state)` and `LocalGlassBackdrop`. Blur is Haze 1.7.2, an `implementation` detail of `:components` (wrapped; never in a public signature). No backdrop, or no platform blur (Android below 12), renders the tint alone.
+- `overlay-scaffold`: `Screen(topBar, bottomBar, snackbarHost) { padding -> }` is a `SubcomposeLayout` whose content draws under the bars (BREAKING: content takes `PaddingValues`); padding is the bar height, or the safe-drawing inset where there is no bar, published as `LocalScreenPadding` so a nested `Screen` (inside the shell's `Screen(bottomBar = tab bar)`) inherits it; bars get the content as `LocalGlassBackdrop`. `BarScrollState` / `rememberBarScrollState()` / `Modifier.barScroll` give bars a 0..1 collapse fraction from consumed scroll. Apps no longer pad for system bars around a `Screen`.
 
 ---
 

@@ -20,9 +20,9 @@ internal fun LoginScreen(
     onNameChange: (String) -> Unit,
     onLogIn: () -> Unit,
 ) {
-    Screen {
+    Screen { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(Tokens.spacing.space6),
+            modifier = Modifier.fillMaxSize().padding(padding).padding(Tokens.spacing.space6),
             verticalArrangement =
                 Arrangement.spacedBy(
                     Tokens.spacing.space4,

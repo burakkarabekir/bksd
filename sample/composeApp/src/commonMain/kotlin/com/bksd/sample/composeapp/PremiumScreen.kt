@@ -32,9 +32,9 @@ internal fun PremiumScreen(
                 navigation = { Button(text = "Back", onClick = onBack, style = ButtonStyle.Ghost) },
             )
         },
-    ) {
+    ) { padding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(Tokens.spacing.space4),
+            modifier = Modifier.fillMaxSize().padding(padding).padding(Tokens.spacing.space4),
             verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
         ) {
             BasicText(

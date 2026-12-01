@@ -6,6 +6,16 @@ public final class com/bksd/components/AlertDialogKt {
 	public static final fun AlertDialog (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/bksd/components/BarScrollState {
+	public static final field $stable I
+	public final fun expand ()V
+	public final fun getCollapsedFraction ()F
+}
+
+public final class com/bksd/components/BarScrollStateKt {
+	public static final fun barScroll (Landroidx/compose/ui/Modifier;Lcom/bksd/components/BarScrollState;)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/bksd/components/ButtonKt {
 	public static final fun Button (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/bksd/components/ButtonStyle;ZZLandroidx/compose/runtime/Composer;II)V
 }
@@ -44,8 +54,8 @@ public final class com/bksd/components/ComposableSingletons$PullToRefreshBoxKt {
 public final class com/bksd/components/ComposableSingletons$ScreenKt {
 	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$ScreenKt;
 	public fun <init> ()V
+	public final fun getLambda$-1785295095$com_bksd_components ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$-327451761$com_bksd_components ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1890178637$com_bksd_components ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/bksd/components/ComposableSingletons$SheetSurfaceKt {
@@ -111,12 +121,20 @@ public final class com/bksd/components/PullToRefreshBoxKt {
 	public static final fun PullToRefreshBox (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/bksd/components/RememberBarScrollStateKt {
+	public static final fun rememberBarScrollState-kHDZbjc (FLandroidx/compose/runtime/Composer;II)Lcom/bksd/components/BarScrollState;
+}
+
 public final class com/bksd/components/RememberGlassBackdropStateKt {
 	public static final fun rememberGlassBackdropState (Landroidx/compose/runtime/Composer;I)Lcom/bksd/components/GlassBackdropState;
 }
 
 public final class com/bksd/components/ScreenKt {
-	public static final fun Screen (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun Screen (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/bksd/components/ScreenPaddingKt {
+	public static final fun getLocalScreenPadding ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class com/bksd/components/SegmentedControlKt {
