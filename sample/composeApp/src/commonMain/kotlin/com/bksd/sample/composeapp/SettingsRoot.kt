@@ -35,6 +35,7 @@ internal fun SettingsRoot(
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
     onOpenPremium: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
 ) {
     val stateStore = dependencies.stateStore
     val camera = rememberPermissionState(Permission.Camera)
@@ -76,6 +77,7 @@ internal fun SettingsRoot(
         },
         premiumActive = PREMIUM_ENTITLEMENT in entitlements,
         onOpenPremium = onOpenPremium,
+        onOpenDiagnostics = onOpenDiagnostics,
         onOpenCatalog = onOpenCatalog,
         onOpenAbout = onOpenAbout,
         onLogOut = onLogOut,

@@ -28,10 +28,30 @@ final enum class com.bksd.monetization/PurchaseState : kotlin/Enum<com.bksd.mone
     final fun values(): kotlin/Array<com.bksd.monetization/PurchaseState> // com.bksd.monetization/PurchaseState.values|values#static(){}[0]
 }
 
+final enum class com.bksd.monetization/StoreKit2ErrorKind : kotlin/Enum<com.bksd.monetization/StoreKit2ErrorKind> { // com.bksd.monetization/StoreKit2ErrorKind|null[0]
+    enum entry Cancelled // com.bksd.monetization/StoreKit2ErrorKind.Cancelled|null[0]
+    enum entry Network // com.bksd.monetization/StoreKit2ErrorKind.Network|null[0]
+    enum entry NotAvailable // com.bksd.monetization/StoreKit2ErrorKind.NotAvailable|null[0]
+    enum entry ProductNotFound // com.bksd.monetization/StoreKit2ErrorKind.ProductNotFound|null[0]
+    enum entry Unknown // com.bksd.monetization/StoreKit2ErrorKind.Unknown|null[0]
+
+    final val entries // com.bksd.monetization/StoreKit2ErrorKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.monetization/StoreKit2ErrorKind> // com.bksd.monetization/StoreKit2ErrorKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.monetization/StoreKit2ErrorKind // com.bksd.monetization/StoreKit2ErrorKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.monetization/StoreKit2ErrorKind> // com.bksd.monetization/StoreKit2ErrorKind.values|values#static(){}[0]
+}
+
 abstract interface com.bksd.monetization/Store { // com.bksd.monetization/Store|null[0]
     abstract suspend fun ownedPurchases(): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Purchase>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.ownedPurchases|ownedPurchases(){}[0]
     abstract suspend fun products(kotlin.collections/Set<kotlin/String>): com.bksd.foundation/Outcome<kotlin.collections/List<com.bksd.monetization/Product>, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.products|products(kotlin.collections.Set<kotlin.String>){}[0]
     abstract suspend fun purchase(com.bksd.monetization/Product): com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault> // com.bksd.monetization/Store.purchase|purchase(com.bksd.monetization.Product){}[0]
+}
+
+abstract interface com.bksd.monetization/StoreKit2Bridge { // com.bksd.monetization/StoreKit2Bridge|null[0]
+    abstract fun ownedPurchases(kotlin/Function2<kotlin.collections/List<com.bksd.monetization/Purchase>, com.bksd.monetization/StoreKit2Error?, kotlin/Unit>) // com.bksd.monetization/StoreKit2Bridge.ownedPurchases|ownedPurchases(kotlin.Function2<kotlin.collections.List<com.bksd.monetization.Purchase>,com.bksd.monetization.StoreKit2Error?,kotlin.Unit>){}[0]
+    abstract fun products(kotlin.collections/Set<kotlin/String>, kotlin/Function2<kotlin.collections/List<com.bksd.monetization/Product>, com.bksd.monetization/StoreKit2Error?, kotlin/Unit>) // com.bksd.monetization/StoreKit2Bridge.products|products(kotlin.collections.Set<kotlin.String>;kotlin.Function2<kotlin.collections.List<com.bksd.monetization.Product>,com.bksd.monetization.StoreKit2Error?,kotlin.Unit>){}[0]
+    abstract fun purchase(kotlin/String, kotlin/Function2<com.bksd.monetization/Purchase?, com.bksd.monetization/StoreKit2Error?, kotlin/Unit>) // com.bksd.monetization/StoreKit2Bridge.purchase|purchase(kotlin.String;kotlin.Function2<com.bksd.monetization.Purchase?,com.bksd.monetization.StoreKit2Error?,kotlin.Unit>){}[0]
 }
 
 sealed interface com.bksd.monetization/StoreFault : com.bksd.foundation/Fault { // com.bksd.monetization/StoreFault|null[0]
@@ -147,4 +167,14 @@ final class com.bksd.monetization/Purchase { // com.bksd.monetization/Purchase|n
     final fun toString(): kotlin/String // com.bksd.monetization/Purchase.toString|toString(){}[0]
 }
 
+final class com.bksd.monetization/StoreKit2Error { // com.bksd.monetization/StoreKit2Error|null[0]
+    constructor <init>(com.bksd.monetization/StoreKit2ErrorKind, kotlin/String?) // com.bksd.monetization/StoreKit2Error.<init>|<init>(com.bksd.monetization.StoreKit2ErrorKind;kotlin.String?){}[0]
+
+    final val kind // com.bksd.monetization/StoreKit2Error.kind|{}kind[0]
+        final fun <get-kind>(): com.bksd.monetization/StoreKit2ErrorKind // com.bksd.monetization/StoreKit2Error.kind.<get-kind>|<get-kind>(){}[0]
+    final val message // com.bksd.monetization/StoreKit2Error.message|{}message[0]
+        final fun <get-message>(): kotlin/String? // com.bksd.monetization/StoreKit2Error.message.<get-message>|<get-message>(){}[0]
+}
+
 final fun com.bksd.monetization/appStore(): com.bksd.monetization/Store // com.bksd.monetization/appStore|appStore(){}[0]
+final fun com.bksd.monetization/appStore(com.bksd.monetization/StoreKit2Bridge): com.bksd.monetization/Store // com.bksd.monetization/appStore|appStore(com.bksd.monetization.StoreKit2Bridge){}[0]

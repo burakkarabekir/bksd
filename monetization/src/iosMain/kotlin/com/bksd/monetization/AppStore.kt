@@ -25,7 +25,7 @@ private val transactionObserver: TransactionObserver by lazy {
     TransactionObserver().also { SKPaymentQueue.defaultQueue().addTransactionObserver(it) }
 }
 
-/** A [Store] on StoreKit 1 (StoreKit 2 is Swift-only and cannot be called from Kotlin). */
+/** A [Store] on StoreKit 1. Pass a [StoreKit2Bridge] to use StoreKit 2. */
 public fun appStore(): Store = AppStore()
 
 internal class AppStore : Store {

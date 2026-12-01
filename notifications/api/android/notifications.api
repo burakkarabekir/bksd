@@ -60,6 +60,14 @@ public abstract interface class com/bksd/notifications/Notifier {
 	public abstract fun show (Lcom/bksd/notifications/LocalNotification;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/bksd/notifications/PushMessaging {
+	public fun <init> (Lcom/bksd/notifications/Notifier;)V
+	public final fun getRegistration ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun onMessage (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun onNewToken (Ljava/lang/String;)V
+	public final fun onRegistrationFailed (Ljava/lang/String;)V
+}
+
 public final class com/bksd/notifications/PushPayload {
 	public static final field BODY Ljava/lang/String;
 	public static final field DEEP_LINK Ljava/lang/String;
@@ -70,5 +78,37 @@ public final class com/bksd/notifications/PushPayload {
 
 public final class com/bksd/notifications/PushPayloadKt {
 	public static final fun pushNotification (Ljava/util/Map;)Lcom/bksd/notifications/LocalNotification;
+}
+
+public abstract interface class com/bksd/notifications/PushRegistration {
+}
+
+public final class com/bksd/notifications/PushRegistration$Failed : com/bksd/notifications/PushRegistration {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/notifications/PushRegistration$Failed;
+	public static synthetic fun copy$default (Lcom/bksd/notifications/PushRegistration$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/notifications/PushRegistration$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/notifications/PushRegistration$None : com/bksd/notifications/PushRegistration {
+	public static final field INSTANCE Lcom/bksd/notifications/PushRegistration$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/notifications/PushRegistration$Registered : com/bksd/notifications/PushRegistration {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/notifications/PushRegistration$Registered;
+	public static synthetic fun copy$default (Lcom/bksd/notifications/PushRegistration$Registered;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/notifications/PushRegistration$Registered;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 

@@ -37,6 +37,9 @@ data object AboutRoute : Route
 @Serializable
 data object PremiumRoute : Route
 
+@Serializable
+data object DiagnosticsRoute : Route
+
 internal const val PRODUCT_DEEP_LINK = "bksd://product/{id}"
 
 internal val homeTab = Tab(id = "home", root = ProductsRoute)
@@ -54,6 +57,7 @@ internal val sampleRoutes =
         route<LogoutRoute>()
         route<AboutRoute>()
         route<PremiumRoute>()
+        route<DiagnosticsRoute>()
     }
 
 internal fun tabLabel(tab: Tab): String = if (tab == settingsTab) "Settings" else "Home"

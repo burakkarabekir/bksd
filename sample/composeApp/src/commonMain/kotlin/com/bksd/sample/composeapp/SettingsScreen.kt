@@ -38,6 +38,7 @@ internal fun SettingsScreen(
     onSendTestNotification: () -> Unit,
     premiumActive: Boolean,
     onOpenPremium: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
@@ -90,6 +91,11 @@ internal fun SettingsScreen(
                 supportingText = testNotificationLabel,
                 onClick = onSendTestNotification,
             )
+            SettingsRow(
+                title = "Diagnostics",
+                supportingText = "Push and secure storage checks",
+                onClick = onOpenDiagnostics,
+            )
             SettingsRow(title = "Component catalog", supportingText = "Every bksd component", onClick = onOpenCatalog)
             SettingsRow(title = "About", onClick = onOpenAbout)
             SettingsRow(title = "Log out", onClick = onLogOut)
@@ -112,6 +118,7 @@ private fun SettingsScreenPreview() {
         onSendTestNotification = {},
         premiumActive = false,
         onOpenPremium = {},
+        onOpenDiagnostics = {},
         onOpenCatalog = {},
         onOpenAbout = {},
         onLogOut = {},

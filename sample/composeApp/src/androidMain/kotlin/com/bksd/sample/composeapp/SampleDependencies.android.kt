@@ -7,6 +7,7 @@ import com.bksd.notifications.NotificationChannelSpec
 import com.bksd.notifications.notifier
 import com.bksd.state.appStateStore
 import com.bksd.store.db.roomDatabaseBuilder
+import com.bksd.store.secure.secureStorage
 import kotlinx.coroutines.CoroutineScope
 
 fun sampleDependencies(
@@ -24,4 +25,5 @@ fun sampleDependencies(
                 android.R.drawable.ic_dialog_info,
             ),
         platformStore = playStore(context, currentActivity),
+        secureStorage = secureStorage(context, "sample_secrets"),
     )

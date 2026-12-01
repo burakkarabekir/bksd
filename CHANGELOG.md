@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 — 2026-12-01
+
+Additive against 0.3.0.
+
+### Added
+
+- **Monetization**: StoreKit 2 on iOS through `appStore(bridge)`. bksd defines `StoreKit2Bridge` and ships its Swift implementation as source (`monetization/swift/BksdStoreKit2Bridge.swift`) to copy into the app. `appStore()` stays on StoreKit 1.
+- **Notifications**: `PushMessaging` keeps the push registration (`PushRegistration`) and shows incoming data messages; `registerWithApns()` and `onApnsToken()` on iOS. No push SDK in bksd: Android apps forward their Firebase service.
+- **Sample**: a Diagnostics screen with the push registration, a simulated push message and a secure-storage round trip.
+
+### Not verified
+
+- A real purchase through StoreKit 2 (needs a sandbox account or StoreKit configuration), a delivered APNs or FCM push (needs the Push Notifications capability and a Firebase project), and secure storage on physical phones (run the Diagnostics check there).
+
 ## 0.3.0 — 2026-12-01
 
 Additive against 0.2.x.

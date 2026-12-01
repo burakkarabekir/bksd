@@ -33,6 +33,40 @@ sealed interface com.bksd.notifications/NotificationFault : com.bksd.foundation/
     }
 }
 
+sealed interface com.bksd.notifications/PushRegistration { // com.bksd.notifications/PushRegistration|null[0]
+    final class Failed : com.bksd.notifications/PushRegistration { // com.bksd.notifications/PushRegistration.Failed|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.notifications/PushRegistration.Failed.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.notifications/PushRegistration.Failed.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.notifications/PushRegistration.Failed.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.notifications/PushRegistration.Failed.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.notifications/PushRegistration.Failed // com.bksd.notifications/PushRegistration.Failed.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/PushRegistration.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.notifications/PushRegistration.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.notifications/PushRegistration.Failed.toString|toString(){}[0]
+    }
+
+    final class Registered : com.bksd.notifications/PushRegistration { // com.bksd.notifications/PushRegistration.Registered|null[0]
+        constructor <init>(kotlin/String) // com.bksd.notifications/PushRegistration.Registered.<init>|<init>(kotlin.String){}[0]
+
+        final val token // com.bksd.notifications/PushRegistration.Registered.token|{}token[0]
+            final fun <get-token>(): kotlin/String // com.bksd.notifications/PushRegistration.Registered.token.<get-token>|<get-token>(){}[0]
+
+        final fun component1(): kotlin/String // com.bksd.notifications/PushRegistration.Registered.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.bksd.notifications/PushRegistration.Registered // com.bksd.notifications/PushRegistration.Registered.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/PushRegistration.Registered.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.notifications/PushRegistration.Registered.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.notifications/PushRegistration.Registered.toString|toString(){}[0]
+    }
+
+    final object None : com.bksd.notifications/PushRegistration { // com.bksd.notifications/PushRegistration.None|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/PushRegistration.None.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.notifications/PushRegistration.None.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.notifications/PushRegistration.None.toString|toString(){}[0]
+    }
+}
+
 final class com.bksd.notifications/LocalNotification { // com.bksd.notifications/LocalNotification|null[0]
     constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String? = ...) // com.bksd.notifications/LocalNotification.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
 
@@ -55,6 +89,17 @@ final class com.bksd.notifications/LocalNotification { // com.bksd.notifications
     final fun toString(): kotlin/String // com.bksd.notifications/LocalNotification.toString|toString(){}[0]
 }
 
+final class com.bksd.notifications/PushMessaging { // com.bksd.notifications/PushMessaging|null[0]
+    constructor <init>(com.bksd.notifications/Notifier) // com.bksd.notifications/PushMessaging.<init>|<init>(com.bksd.notifications.Notifier){}[0]
+
+    final val registration // com.bksd.notifications/PushMessaging.registration|{}registration[0]
+        final fun <get-registration>(): kotlinx.coroutines.flow/StateFlow<com.bksd.notifications/PushRegistration> // com.bksd.notifications/PushMessaging.registration.<get-registration>|<get-registration>(){}[0]
+
+    final fun onNewToken(kotlin/String) // com.bksd.notifications/PushMessaging.onNewToken|onNewToken(kotlin.String){}[0]
+    final fun onRegistrationFailed(kotlin/String?) // com.bksd.notifications/PushMessaging.onRegistrationFailed|onRegistrationFailed(kotlin.String?){}[0]
+    final suspend fun onMessage(kotlin.collections/Map<kotlin/String, kotlin/String>): com.bksd.foundation/Outcome<kotlin/Boolean, com.bksd.notifications/NotificationFault> // com.bksd.notifications/PushMessaging.onMessage|onMessage(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
 final object com.bksd.notifications/PushPayload { // com.bksd.notifications/PushPayload|null[0]
     final const val BODY // com.bksd.notifications/PushPayload.BODY|{}BODY[0]
         final fun <get-BODY>(): kotlin/String // com.bksd.notifications/PushPayload.BODY.<get-BODY>|<get-BODY>(){}[0]
@@ -66,6 +111,8 @@ final object com.bksd.notifications/PushPayload { // com.bksd.notifications/Push
         final fun <get-TITLE>(): kotlin/String // com.bksd.notifications/PushPayload.TITLE.<get-TITLE>|<get-TITLE>(){}[0]
 }
 
+final fun (com.bksd.notifications/PushMessaging).com.bksd.notifications/onApnsToken(platform.Foundation/NSData) // com.bksd.notifications/onApnsToken|onApnsToken@com.bksd.notifications.PushMessaging(platform.Foundation.NSData){}[0]
+final fun (com.bksd.notifications/PushMessaging).com.bksd.notifications/registerWithApns() // com.bksd.notifications/registerWithApns|registerWithApns@com.bksd.notifications.PushMessaging(){}[0]
 final fun com.bksd.notifications/installNotificationHandling(kotlin/Function1<kotlin/String, kotlin/Unit>) // com.bksd.notifications/installNotificationHandling|installNotificationHandling(kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
 final fun com.bksd.notifications/notifier(): com.bksd.notifications/Notifier // com.bksd.notifications/notifier|notifier(){}[0]
 final fun com.bksd.notifications/pushNotification(kotlin.collections/Map<kotlin/String, kotlin/String>): com.bksd.notifications/LocalNotification? // com.bksd.notifications/pushNotification|pushNotification(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]

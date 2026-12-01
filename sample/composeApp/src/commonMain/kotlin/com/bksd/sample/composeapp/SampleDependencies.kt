@@ -7,6 +7,8 @@ import com.bksd.monetization.Store
 import com.bksd.navigation.DeepLinkInbox
 import com.bksd.network.httpClient
 import com.bksd.notifications.Notifier
+import com.bksd.notifications.PushMessaging
+import com.bksd.store.secure.SecureStorage
 import io.ktor.client.HttpClient
 
 @Stable
@@ -15,9 +17,12 @@ class SampleDependencies(
     val stateStore: StateStore,
     val notifier: Notifier,
     val platformStore: Store,
+    val secureStorage: SecureStorage,
     val httpClient: HttpClient = httpClient(baseUrl = "https://dummyjson.com/"),
 ) {
     internal val deepLinkInbox = DeepLinkInbox()
+
+    val push = PushMessaging(notifier)
 
     internal val entitlements = Entitlements(demoStore, grants = mapOf(PREMIUM_PRODUCT_ID to PREMIUM_ENTITLEMENT))
 

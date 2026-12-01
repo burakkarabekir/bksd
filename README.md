@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.3.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.4.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -28,8 +28,8 @@ All artifacts use the group `com.bksd`; versions come from the BOM.
 | `bksd-navigation-ui` | `NavHost` with spring transitions, dialog and sheet routes, floating `TabBar` |
 | `bksd-permissions` | One permission status model and Compose requests |
 | `bksd-permissions-testing` | `FakePermissionState` |
-| `bksd-notifications` | Local notifications with deep-link taps, push payload seam |
-| `bksd-monetization` | Store abstraction, entitlements, Play Billing and StoreKit adapters |
+| `bksd-notifications` | Local notifications with deep-link taps, push registration and messages (no push SDK) |
+| `bksd-monetization` | Store abstraction, entitlements, Play Billing and StoreKit 1 / StoreKit 2 adapters |
 | `bksd-monetization-testing` | `FakeStore` |
 
 ## Getting started
@@ -52,7 +52,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.3.0"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.4.0"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")
@@ -182,7 +182,38 @@ val notifier = notifier()                                                       
 notifier.schedule(LocalNotification(id = "reminder", title = "Back in stock", body = "Tap to see it", deepLink = "myapp://product/5"), after = 5.seconds)
 ```
 
-On iOS call `installNotificationHandling { uri -> inbox.post(uri) }` once at startup. Push providers hand their data to `pushNotification(data)` (keys `title`, `body`, `deep_link`, `id`).
+On iOS call `installNotificationHandling { uri -> inbox.post(uri) }` once at startup.
+
+Push needs no SDK in bksd. `PushMessaging` keeps the registration and shows incoming data messages (keys `title`, `body`, `deep_link`, `id`):
+
+```kotlin
+val push = PushMessaging(notifier)
+push.registration.collect { if (it is PushRegistration.Registered) backend.register(it.token) }
+```
+
+Android: add Firebase Messaging to your app and forward its service.
+
+```kotlin
+class AppMessagingService : FirebaseMessagingService() {
+    override fun onNewToken(token: String) = push.onNewToken(token)
+
+    override fun onMessageReceived(message: RemoteMessage) {
+        scope.launch { push.onMessage(message.data) }
+    }
+}
+```
+
+iOS: enable the Push Notifications capability, call `push.registerWithApns()` at startup and forward the app delegate's callbacks. APNs alerts are shown by the system; send `deep_link` as a top-level custom key.
+
+```swift
+func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    MainViewControllerKt.onApnsToken(deviceToken: deviceToken)   // calls push.onApnsToken(deviceToken)
+}
+
+func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+    MainViewControllerKt.onApnsRegistrationFailed(message: error.localizedDescription)   // calls push.onRegistrationFailed
+}
+```
 
 ### Monetization
 
@@ -193,6 +224,19 @@ val entitlements = Entitlements(store, grants = mapOf("premium_lifetime" to "pre
 entitlements.refresh()
 entitlements.purchase(product)
 val isPremium = "premium" in entitlements.active.value
+```
+
+StoreKit 2 on iOS (iOS 15+): copy `monetization/swift/BksdStoreKit2Bridge.swift` into your Xcode target, change its `import` and type aliases to your Kotlin framework's names, and create the store with it. `appStore()` without a bridge uses StoreKit 1.
+
+```kotlin
+fun MainViewController(bridge: StoreKit2Bridge): UIViewController {
+    val store = appStore(bridge)
+    // ...
+}
+```
+
+```swift
+MainViewControllerKt.MainViewController(bridge: BksdStoreKit2Bridge())
 ```
 
 ## Platform setup
