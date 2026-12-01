@@ -91,7 +91,7 @@ class NavHostUiTest {
                     entry<Info>(metadata = SheetSceneStrategy.sheet()) { BasicText(text = "info sheet") }
                     entry<Login> { BasicText(text = "login screen") }
                 }
-                TabBar(navigator = navigator, label = { tab -> "${tab.id} tab" })
+                TabBar(navigator = navigator, label = { tab -> "${tab.id} tab" }) { _, _ -> }
             }
         }
         waitForIdle()

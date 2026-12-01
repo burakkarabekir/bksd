@@ -7,10 +7,11 @@
 - MIT license; published POMs declare it.
 - **Design tokens**: spring motion tokens (`MotionSpring`; fast/default/slow springs for spatial movement and for effects), reduced motion (`ProvideTheme(reduceMotion = …)`, `Tokens.reduceMotion`, `systemReduceMotion()`); glass tokens (`GlassTokens`: tint, blur radius, rim).
 - **Components**: `GlassSurface` blurring a backdrop marked with `Modifier.glassBackdrop`; `Screen` draws content under its bars, has a `bottomBar` slot and handles system-bar insets; `BarScrollState` for bars that react to scrolling.
+- **Navigation**: floating glass `TabBar` with icons, a sliding selection capsule, optional accessory and trailing action, and minimize-on-scroll.
 
 ### Changed
 
-- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`; `DesignTokens` takes `glass`; `Screen`'s content takes `PaddingValues`.
+- **Breaking**: `MotionTokens` takes six spring parameters; `ProvideTheme` gained `reduceMotion` before `content`; `DesignTokens` takes `glass`; `Screen`'s content takes `PaddingValues`; `TabBar` requires an `icon` lambda.
 
 ## 0.1.0 — 2026-11-30
 

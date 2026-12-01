@@ -139,19 +139,22 @@ val routes = routeRegistry {
 fun Shell(stateStore: StateStore, inbox: DeepLinkInbox) {
     val navigator = rememberNavigator(routes, stateStore, onboardingStart = Welcome, authStart = Login,
         tabs = persistentListOf(Tab("home", Home), Tab("settings", Settings)), deepLinkInbox = inbox)
-    Column {
-        NavHost(navigator, Modifier.weight(1f)) {
+    val barScroll = rememberBarScrollState()
+    Screen(
+        modifier = Modifier.barScroll(barScroll),
+        bottomBar = { TabBar(navigator, label = { it.id }, scrollState = barScroll) { tab, tint -> TabIcon(tab, tint) } },
+    ) {
+        NavHost(navigator, Modifier.fillMaxSize()) {
             entry<Home> { HomeScreen(onOpen = { navigator.navigate(Detail(it)) }) }
             entry<Detail> { DetailScreen(it.id) }
             entry<ConfirmLogout>(metadata = DialogSceneStrategy.dialog()) { /* AlertDialogContent(...) */ }
             entry<About>(metadata = SheetSceneStrategy.sheet()) { /* sheet content */ }
         }
-        if (navigator.root == AppRoot.Main) TabBar(navigator, label = { it.id })
     }
 }
 ```
 
-The active root (onboarding → auth → main) follows the onboarding and session keys. Post deep links from platform code with `inbox.post(uri)`; links that arrive while logged out replay after login.
+The tab bar floats over the content as glass and, with a `BarScrollState`, minimizes to the selected tab while the content scrolls down; `accessory` and `trailingAction` add the two extra pieces. Screens inside use `Screen(topBar = …) { padding -> … }` and apply the padding (lists as `contentPadding`). The active root (onboarding → auth → main) follows the onboarding and session keys. Post deep links from platform code with `inbox.post(uri)`; links that arrive while logged out replay after login.
 
 ### Permissions
 

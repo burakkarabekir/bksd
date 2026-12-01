@@ -12,6 +12,7 @@ kotlin {
         commonMain.dependencies {
             api(projects.navigation)
             api(projects.designTokens)
+            api(projects.components)
             api(libs.jetbrains.navigation3.ui)
             implementation(libs.jetbrains.navigationevent.compose)
         }

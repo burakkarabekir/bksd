@@ -10,6 +10,25 @@ public final class com/bksd/navigation/ui/ComposableSingletons$SheetContainerKt 
 	public final fun getLambda$-2115674806$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class com/bksd/navigation/ui/ComposableSingletons$TabBarItemKt {
+	public static final field INSTANCE Lcom/bksd/navigation/ui/ComposableSingletons$TabBarItemKt;
+	public fun <init> ()V
+	public final fun getLambda$-2035367440$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/bksd/navigation/ui/ComposableSingletons$TabBarItemsKt {
+	public static final field INSTANCE Lcom/bksd/navigation/ui/ComposableSingletons$TabBarItemsKt;
+	public fun <init> ()V
+	public final fun getLambda$-724414690$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function4;
+}
+
+public final class com/bksd/navigation/ui/ComposableSingletons$TabBarKt {
+	public static final field INSTANCE Lcom/bksd/navigation/ui/ComposableSingletons$TabBarKt;
+	public fun <init> ()V
+	public final fun getLambda$-1449294020$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-2145503311$com_bksd_navigation_ui ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class com/bksd/navigation/ui/NavHostKt {
 	public static final fun NavHost (Lcom/bksd/navigation/Navigator;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 }
@@ -27,6 +46,6 @@ public final class com/bksd/navigation/ui/SheetSceneStrategy$Companion {
 }
 
 public final class com/bksd/navigation/ui/TabBarKt {
-	public static final fun TabBar (Lcom/bksd/navigation/Navigator;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TabBar (Lcom/bksd/navigation/Navigator;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lcom/bksd/components/BarScrollState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
 }
 
