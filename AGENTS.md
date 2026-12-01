@@ -58,6 +58,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.2.1 is released** (`main` and `v0.2.1` pushed on 2026-12-01 on Burak's ask): `platform-loading-indicator` — loading indicators follow the platform by default (`LoadingIndicatorStyle.Platform`: drawn iOS-style ticks on iOS, the arc on Android), overridable with `LocalLoadingIndicatorStyle`; public `LoadingIndicator`; `LoadingView`, loading `Button` and pull-to-refresh use it. Drawn, never an embedded UIKit view (Burak's choice): interop views do not take part in Compose clipping, alpha or blur. `:components` now has `androidMain`/`iosMain` for the platform default.
 
+**0.2.2** (change `release-0-2-2`, 2026-12-01, no SDK change): the sample hides the tab bar on the component catalog; iOS edge-swipe back and Android with animations removed were checked on the simulator and emulator. Still unchecked: reduced motion on iOS, low-end blur cost, Android below 12 (no system image installed), physical devices. **Compose Styles API: not adopted.** It is experimental, already broke binary compatibility once, and Foundation 1.14 alpha deprecates `Style` / `styleable()` for a `StyleResolver` design; revisit when Compose Multiplatform ships that as non-deprecated, and never put it in a public signature (now a `build-logic` requirement).
+
 ---
 
 ## Tech stack

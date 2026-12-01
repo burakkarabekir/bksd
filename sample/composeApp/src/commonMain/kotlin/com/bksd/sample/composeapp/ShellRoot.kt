@@ -21,10 +21,10 @@ internal fun ShellRoot(dependencies: SampleDependencies) {
             tabs = sampleTabs,
             deepLinkInbox = dependencies.deepLinkInbox,
         )
-    val inMain = navigator.root == AppRoot.Main
+    val showTabBar = navigator.root == AppRoot.Main && navigator.backStack.lastOrNull() != CatalogRoute
     val barScroll = rememberBarScrollState()
     val tabBar: (@Composable () -> Unit)? =
-        if (inMain) {
+        if (showTabBar) {
             { ShellTabBar(navigator = navigator, scrollState = barScroll) }
         } else {
             null

@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.2.1** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.2.2** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -52,7 +52,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.2.1"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.2.2"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")

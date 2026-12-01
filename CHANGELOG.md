@@ -1,10 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-01
+
+No SDK API or behavior change.
 
 ### Removed
 
 - **Breaking for consumers**: bksd is no longer published to GitHub Packages, and the packages there (0.1.0, 0.2.0) are deleted. Build from source with `./gradlew publishToMavenLocal` and resolve from `mavenLocal()`. 0.2.1 was tagged but never published.
+
+### Fixed
+
+- **Sample**: the tab bar is hidden on the component catalog, which applies its own theme.
+
+### Verified
+
+- iOS edge-swipe back (simulator); the Android sample with animations removed (emulator). Still not verified: reduced motion on iOS, blur cost on low-end Android, the fallback below Android 12, physical devices.
 
 ## 0.2.1 — 2026-12-01
 
