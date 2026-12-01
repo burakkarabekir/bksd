@@ -34,12 +34,7 @@ All artifacts use the group `com.bksd`; versions come from the BOM.
 
 ## Getting started
 
-bksd is published to GitHub Packages. GitHub requires a token to download packages, even public ones: create a personal access token (classic) with the `read:packages` scope and put it in `~/.gradle/gradle.properties`:
-
-```properties
-bksdUsername=<your GitHub user name>
-bksdPassword=<the token>
-```
+bksd is not published to a remote repository. Build it from source: clone this repo, run `./gradlew publishToMavenLocal`, and resolve it from Maven local:
 
 ```kotlin
 // settings.gradle.kts
@@ -47,15 +42,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven("https://maven.pkg.github.com/burakkarabekir/bksd") {
-            name = "bksd"
-            credentials(PasswordCredentials::class)
-        }
+        mavenLocal()
     }
 }
 ```
-
-To try local changes, `./gradlew publishToMavenLocal` in this repo and add `mavenLocal()` instead.
 
 ```kotlin
 // shared/build.gradle.kts (Kotlin Multiplatform)
@@ -216,7 +206,7 @@ val isPremium = "premium" in entitlements.active.value
 - `AGENTS.md`: project rules, decisions and current state. `CLAUDE.md` imports it.
 - `openspec/`: the `careful-planning` schema, living specs (`openspec/specs/`) and archived changes, one per module.
 - Gates before every commit: `./gradlew :sample:androidApp:assembleDebug testAndroidHostTest iosSimulatorArm64Test :sample:composeApp:linkDebugFrameworkIosSimulatorArm64 checkLegacyAbi checkComposeStability`, plus `checkBomCoverage` for releases.
-- Releasing: set `version` in `gradle.properties`, commit, and push the tag `v<version>`. The `Publish` workflow checks the tag against the version, runs `checkBomCoverage` and `checkLegacyAbi`, and publishes every module and the BOM to GitHub Packages.
+- Releasing: set `version` in `gradle.properties`, run the gates with `checkBomCoverage`, commit, and tag `v<version>`. Tags mark the source of a release; nothing is uploaded.
 - `docs/plan.md`: the plan the repo started from.
 
 ## License

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- **Breaking for consumers**: bksd is no longer published to GitHub Packages, and the packages there (0.1.0, 0.2.0) are deleted. Build from source with `./gradlew publishToMavenLocal` and resolve from `mavenLocal()`. 0.2.1 was tagged but never published.
+
 ## 0.2.1 — 2026-12-01
 
 ### Added
