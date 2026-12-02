@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.0 — 2026-12-03
+
+### Added
+
+- **notifications**: action buttons. `LocalNotification(…, actions = listOf(NotificationAction(id, title)))`, and `onNotificationAction { notificationId, actionId -> }` sets the app-wide handler, which runs in the background when a button is tapped; the notification is then dismissed. Set the handler at process start (Android `Application.onCreate`, iOS launch) so it works when the app was not running.
+
+### Changed
+
+- **notifications**: `LocalNotification` gained the `actions` parameter. Source compatible; **BREAKING** for binaries built against 0.6.0.
+- **Build**: every `-testing` project has its own Gradle group, so a build that includes bksd can use several fakes. Published coordinates are unchanged; the fakes' iOS library names changed from `com.bksd:testing` to `com.bksd.<parent>:testing`.
+
+### Known limitations
+
+- Action buttons were exercised on the Android emulator only. iOS compiles and links; delivery of a tapped action there is not verified.
+- Scheduled notifications are lost when an Android phone restarts, until the app schedules again.
+
 ## 0.6.0 — 2026-12-03
 
 ### Added

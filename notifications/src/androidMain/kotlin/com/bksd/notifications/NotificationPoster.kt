@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.net.Uri
 
 internal object NotificationPoster {
@@ -21,7 +22,7 @@ internal object NotificationPoster {
                 tapIntent(context, notification),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
-        val built =
+        val builder =
             Notification
                 .Builder(context, channelId)
                 .setSmallIcon(smallIcon)
@@ -29,8 +30,21 @@ internal object NotificationPoster {
                 .setContentText(notification.body)
                 .setContentIntent(content)
                 .setAutoCancel(true)
-                .build()
-        context.getSystemService(NotificationManager::class.java).notify(notification.id.hashCode(), built)
+        notification.actions.forEach { action ->
+            val tapped =
+                PendingIntent.getBroadcast(
+                    context,
+                    "${notification.id}/${action.id}".hashCode(),
+                    Intent(context, NotificationActionReceiver::class.java)
+                        .putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_ID, notification.id)
+                        .putExtra(NotificationActionReceiver.EXTRA_ACTION_ID, action.id),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+            builder.addAction(Notification.Action.Builder(null as Icon?, action.title, tapped).build())
+        }
+        context
+            .getSystemService(NotificationManager::class.java)
+            .notify(notification.id.hashCode(), builder.build())
     }
 
     private fun tapIntent(

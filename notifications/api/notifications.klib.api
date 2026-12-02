@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <com.bksd:notifications>
+abstract fun interface com.bksd.notifications/NotificationActionHandler { // com.bksd.notifications/NotificationActionHandler|null[0]
+    abstract suspend fun onAction(kotlin/String, kotlin/String) // com.bksd.notifications/NotificationActionHandler.onAction|onAction(kotlin.String;kotlin.String){}[0]
+}
+
 abstract interface com.bksd.notifications/Notifier { // com.bksd.notifications/Notifier|null[0]
     abstract fun cancel(kotlin/String) // com.bksd.notifications/Notifier.cancel|cancel(kotlin.String){}[0]
     abstract suspend fun schedule(com.bksd.notifications/LocalNotification, kotlin.time/Duration): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.notifications/NotificationFault> // com.bksd.notifications/Notifier.schedule|schedule(com.bksd.notifications.LocalNotification;kotlin.time.Duration){}[0]
@@ -68,8 +72,10 @@ sealed interface com.bksd.notifications/PushRegistration { // com.bksd.notificat
 }
 
 final class com.bksd.notifications/LocalNotification { // com.bksd.notifications/LocalNotification|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String? = ...) // com.bksd.notifications/LocalNotification.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String? = ..., kotlin.collections/List<com.bksd.notifications/NotificationAction> = ...) // com.bksd.notifications/LocalNotification.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String?;kotlin.collections.List<com.bksd.notifications.NotificationAction>){}[0]
 
+    final val actions // com.bksd.notifications/LocalNotification.actions|{}actions[0]
+        final fun <get-actions>(): kotlin.collections/List<com.bksd.notifications/NotificationAction> // com.bksd.notifications/LocalNotification.actions.<get-actions>|<get-actions>(){}[0]
     final val body // com.bksd.notifications/LocalNotification.body|{}body[0]
         final fun <get-body>(): kotlin/String // com.bksd.notifications/LocalNotification.body.<get-body>|<get-body>(){}[0]
     final val deepLink // com.bksd.notifications/LocalNotification.deepLink|{}deepLink[0]
@@ -83,10 +89,27 @@ final class com.bksd.notifications/LocalNotification { // com.bksd.notifications
     final fun component2(): kotlin/String // com.bksd.notifications/LocalNotification.component2|component2(){}[0]
     final fun component3(): kotlin/String // com.bksd.notifications/LocalNotification.component3|component3(){}[0]
     final fun component4(): kotlin/String? // com.bksd.notifications/LocalNotification.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): com.bksd.notifications/LocalNotification // com.bksd.notifications/LocalNotification.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
+    final fun component5(): kotlin.collections/List<com.bksd.notifications/NotificationAction> // com.bksd.notifications/LocalNotification.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ..., kotlin.collections/List<com.bksd.notifications/NotificationAction> = ...): com.bksd.notifications/LocalNotification // com.bksd.notifications/LocalNotification.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String?;kotlin.collections.List<com.bksd.notifications.NotificationAction>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/LocalNotification.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // com.bksd.notifications/LocalNotification.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // com.bksd.notifications/LocalNotification.toString|toString(){}[0]
+}
+
+final class com.bksd.notifications/NotificationAction { // com.bksd.notifications/NotificationAction|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // com.bksd.notifications/NotificationAction.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val id // com.bksd.notifications/NotificationAction.id|{}id[0]
+        final fun <get-id>(): kotlin/String // com.bksd.notifications/NotificationAction.id.<get-id>|<get-id>(){}[0]
+    final val title // com.bksd.notifications/NotificationAction.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.bksd.notifications/NotificationAction.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // com.bksd.notifications/NotificationAction.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.bksd.notifications/NotificationAction.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): com.bksd.notifications/NotificationAction // com.bksd.notifications/NotificationAction.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.notifications/NotificationAction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.bksd.notifications/NotificationAction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.bksd.notifications/NotificationAction.toString|toString(){}[0]
 }
 
 final class com.bksd.notifications/PushMessaging { // com.bksd.notifications/PushMessaging|null[0]
@@ -115,4 +138,5 @@ final fun (com.bksd.notifications/PushMessaging).com.bksd.notifications/onApnsTo
 final fun (com.bksd.notifications/PushMessaging).com.bksd.notifications/registerWithApns() // com.bksd.notifications/registerWithApns|registerWithApns@com.bksd.notifications.PushMessaging(){}[0]
 final fun com.bksd.notifications/installNotificationHandling(kotlin/Function1<kotlin/String, kotlin/Unit>) // com.bksd.notifications/installNotificationHandling|installNotificationHandling(kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
 final fun com.bksd.notifications/notifier(): com.bksd.notifications/Notifier // com.bksd.notifications/notifier|notifier(){}[0]
+final fun com.bksd.notifications/onNotificationAction(com.bksd.notifications/NotificationActionHandler) // com.bksd.notifications/onNotificationAction|onNotificationAction(com.bksd.notifications.NotificationActionHandler){}[0]
 final fun com.bksd.notifications/pushNotification(kotlin.collections/Map<kotlin/String, kotlin/String>): com.bksd.notifications/LocalNotification? // com.bksd.notifications/pushNotification|pushNotification(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]

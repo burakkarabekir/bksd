@@ -32,6 +32,7 @@ internal fun DiagnosticsRoot(
 ) {
     val scope = rememberCoroutineScope()
     val registration by dependencies.push.registration.collectAsState()
+    val lastAction by dependencies.lastNotificationAction.collectAsState()
     var pushLabel by remember { mutableStateOf(PUSH_IDLE) }
     var secureLabel by remember { mutableStateOf(SECURE_IDLE) }
     DiagnosticsScreen(
@@ -62,6 +63,7 @@ internal fun DiagnosticsRoot(
                 secureLabel = secureStorageCheck(dependencies.secureStorage, secret = "check-${Random.nextInt()}")
             }
         },
+        actionLabel = lastAction,
         humLabel =
             if (dependencies.haptics.supportsHum) "Supported on this device" else "Not supported on this device",
         onPlayHaptic = { effect -> dependencies.haptics.play(effect) },

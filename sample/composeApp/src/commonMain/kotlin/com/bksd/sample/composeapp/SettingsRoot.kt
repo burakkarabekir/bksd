@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.bksd.foundation.Outcome
 import com.bksd.notifications.LocalNotification
+import com.bksd.notifications.NotificationAction
 import com.bksd.notifications.NotificationFault
 import com.bksd.permissions.Permission
 import com.bksd.permissions.rememberPermissionState
@@ -26,6 +27,7 @@ private val testNotification =
         title = "Red Nail Polish is back",
         body = "Tap to see the product",
         deepLink = "bksd://product/5",
+        actions = listOf(NotificationAction(id = "seen", title = "Mark seen")),
     )
 
 @Composable

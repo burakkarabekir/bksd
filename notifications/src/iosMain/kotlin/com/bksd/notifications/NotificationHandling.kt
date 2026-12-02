@@ -2,6 +2,8 @@ package com.bksd.notifications
 
 import platform.Foundation.NSThread
 import platform.UserNotifications.UNNotification
+import platform.UserNotifications.UNNotificationDefaultActionIdentifier
+import platform.UserNotifications.UNNotificationDismissActionIdentifier
 import platform.UserNotifications.UNNotificationPresentationOptionBanner
 import platform.UserNotifications.UNNotificationPresentationOptionList
 import platform.UserNotifications.UNNotificationPresentationOptionSound
@@ -18,7 +20,7 @@ private var installedDelegate: NotificationDelegate? = null
 /**
  * Makes bksd the notification center's delegate: banners show while the app is in the
  * foreground, and a tap on a notification carrying `deep_link` calls [onDeepLink] on the
- * main thread. Call once at startup, before the first notification can be tapped.
+ * main thread. Taps on action buttons go to the handler set with [onNotificationAction]. Call once at startup, before the first notification can be tapped.
  */
 public fun installNotificationHandling(onDeepLink: (String) -> Unit) {
     val delegate = NotificationDelegate(onDeepLink)
@@ -46,7 +48,13 @@ private class NotificationDelegate(
         didReceiveNotificationResponse: UNNotificationResponse,
         withCompletionHandler: () -> Unit,
     ) {
-        val content = didReceiveNotificationResponse.notification.request.content
+        val request = didReceiveNotificationResponse.notification.request
+        val actionId = didReceiveNotificationResponse.actionIdentifier
+        if (actionId != UNNotificationDefaultActionIdentifier && actionId != UNNotificationDismissActionIdentifier) {
+            NotificationActionDispatcher.dispatch(request.identifier, actionId) { withCompletionHandler() }
+            return
+        }
+        val content = request.content
         val link = content.userInfo[PushPayload.DEEP_LINK] as? String
         if (link != null) {
             if (NSThread.isMainThread) {

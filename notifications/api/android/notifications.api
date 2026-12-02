@@ -3,21 +3,44 @@ public final class com/bksd/notifications/AndroidNotifierKt {
 }
 
 public final class com/bksd/notifications/LocalNotification {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/bksd/notifications/LocalNotification;
-	public static synthetic fun copy$default (Lcom/bksd/notifications/LocalNotification;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/notifications/LocalNotification;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/bksd/notifications/LocalNotification;
+	public static synthetic fun copy$default (Lcom/bksd/notifications/LocalNotification;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/bksd/notifications/LocalNotification;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
 	public final fun getBody ()Ljava/lang/String;
 	public final fun getDeepLink ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getTitle ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/notifications/NotificationAction {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/bksd/notifications/NotificationAction;
+	public static synthetic fun copy$default (Lcom/bksd/notifications/NotificationAction;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/notifications/NotificationAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/bksd/notifications/NotificationActionHandler {
+	public abstract fun onAction (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/bksd/notifications/NotificationActionHandlerKt {
+	public static final fun onNotificationAction (Lcom/bksd/notifications/NotificationActionHandler;)V
 }
 
 public final class com/bksd/notifications/NotificationChannelSpec {

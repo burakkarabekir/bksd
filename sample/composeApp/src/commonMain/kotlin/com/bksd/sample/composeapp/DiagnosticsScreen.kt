@@ -24,6 +24,7 @@ internal fun DiagnosticsScreen(
     onSimulatePush: () -> Unit,
     secureLabel: String,
     onCheckSecureStorage: () -> Unit,
+    actionLabel: String,
     humLabel: String,
     onPlayHaptic: (HapticEffect) -> Unit,
     onHum: () -> Unit,
@@ -49,6 +50,7 @@ internal fun DiagnosticsScreen(
             SettingsRow(title = "Push registration", supportingText = registrationLabel)
             SettingsRow(title = "Simulate push message", supportingText = pushLabel, onClick = onSimulatePush)
             SettingsRow(title = "Secure storage check", supportingText = secureLabel, onClick = onCheckSecureStorage)
+            SettingsRow(title = "Last notification action", supportingText = actionLabel)
             SettingsRow(
                 title = "Haptic: tick",
                 supportingText = "A light click for a step",
@@ -78,6 +80,7 @@ private fun DiagnosticsScreenPreview() {
         onSimulatePush = {},
         secureLabel = "Passed: wrote, read back and removed a secret",
         onCheckSecureStorage = {},
+        actionLabel = "None tapped yet",
         humLabel = "Supported on this device",
         onPlayHaptic = {},
         onHum = {},

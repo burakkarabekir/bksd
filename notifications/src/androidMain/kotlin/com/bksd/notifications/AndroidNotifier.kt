@@ -43,6 +43,13 @@ internal class AndroidNotifier(
                         .putExtra(ScheduledNotificationReceiver.EXTRA_DEEP_LINK, notification.deepLink)
                         .putExtra(ScheduledNotificationReceiver.EXTRA_CHANNEL, channel.id)
                         .putExtra(ScheduledNotificationReceiver.EXTRA_ICON, smallIcon)
+                        .putExtra(
+                            ScheduledNotificationReceiver.EXTRA_ACTION_IDS,
+                            notification.actions.map { it.id }.toTypedArray(),
+                        ).putExtra(
+                            ScheduledNotificationReceiver.EXTRA_ACTION_TITLES,
+                            notification.actions.map { it.title }.toTypedArray(),
+                        )
                 },
             )
         }

@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.6.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.7.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -28,7 +28,7 @@ All artifacts use the group `com.bksd`; versions come from the BOM.
 | `bksd-navigation-ui` | `NavHost` with spring transitions, dialog and sheet routes, floating `TabBar` |
 | `bksd-permissions` | One permission status model and Compose requests |
 | `bksd-permissions-testing` | `FakePermissionState` |
-| `bksd-notifications` | Local notifications with deep-link taps, push registration and messages (no push SDK) |
+| `bksd-notifications` | Local notifications with deep-link taps and background action buttons, push registration and messages (no push SDK) |
 | `bksd-haptics` | Named touch effects (tick, soft tap, firm tap) and a soft continuous hum; `bksd-haptics-testing` has a recording fake |
 | `bksd-monetization` | Store abstraction, entitlements, Play Billing and StoreKit 1 / StoreKit 2 adapters |
 | `bksd-monetization-testing` | `FakeStore` |
@@ -53,7 +53,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.6.0"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.7.0"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")

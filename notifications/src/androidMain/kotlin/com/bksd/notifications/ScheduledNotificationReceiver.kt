@@ -15,6 +15,11 @@ internal class ScheduledNotificationReceiver : BroadcastReceiver() {
                 title = intent.getStringExtra(EXTRA_TITLE).orEmpty(),
                 body = intent.getStringExtra(EXTRA_BODY).orEmpty(),
                 deepLink = intent.getStringExtra(EXTRA_DEEP_LINK),
+                actions =
+                    actionsFrom(
+                        intent.getStringArrayExtra(EXTRA_ACTION_IDS),
+                        intent.getStringArrayExtra(EXTRA_ACTION_TITLES),
+                    ),
             )
         val channelId = intent.getStringExtra(EXTRA_CHANNEL) ?: return
         NotificationPoster.post(context, notification, channelId, intent.getIntExtra(EXTRA_ICON, 0))
@@ -27,5 +32,7 @@ internal class ScheduledNotificationReceiver : BroadcastReceiver() {
         const val EXTRA_DEEP_LINK = "com.bksd.notifications.DEEP_LINK"
         const val EXTRA_CHANNEL = "com.bksd.notifications.CHANNEL"
         const val EXTRA_ICON = "com.bksd.notifications.ICON"
+        const val EXTRA_ACTION_IDS = "com.bksd.notifications.ACTION_IDS"
+        const val EXTRA_ACTION_TITLES = "com.bksd.notifications.ACTION_TITLES"
     }
 }

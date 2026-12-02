@@ -70,6 +70,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.6.0 is complete** (change `add-haptics`, `version=0.6.0`; tagging and pushing are Burak's call): new `:haptics` (`bksd-haptics`, no Compose, no bksd dependency) with `Haptics.play(HapticEffect.Tick | SoftTap | FirmTap)`, `startHum()` / `stopHum()`, `supportsHum`, and factories `haptics(context)` / `haptics()`; `:haptics:testing` ships `FakeHaptics`. Android picks composition primitives (API 30+ where supported), predefined effects (API 29+) or one-shots through the pure `androidPlan`, tags vibrations as touch feedback, and declares `VIBRATE` in the module manifest (Burak's choice: apps need no setup). iOS uses UIKit feedback generators and Core Haptics for the hum (30 s at most). No hum without amplitude control. Burak chose an SDK module over app code because haptics are shared across apps. Not verified: how anything feels on a physical phone.
 
+**0.7.0 is complete** (change `notification-actions`, `version=0.7.0`; decided by Claude overnight on 2026-12-03 under Burak's "do it yourself" instruction, so its decisions are his to review): `LocalNotification.actions` (`NotificationAction(id, title)`) and `onNotificationAction(handler)`; taps run the handler in the background and dismiss the notification. Android uses a second non-exported receiver and carries actions through the alarm intent; iOS uses categories and the existing delegate. Binary-breaking for `LocalNotification`. Known gap: Android alarms do not survive a reboot. Also in 0.7.0: `unique-testing-project-identity` (each `testing` project has its own Gradle group).
+
 ---
 
 ## Tech stack

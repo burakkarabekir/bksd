@@ -5,6 +5,8 @@ import platform.UserNotifications.UNAuthorizationStatusAuthorized
 import platform.UserNotifications.UNAuthorizationStatusEphemeral
 import platform.UserNotifications.UNAuthorizationStatusProvisional
 import platform.UserNotifications.UNMutableNotificationContent
+import platform.UserNotifications.UNNotificationAction
+import platform.UserNotifications.UNNotificationCategory
 import platform.UserNotifications.UNNotificationRequest
 import platform.UserNotifications.UNNotificationSound
 import platform.UserNotifications.UNNotificationTrigger
@@ -49,7 +51,9 @@ internal class IosNotifier : Notifier {
                 setBody(notification.body)
                 setSound(UNNotificationSound.defaultSound)
                 notification.deepLink?.let { link -> setUserInfo(mapOf(PushPayload.DEEP_LINK to link)) }
+                if (notification.actions.isNotEmpty()) setCategoryIdentifier(actionCategoryId(notification.actions))
             }
+        if (notification.actions.isNotEmpty()) registerCategory(notification.actions)
         val request = UNNotificationRequest.requestWithIdentifier(notification.id, content, trigger)
         return suspendCoroutine { continuation ->
             center.addNotificationRequest(request) { error ->
@@ -62,6 +66,33 @@ internal class IosNotifier : Notifier {
                         Outcome.Failure(NotificationFault.Unavailable(error.localizedDescription))
                     },
                 )
+            }
+        }
+    }
+
+    private suspend fun registerCategory(actions: List<NotificationAction>) {
+        val category =
+            UNNotificationCategory.categoryWithIdentifier(
+                identifier = actionCategoryId(actions),
+                actions =
+                    actions.map { action ->
+                        UNNotificationAction.actionWithIdentifier(
+                            identifier = action.id,
+                            title = action.title,
+                            options = 0u,
+                        )
+                    },
+                intentIdentifiers = emptyList<String>(),
+                options = 0u,
+            )
+        suspendCoroutine { continuation ->
+            center.getNotificationCategoriesWithCompletionHandler { existing ->
+                val others =
+                    existing.orEmpty().filterNot { known ->
+                        (known as? UNNotificationCategory)?.identifier == category.identifier
+                    }
+                center.setNotificationCategories((others + category).toSet())
+                continuation.resume(Unit)
             }
         }
     }
