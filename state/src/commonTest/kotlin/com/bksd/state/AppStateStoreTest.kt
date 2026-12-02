@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import okio.Path
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 class AppStateStoreTest {
     private val tempDir = testTempDirectory()
@@ -37,10 +38,10 @@ class AppStateStoreTest {
         what: String,
         condition: () -> Boolean,
     ) = withContext(Dispatchers.Default) {
-        withTimeout(20_000) {
+        withTimeout(20_000.milliseconds) {
             while (!condition()) {
                 Snapshot.sendApplyNotifications()
-                delay(50)
+                delay(50.milliseconds)
             }
         }
     }
@@ -125,10 +126,10 @@ class AppStateStoreTest {
             awaitTrue("theme persisted") { fileText(path).contains("Dark") }
 
             first.scope.cancel()
-            withContext(Dispatchers.Default) { delay(200) }
+            withContext(Dispatchers.Default) { delay(200.milliseconds) }
             first.store.setState(OnboardingCompletedKey, true)
             Snapshot.sendApplyNotifications()
-            withContext(Dispatchers.Default) { delay(500) }
+            withContext(Dispatchers.Default) { delay(500.milliseconds) }
 
             assertThat(fileText(path).contains("onboarding_completed")).isFalse()
 

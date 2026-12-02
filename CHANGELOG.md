@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 — 2026-12-03
+
+### Added
+
+- **haptics** (new module, `bksd-haptics`): `Haptics` with `play(HapticEffect.Tick | SoftTap | FirmTap)`, `startHum()` / `stopHum()` and `supportsHum`; `haptics(context)` on Android and `haptics()` on iOS. No Compose dependency. The module's Android manifest declares `VIBRATE`, so apps need no setup. `bksd-haptics-testing` ships `FakeHaptics`.
+- **Sample**: haptics rows on the Diagnostics screen.
+- **Build**: kotlinx-datetime 0.8.0 in the version catalog for apps that take their catalog from bksd.
+
+### Known limitations
+
+- How the effects feel has not been checked on physical phones; the emulator and simulator only show that the calls are made. The iOS simulator reports the hum as unsupported.
+- On iOS the hum ends by itself after 30 seconds; Core Haptics has no endless event.
+- Phones that cannot vibrate softly (no amplitude control on Android) get no hum.
+
 ## 0.5.1 — 2026-12-02
 
 ### Changed

@@ -15,6 +15,8 @@ dependencies {
         api(projects.navigation.testing)
         api(projects.navigationUi)
         api(projects.network)
+        api(projects.haptics)
+        api(projects.haptics.testing)
         api(projects.notifications)
         api(projects.paging)
         api(projects.pagingUi)

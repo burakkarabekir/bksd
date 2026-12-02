@@ -68,6 +68,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.5.1 is complete** (change `glass-surface-overrides`, `version=0.5.1`; tagging and pushing are Burak's call): `GlassSurface(…, glass: GlassTokens = Tokens.glass)` lets one surface use its own tint, blur radius and rim colours (binary-breaking, source compatible). Saturation was left out: Haze 1.7.2 has no such setting. It is the first SDK change driven by an app outside this repo: the water app (`../hydration-app`, its own repository and OpenSpec root) consumes bksd through a Gradle composite build. Burak's rule: code may enter an SDK when it would be shared across apps; SDKs never depend on an application.
 
+**0.6.0 is complete** (change `add-haptics`, `version=0.6.0`; tagging and pushing are Burak's call): new `:haptics` (`bksd-haptics`, no Compose, no bksd dependency) with `Haptics.play(HapticEffect.Tick | SoftTap | FirmTap)`, `startHum()` / `stopHum()`, `supportsHum`, and factories `haptics(context)` / `haptics()`; `:haptics:testing` ships `FakeHaptics`. Android picks composition primitives (API 30+ where supported), predefined effects (API 29+) or one-shots through the pure `androidPlan`, tags vibrations as touch feedback, and declares `VIBRATE` in the module manifest (Burak's choice: apps need no setup). iOS uses UIKit feedback generators and Core Haptics for the hum (30 s at most). No hum without amplitude control. Burak chose an SDK module over app code because haptics are shared across apps. Not verified: how anything feels on a physical phone.
+
 ---
 
 ## Tech stack
@@ -133,6 +135,8 @@ build-logic/              convention plugins
 :permissions              runtime permission status, requests, settings
 :permissions:testing      published FakePermissionState (bksd-permissions-testing)
 :notifications            local notifications, deep-link taps, push payload seam
+:haptics                  named touch effects and a soft hum (vibrator, feedback generators)
+:haptics:testing          published FakeHaptics (bksd-haptics-testing)
 :monetization             store abstraction, entitlements, Play Billing and StoreKit adapters
 :monetization:testing     published FakeStore (bksd-monetization-testing)
 :bom                      version alignment

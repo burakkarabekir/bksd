@@ -2,6 +2,7 @@ package com.bksd.sample.composeapp
 
 import android.app.Activity
 import android.content.Context
+import com.bksd.haptics.haptics
 import com.bksd.monetization.playStore
 import com.bksd.notifications.NotificationChannelSpec
 import com.bksd.notifications.notifier
@@ -26,4 +27,5 @@ fun sampleDependencies(
             ),
         platformStore = playStore(context, currentActivity),
         secureStorage = secureStorage(context, "sample_secrets"),
+        haptics = haptics(context),
     )

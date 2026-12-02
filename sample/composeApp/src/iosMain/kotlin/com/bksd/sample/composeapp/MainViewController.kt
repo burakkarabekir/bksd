@@ -1,6 +1,7 @@
 package com.bksd.sample.composeapp
 
 import androidx.compose.ui.window.ComposeUIViewController
+import com.bksd.haptics.haptics
 import com.bksd.monetization.StoreKit2Bridge
 import com.bksd.monetization.appStore
 import com.bksd.notifications.installNotificationHandling
@@ -28,6 +29,7 @@ private val dependencies: SampleDependencies by lazy {
             notifier = notifier(),
             platformStore = storeBridge?.let { appStore(it) } ?: appStore(),
             secureStorage = secureStorage("sample_secrets"),
+            haptics = haptics(),
         )
     installNotificationHandling(built::handleDeepLink)
     built.push.registerWithApns()

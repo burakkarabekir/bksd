@@ -1,0 +1,30 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:haptics>
+final enum class com.bksd.haptics/HapticEffect : kotlin/Enum<com.bksd.haptics/HapticEffect> { // com.bksd.haptics/HapticEffect|null[0]
+    enum entry FirmTap // com.bksd.haptics/HapticEffect.FirmTap|null[0]
+    enum entry SoftTap // com.bksd.haptics/HapticEffect.SoftTap|null[0]
+    enum entry Tick // com.bksd.haptics/HapticEffect.Tick|null[0]
+
+    final val entries // com.bksd.haptics/HapticEffect.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.bksd.haptics/HapticEffect> // com.bksd.haptics/HapticEffect.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.bksd.haptics/HapticEffect // com.bksd.haptics/HapticEffect.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.bksd.haptics/HapticEffect> // com.bksd.haptics/HapticEffect.values|values#static(){}[0]
+}
+
+abstract interface com.bksd.haptics/Haptics { // com.bksd.haptics/Haptics|null[0]
+    abstract val supportsHum // com.bksd.haptics/Haptics.supportsHum|{}supportsHum[0]
+        abstract fun <get-supportsHum>(): kotlin/Boolean // com.bksd.haptics/Haptics.supportsHum.<get-supportsHum>|<get-supportsHum>(){}[0]
+
+    abstract fun play(com.bksd.haptics/HapticEffect) // com.bksd.haptics/Haptics.play|play(com.bksd.haptics.HapticEffect){}[0]
+    abstract fun startHum() // com.bksd.haptics/Haptics.startHum|startHum(){}[0]
+    abstract fun stopHum() // com.bksd.haptics/Haptics.stopHum|stopHum(){}[0]
+}
+
+final fun com.bksd.haptics/haptics(): com.bksd.haptics/Haptics // com.bksd.haptics/haptics|haptics(){}[0]

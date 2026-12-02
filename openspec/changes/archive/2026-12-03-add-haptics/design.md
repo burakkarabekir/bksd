@@ -117,6 +117,13 @@ Diagnostics screen: a "Haptics" section with a button per effect, a hold-to-hum 
 - Unit (host and iOS): `androidPlan` for every effect across API 26, 29, 30 with and without primitives and amplitude control (Android source set tests on the host); `FakeHaptics` recording, `humming`, `clear`.
 - No automated test can feel a vibration: the adapters are verified by hand on the emulator (logcat shows vibrator calls) and on the simulator only as "does not crash"; real feel needs physical phones and is listed as unverified until then.
 
+### Changed during apply
+
+- **iOS hum limit.** Core Haptics has no endless event, so the hum is one 30-second event; the interface's KDoc and the CHANGELOG say so.
+- **Emulator evidence.** The vibrator service logged `Primitive=TICK(scale=1.00)`, `Primitive=CLICK(scale=0.50)`, `Primitive=CLICK(scale=1.00)` and a 1,002 ms step at amplitude 0.16, all with usage TOUCH, from the sample's Diagnostics rows. The APK's permissions include `VIBRATE`.
+- **No bksd dependency.** `:haptics` depends on nothing in bksd.
+- **iOS** was compiled and linked only.
+
 ## Risks / Trade-offs
 
 - [Feel cannot be verified without physical devices] → Stated in CHANGELOG's known limitations; the Diagnostics section exists for that check.

@@ -1,0 +1,51 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:testing>
+sealed interface com.bksd.haptics.testing/HapticCall { // com.bksd.haptics.testing/HapticCall|null[0]
+    final class Played : com.bksd.haptics.testing/HapticCall { // com.bksd.haptics.testing/HapticCall.Played|null[0]
+        constructor <init>(com.bksd.haptics/HapticEffect) // com.bksd.haptics.testing/HapticCall.Played.<init>|<init>(com.bksd.haptics.HapticEffect){}[0]
+
+        final val effect // com.bksd.haptics.testing/HapticCall.Played.effect|{}effect[0]
+            final fun <get-effect>(): com.bksd.haptics/HapticEffect // com.bksd.haptics.testing/HapticCall.Played.effect.<get-effect>|<get-effect>(){}[0]
+
+        final fun component1(): com.bksd.haptics/HapticEffect // com.bksd.haptics.testing/HapticCall.Played.component1|component1(){}[0]
+        final fun copy(com.bksd.haptics/HapticEffect = ...): com.bksd.haptics.testing/HapticCall.Played // com.bksd.haptics.testing/HapticCall.Played.copy|copy(com.bksd.haptics.HapticEffect){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.haptics.testing/HapticCall.Played.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.haptics.testing/HapticCall.Played.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.haptics.testing/HapticCall.Played.toString|toString(){}[0]
+    }
+
+    final object HumStarted : com.bksd.haptics.testing/HapticCall { // com.bksd.haptics.testing/HapticCall.HumStarted|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.haptics.testing/HapticCall.HumStarted.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.haptics.testing/HapticCall.HumStarted.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.haptics.testing/HapticCall.HumStarted.toString|toString(){}[0]
+    }
+
+    final object HumStopped : com.bksd.haptics.testing/HapticCall { // com.bksd.haptics.testing/HapticCall.HumStopped|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.haptics.testing/HapticCall.HumStopped.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.haptics.testing/HapticCall.HumStopped.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.haptics.testing/HapticCall.HumStopped.toString|toString(){}[0]
+    }
+}
+
+final class com.bksd.haptics.testing/FakeHaptics : com.bksd.haptics/Haptics { // com.bksd.haptics.testing/FakeHaptics|null[0]
+    constructor <init>(kotlin/Boolean = ...) // com.bksd.haptics.testing/FakeHaptics.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val calls // com.bksd.haptics.testing/FakeHaptics.calls|{}calls[0]
+        final fun <get-calls>(): kotlin.collections/List<com.bksd.haptics.testing/HapticCall> // com.bksd.haptics.testing/FakeHaptics.calls.<get-calls>|<get-calls>(){}[0]
+    final val supportsHum // com.bksd.haptics.testing/FakeHaptics.supportsHum|{}supportsHum[0]
+        final fun <get-supportsHum>(): kotlin/Boolean // com.bksd.haptics.testing/FakeHaptics.supportsHum.<get-supportsHum>|<get-supportsHum>(){}[0]
+
+    final var humming // com.bksd.haptics.testing/FakeHaptics.humming|{}humming[0]
+        final fun <get-humming>(): kotlin/Boolean // com.bksd.haptics.testing/FakeHaptics.humming.<get-humming>|<get-humming>(){}[0]
+
+    final fun clear() // com.bksd.haptics.testing/FakeHaptics.clear|clear(){}[0]
+    final fun play(com.bksd.haptics/HapticEffect) // com.bksd.haptics.testing/FakeHaptics.play|play(com.bksd.haptics.HapticEffect){}[0]
+    final fun startHum() // com.bksd.haptics.testing/FakeHaptics.startHum|startHum(){}[0]
+    final fun stopHum() // com.bksd.haptics.testing/FakeHaptics.stopHum|stopHum(){}[0]
+}

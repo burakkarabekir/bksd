@@ -1,0 +1,20 @@
+public final class com/bksd/haptics/AndroidHapticsKt {
+	public static final fun haptics (Landroid/content/Context;)Lcom/bksd/haptics/Haptics;
+}
+
+public final class com/bksd/haptics/HapticEffect : java/lang/Enum {
+	public static final field FirmTap Lcom/bksd/haptics/HapticEffect;
+	public static final field SoftTap Lcom/bksd/haptics/HapticEffect;
+	public static final field Tick Lcom/bksd/haptics/HapticEffect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/bksd/haptics/HapticEffect;
+	public static fun values ()[Lcom/bksd/haptics/HapticEffect;
+}
+
+public abstract interface class com/bksd/haptics/Haptics {
+	public abstract fun getSupportsHum ()Z
+	public abstract fun play (Lcom/bksd/haptics/HapticEffect;)V
+	public abstract fun startHum ()V
+	public abstract fun stopHum ()V
+}
+

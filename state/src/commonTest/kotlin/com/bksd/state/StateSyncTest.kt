@@ -14,6 +14,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import okio.Path
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 class StateSyncTest {
     private val tempDir = testTempDirectory()
@@ -29,10 +30,10 @@ class StateSyncTest {
 
     private suspend fun awaitTrue(condition: () -> Boolean) =
         withContext(Dispatchers.Default) {
-            withTimeout(20_000) {
+            withTimeout(20_000.milliseconds) {
                 while (!condition()) {
                     Snapshot.sendApplyNotifications()
-                    delay(50)
+                    delay(50.milliseconds)
                 }
             }
         }
@@ -46,7 +47,7 @@ class StateSyncTest {
             val store = appStateStore(fileStore, scope)
 
             store.awaitRestored()
-            delay(300)
+            delay(300.milliseconds)
 
             assertThat(store.getState(ThemeModeKey).value).isEqualTo(ThemeMode.Dark)
             assertThat(store.getState(OnboardingCompletedKey).value).isEqualTo(true)

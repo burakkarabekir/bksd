@@ -2,6 +2,7 @@ package com.bksd.sample.composeapp
 
 import androidx.appstate.statestore.StateStore
 import androidx.compose.runtime.Stable
+import com.bksd.haptics.Haptics
 import com.bksd.monetization.Entitlements
 import com.bksd.monetization.Store
 import com.bksd.navigation.DeepLinkInbox
@@ -18,6 +19,7 @@ class SampleDependencies(
     val notifier: Notifier,
     val platformStore: Store,
     val secureStorage: SecureStorage,
+    val haptics: Haptics,
     val httpClient: HttpClient = httpClient(baseUrl = "https://dummyjson.com/"),
 ) {
     internal val deepLinkInbox = DeepLinkInbox()

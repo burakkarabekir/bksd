@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import com.bksd.foundation.Outcome
 import com.bksd.notifications.NotificationFault
 import com.bksd.notifications.PushRegistration
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -61,6 +62,16 @@ internal fun DiagnosticsRoot(
                 secureLabel = secureStorageCheck(dependencies.secureStorage, secret = "check-${Random.nextInt()}")
             }
         },
+        humLabel =
+            if (dependencies.haptics.supportsHum) "Supported on this device" else "Not supported on this device",
+        onPlayHaptic = { effect -> dependencies.haptics.play(effect) },
+        onHum = {
+            scope.launch {
+                dependencies.haptics.startHum()
+                delay(HUM_DEMO_MILLIS)
+                dependencies.haptics.stopHum()
+            }
+        },
         onBack = onBack,
     )
 }
@@ -73,3 +84,4 @@ private fun registrationLabel(registration: PushRegistration): String =
     }
 
 private const val TOKEN_PREVIEW_LENGTH = 12
+private const val HUM_DEMO_MILLIS = 1_000L

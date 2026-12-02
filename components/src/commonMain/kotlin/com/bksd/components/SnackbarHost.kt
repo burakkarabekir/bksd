@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.bksd.design.tokens.Tokens
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Hosts the current snackbar of [state], auto-dismissing after [displayMillis]
@@ -28,7 +29,7 @@ public fun SnackbarHost(
     val motion = Tokens.motion
     LaunchedEffect(message?.id) {
         if (message != null) {
-            delay(displayMillis.toLong())
+            delay(displayMillis.toLong().milliseconds)
             state.dismiss()
         }
     }

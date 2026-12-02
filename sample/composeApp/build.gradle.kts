@@ -19,6 +19,7 @@ kotlin {
             implementation(projects.navigationUi)
             implementation(projects.permissions)
             implementation(projects.notifications)
+            implementation(projects.haptics)
             implementation(projects.monetization)
             implementation(projects.monetization.testing)
             implementation(libs.room3.paging)

@@ -15,6 +15,7 @@ import com.bksd.components.Screen
 import com.bksd.components.SettingsRow
 import com.bksd.components.TopBar
 import com.bksd.design.tokens.Tokens
+import com.bksd.haptics.HapticEffect
 
 @Composable
 internal fun DiagnosticsScreen(
@@ -23,6 +24,9 @@ internal fun DiagnosticsScreen(
     onSimulatePush: () -> Unit,
     secureLabel: String,
     onCheckSecureStorage: () -> Unit,
+    humLabel: String,
+    onPlayHaptic: (HapticEffect) -> Unit,
+    onHum: () -> Unit,
     onBack: () -> Unit,
 ) {
     Screen(
@@ -45,6 +49,22 @@ internal fun DiagnosticsScreen(
             SettingsRow(title = "Push registration", supportingText = registrationLabel)
             SettingsRow(title = "Simulate push message", supportingText = pushLabel, onClick = onSimulatePush)
             SettingsRow(title = "Secure storage check", supportingText = secureLabel, onClick = onCheckSecureStorage)
+            SettingsRow(
+                title = "Haptic: tick",
+                supportingText = "A light click for a step",
+                onClick = { onPlayHaptic(HapticEffect.Tick) },
+            )
+            SettingsRow(
+                title = "Haptic: soft tap",
+                supportingText = "A gentle tap",
+                onClick = { onPlayHaptic(HapticEffect.SoftTap) },
+            )
+            SettingsRow(
+                title = "Haptic: firm tap",
+                supportingText = "A strong tap that confirms",
+                onClick = { onPlayHaptic(HapticEffect.FirmTap) },
+            )
+            SettingsRow(title = "Haptic: hum for one second", supportingText = humLabel, onClick = onHum)
         }
     }
 }
@@ -58,6 +78,9 @@ private fun DiagnosticsScreenPreview() {
         onSimulatePush = {},
         secureLabel = "Passed: wrote, read back and removed a secret",
         onCheckSecureStorage = {},
+        humLabel = "Supported on this device",
+        onPlayHaptic = {},
+        onHum = {},
         onBack = {},
     )
 }
