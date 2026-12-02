@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <com.bksd:testing>
+// Library unique name: <com.bksd.monetization:testing>
 final class com.bksd.monetization.testing/FakeStore : com.bksd.monetization/Store { // com.bksd.monetization.testing/FakeStore|null[0]
     constructor <init>(kotlin.collections/List<com.bksd.monetization/Product> = ..., kotlin.collections/List<com.bksd.monetization/Purchase> = ..., com.bksd.foundation/Outcome<com.bksd.monetization/Purchase, com.bksd.monetization/StoreFault>? = ..., com.bksd.monetization/StoreFault? = ...) // com.bksd.monetization.testing/FakeStore.<init>|<init>(kotlin.collections.List<com.bksd.monetization.Product>;kotlin.collections.List<com.bksd.monetization.Purchase>;com.bksd.foundation.Outcome<com.bksd.monetization.Purchase,com.bksd.monetization.StoreFault>?;com.bksd.monetization.StoreFault?){}[0]
 

@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <com.bksd:testing>
+// Library unique name: <com.bksd.navigation:testing>
 sealed interface com.bksd.navigation.testing/NavigatorOperation { // com.bksd.navigation.testing/NavigatorOperation|null[0]
     final class HandleDeepLink : com.bksd.navigation.testing/NavigatorOperation { // com.bksd.navigation.testing/NavigatorOperation.HandleDeepLink|null[0]
         constructor <init>(kotlin/String) // com.bksd.navigation.testing/NavigatorOperation.HandleDeepLink.<init>|<init>(kotlin.String){}[0]

@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <com.bksd:testing>
+// Library unique name: <com.bksd.foundation:testing>
 final class com.bksd.foundation.testing/RecordingLogSink : com.bksd.foundation.logging/LogSink { // com.bksd.foundation.testing/RecordingLogSink|null[0]
     constructor <init>() // com.bksd.foundation.testing/RecordingLogSink.<init>|<init>(){}[0]
 

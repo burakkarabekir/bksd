@@ -23,9 +23,11 @@ class PublishConventionPlugin : Plugin<Project> {
 
             val artifactIdBase = pathToArtifactId()
             val modulePath = path
+            val publishedGroup = rootProject.group.toString()
 
             extensions.configure<PublishingExtension> {
                 publications.withType<MavenPublication>().configureEach {
+                    groupId = publishedGroup
                     artifactId = artifactId.replaceFirst(project.name, artifactIdBase)
                     pom {
                         name.set(artifactIdBase)

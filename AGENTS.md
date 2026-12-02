@@ -151,6 +151,7 @@ Dependency rules:
 - `state` depends on `store:prefs`. `navigation` depends on `state`. `components` depends on `design-tokens`. `paging-ui` depends on `paging` and `components`. `navigation-ui` depends on `navigation`, `design-tokens` and `components` (floating-tab-bar D1).
 - No other dependency between SDK modules without asking.
 - Nothing depends on `sample`. `sample` may depend on everything.
+- Every `-testing` artifact is a nested project named `testing`. The `kmp.library` convention gives each one the Gradle group `com.bksd.<parent path>` so a build that includes bksd can tell them apart; the `publish` convention pins published groups to `com.bksd`. Keep both when adding a fake.
 - `network`, `store:*` and `paging` expose `suspend` functions and `Flow`, and do not apply the Compose compiler.
 
 Don't create a new module without asking.

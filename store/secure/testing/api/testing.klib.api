@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <com.bksd:testing>
+// Library unique name: <com.bksd.store.secure:testing>
 final class com.bksd.store.secure.testing/FakeSecureStorage : com.bksd.store.secure/SecureStorage { // com.bksd.store.secure.testing/FakeSecureStorage|null[0]
     constructor <init>() // com.bksd.store.secure.testing/FakeSecureStorage.<init>|<init>(){}[0]
 
