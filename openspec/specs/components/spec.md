@@ -114,7 +114,7 @@ The components module SHALL offer the alert dialog's content without its own win
 - **THEN** the confirm callback fires
 
 ### Requirement: Glass surface
-The glass surface SHALL render its content over a fill styled only by the glass tokens, clipped to a shape, with a rim from the edge highlight to the edge shade. Given a backdrop that marks the content behind it, the fill SHALL blur that content under the tint; with no backdrop the fill SHALL be the tint alone. The blur library SHALL NOT appear in any public signature.
+The glass surface SHALL render its content over a fill styled only by glass tokens, clipped to a shape, with a rim from the edge highlight to the edge shade. It SHALL use the theme's glass tokens unless the caller gives the surface its own, which then apply to that surface alone. Given a backdrop that marks the content behind it, the fill SHALL blur that content under the tint; with no backdrop the fill SHALL be the tint alone. The blur library SHALL NOT appear in any public signature.
 
 #### Scenario: Content renders with a backdrop
 - **WHEN** a glass surface is given a backdrop state that marks sibling content
@@ -127,6 +127,14 @@ The glass surface SHALL render its content over a fill styled only by the glass 
 #### Scenario: Backdrop from the composition
 - **WHEN** a glass surface is composed where a backdrop is provided through the composition and none is passed
 - **THEN** it uses the provided backdrop
+
+#### Scenario: Own glass tokens
+- **WHEN** a glass surface without a backdrop is given glass tokens whose tint differs from the theme's
+- **THEN** its fill is the given tint, not the theme's
+
+#### Scenario: Two surfaces on one screen
+- **WHEN** one glass surface is given its own glass tokens and another beside it is given none
+- **THEN** the second is styled by the theme's glass tokens
 
 ### Requirement: Screen scaffold
 The screen scaffold SHALL draw its content over the whole screen, under an optional top bar, bottom bar and snackbar host, and hand the content the padding that clears them: a bar's height, or the system-bar inset where there is no bar. The padding SHALL be published to descendants, a nested scaffold SHALL keep the outer padding on edges where it has no bar, and bars SHALL receive the content as their glass backdrop.

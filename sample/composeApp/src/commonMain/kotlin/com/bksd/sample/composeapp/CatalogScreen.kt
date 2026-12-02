@@ -130,6 +130,7 @@ internal fun CatalogScreen(
                     modifier = Modifier.padding(Tokens.spacing.space4),
                 )
             }
+            OwnGlassSample()
 
             SectionTitle(text = "Status views")
             LoadingView()

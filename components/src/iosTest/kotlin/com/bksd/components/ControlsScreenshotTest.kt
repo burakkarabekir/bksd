@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import com.bksd.design.tokens.GlassTokens
 import com.bksd.design.tokens.ProvideTheme
 import com.bksd.design.tokens.Tokens
 import com.bksd.design.tokens.baselineTheme
@@ -112,5 +114,57 @@ class ControlsScreenshotTest {
             }
             waitForIdle()
             onRoot().captureRoboImage(this, filePath = "glass_over_content.png")
+        }
+
+    @Test
+    fun ownGlassOverContent() =
+        runComposeUiTest {
+            setContent {
+                ProvideTheme(theme = baselineTheme, useDark = false) {
+                    val backdrop = rememberGlassBackdropState()
+                    val theme = Tokens.glass
+                    val own =
+                        GlassTokens(
+                            tint = Color(0x9933AADD),
+                            blurRadius = 4.dp,
+                            edgeHighlight = theme.edgeHighlight,
+                            edgeShade = theme.edgeShade,
+                        )
+                    Box(modifier = Modifier.fillMaxSize().background(Tokens.colors.background)) {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .glassBackdrop(
+                                        backdrop,
+                                    ).background(Tokens.colors.background),
+                        ) {
+                            repeat(20) { index ->
+                                ListItem(headline = "Row ${index + 1}", supportingText = "Content under the glass")
+                            }
+                        }
+                        GlassSurface(
+                            modifier =
+                                Modifier
+                                    .align(
+                                        Alignment.BottomCenter,
+                                    ).padding(16.dp)
+                                    .fillMaxWidth()
+                                    .height(64.dp),
+                            backdrop = backdrop,
+                            glass = own,
+                        ) {
+                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                BasicText(
+                                    text = "Own glass",
+                                    style = Tokens.typography.titleMedium.copy(color = Tokens.colors.onSurface),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            waitForIdle()
+            onRoot().captureRoboImage(this, filePath = "own_glass_over_content.png")
         }
 }

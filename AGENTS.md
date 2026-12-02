@@ -66,6 +66,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.5.0 is complete** (change `lint-gates-and-docs`, `version=0.5.0`, no SDK change; tagging and pushing are Burak's call). Burak chose no Maven Central for now (and no publishing setup) and local-only API docs. `ktlintCheck` and `detekt` are gates; the whole repository was formatted once, and the sample's iOS `MainViewController` carries `@Suppress("ktlint:standard:function-naming")`. Dokka 2.3.0 is applied by the publish convention to every published Kotlin module and aggregated in the root build: `./gradlew dokkaGenerate` → `build/dokka/html`.
 
+**0.5.1 is complete** (change `glass-surface-overrides`, `version=0.5.1`; tagging and pushing are Burak's call): `GlassSurface(…, glass: GlassTokens = Tokens.glass)` lets one surface use its own tint, blur radius and rim colours (binary-breaking, source compatible). Saturation was left out: Haze 1.7.2 has no such setting. It is the first SDK change driven by an app outside this repo: the water app (`../hydration-app`, its own repository and OpenSpec root) consumes bksd through a Gradle composite build. Burak's rule: code may enter an SDK when it would be shared across apps; SDKs never depend on an application.
+
 ---
 
 ## Tech stack

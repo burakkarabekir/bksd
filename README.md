@@ -2,7 +2,7 @@
 
 Kotlin Multiplatform SDKs for Android and iOS: design tokens and components, navigation, app state, networking, paging, local storage, permissions, notifications and in-app purchases. Every module targets Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`) from common code, and the `sample` app in this repo uses all of them.
 
-Version **0.5.0** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
+Version **0.5.1** — see [CHANGELOG.md](CHANGELOG.md) for what is in it and what is not yet verified.
 
 ## Modules
 
@@ -52,7 +52,7 @@ dependencyResolutionManagement {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.5.0"))
+            implementation(project.dependencies.platform("com.bksd:bksd-bom:0.5.1"))
             implementation("com.bksd:bksd-foundation")
             implementation("com.bksd:bksd-navigation-ui")
             implementation("com.bksd:bksd-paging-ui")
@@ -110,7 +110,7 @@ ProvideTheme(theme = myTheme, useDark = isSystemInDarkTheme(), reduceMotion = sy
 }
 ```
 
-`Screen` draws content under its bars and passes the padding that clears them; bars are glass that blurs the content behind. A theme supplies `GlassTokens` (tint, blur radius, rim) and `MotionTokens` (durations, easings and six springs); animate with `Tokens.motion.defaultSpatial.spec()` for movement and `defaultEffects.spec()` for color and opacity. Loading indicators (`LoadingIndicator`, `LoadingView`, loading buttons, pull-to-refresh) follow the platform — the system-style spinner on iOS, an arc on Android — unless `LocalLoadingIndicatorStyle` provides one style for both. `GlassSurface` is the material on its own; outside a `Screen`, mark what it should blur with `Modifier.glassBackdrop(rememberGlassBackdropState())` and give that content an opaque background.
+`Screen` draws content under its bars and passes the padding that clears them; bars are glass that blurs the content behind. A theme supplies `GlassTokens` (tint, blur radius, rim) and `MotionTokens` (durations, easings and six springs); animate with `Tokens.motion.defaultSpatial.spec()` for movement and `defaultEffects.spec()` for color and opacity. Loading indicators (`LoadingIndicator`, `LoadingView`, loading buttons, pull-to-refresh) follow the platform — the system-style spinner on iOS, an arc on Android — unless `LocalLoadingIndicatorStyle` provides one style for both. `GlassSurface` is the material on its own; outside a `Screen`, mark what it should blur with `Modifier.glassBackdrop(rememberGlassBackdropState())` and give that content an opaque background. Pass `glass = GlassTokens(…)` to style one surface differently from the theme.
 
 ### App state
 

@@ -50,7 +50,8 @@ public final class com/bksd/components/ComposableSingletons$CardKt {
 public final class com/bksd/components/ComposableSingletons$GlassSurfaceKt {
 	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$GlassSurfaceKt;
 	public fun <init> ()V
-	public final fun getLambda$-1487415408$com_bksd_components ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1482085989$com_bksd_components ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1998064431$com_bksd_components ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/bksd/components/ComposableSingletons$PullToRefreshBoxKt {
@@ -75,7 +76,7 @@ public final class com/bksd/components/ComposableSingletons$SheetSurfaceKt {
 public final class com/bksd/components/ComposableSingletons$TopBarKt {
 	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$TopBarKt;
 	public fun <init> ()V
-	public final fun getLambda$-1636316631$com_bksd_components ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$653159786$com_bksd_components ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/bksd/components/ConsentPage {
@@ -107,7 +108,7 @@ public final class com/bksd/components/GlassBackdropStateKt {
 }
 
 public final class com/bksd/components/GlassSurfaceKt {
-	public static final fun GlassSurface (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Lcom/bksd/components/GlassBackdropState;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun GlassSurface (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Lcom/bksd/components/GlassBackdropState;ZLcom/bksd/design/tokens/GlassTokens;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/bksd/components/ListItemKt {

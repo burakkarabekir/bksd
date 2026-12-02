@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-12-02
+
+### Changed
+
+- **components**: `GlassSurface` takes `glass: GlassTokens = Tokens.glass`, so one surface can use its own tint, blur radius and rim colours while the rest of the screen stays on the theme. Source compatible; the compiled signature changed (**BREAKING** for binaries built against 0.5.0).
+
 ## 0.5.0 — 2026-12-02
 
 No SDK API or behavior change.
