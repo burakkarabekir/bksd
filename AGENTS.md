@@ -155,6 +155,15 @@ Don't create a new module without asking.
 
 ## Project decisions
 
+### Coding standard
+
+Burak's standard for bksd and every app built on it (stated 2026-12-03): **Clean architecture, DRY, SOLID**, and **MVI** for mobile UI where AppState allows it.
+
+- Dependencies point inward: contracts and rules do not know their implementations or the UI. In an SDK module that means public interfaces and models with internal platform adapters behind them; in an app it means `domain` / `data` / presentation with one composition root.
+- One rule lives in one place. Before adding a helper, look for the existing one.
+- A type has one reason to change; depend on the narrowest contract that does the job; extend through new types or parameters rather than editing callers.
+- SDKs never depend on an application. Code enters an SDK when it would be shared across apps.
+
 ### Public API
 
 - Explicit API mode is on in every SDK module. Declarations are `internal` unless a consumer needs them.
@@ -166,7 +175,7 @@ Don't create a new module without asking.
 
 - Shared app state lives in StateStore keys in `:state`: session, theme mode, locale, onboarding completed, pending deep link.
 - Persisted keys are synced by `:state` itself (restore once, never writing; then write each change) on the DataStore instance that `:store:prefs` creates, in the JSON map format AppState used. AppState's `statestore-datastore` sync is not used: it can persist a stale default captured before restoration (decided in own-state-persistence).
-- Screen state in the sample app is produced with Transform. No ViewModel-based MVI in this repo.
+- Screen state is produced with Transform. UI follows MVI on top of it: intents go to a pure reducer, the reducer's result is the state, and side effects run in the Transform's composable. No ViewModel. The water app (`../hydration-app`, `water/`) is the reference; the sample's older screens that use plain Compose state are moved over when they are next touched.
 - AppState is alpha. Read its current API reference before writing code against it, and never write its signatures from memory.
 
 ### Navigation
