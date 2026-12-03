@@ -93,6 +93,7 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 | Lint / format | ktlint and detekt through convention plugins. Gates, but not part of `check`. |
 | API docs | Dokka 2.3.x through the publish convention; `dokkaGenerate` on the root, local only |
 | Dates | kotlinx-datetime 0.8.x is in the catalog for apps that take their catalog from bksd (the water app). No SDK module uses it. |
+| Foldables | androidx.window 1.5.x is in the catalog for apps that take their catalog from bksd (the water app). No SDK module uses it. |
 | Coverage | Kover, on demand |
 | API stability | Explicit API mode and committed ABI dumps |
 
