@@ -24,7 +24,7 @@ Every `-testing` artifact lives in a Gradle project named `testing`, all in the 
 
 ## Facts
 
-- With one group, Gradle resolved the app's `com.bksd:bksd-haptics-testing` substitution to `:foundation:testing` content; after the change the app's test classpath shows `bksd-foundation-testing -> project ':bksd:foundation:testing'` and `bksd-haptics-testing -> project ':bksd:haptics:testing'` - source: `./gradlew :composeApp:dependencies` in `../hydration-app`
+- With one group, Gradle resolved the app's `com.bksd:bksd-haptics-testing` substitution to `:foundation:testing` content; after the change the app's test classpath shows `bksd-foundation-testing -> project ':bksd:foundation:testing'` and `bksd-haptics-testing -> project ':bksd:haptics:testing'` - source: `./gradlew :composeApp:dependencies` in `../mono-water-app`
 - After the change `:haptics:testing` reports group `com.bksd.haptics`, `:store:secure:testing` `com.bksd.store.secure`, `:haptics` `com.bksd` - source: `./gradlew <project>:properties`
 - Maven local still receives `com.bksd:bksd-haptics-testing:0.6.0`, its module file names only group `com.bksd`, and the BOM lists it under `com.bksd` - source: `~/.m2/repository/com/bksd/`
 

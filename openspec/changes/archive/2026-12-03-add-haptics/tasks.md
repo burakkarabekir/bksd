@@ -27,4 +27,4 @@
 ## Workflow follow-up
 
 - Archive and commit; pushing and tagging `v0.6.0` are Burak's call.
-- Then apply `add-pour-and-cap` in `hydration-app`.
+- Then apply `add-pour-and-cap` in `mono-water-app`.

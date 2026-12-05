@@ -4,7 +4,7 @@
 
 The water app builds against a bksd checkout through a composite build and needs two of bksd's test fakes. All fake projects share the name `testing` and the group `com.bksd`, which is how Gradle identifies a project in a dependency graph, so only one of them could be resolved.
 
-Use case: `../hydration-app` tests using `bksd-foundation-testing` and `bksd-haptics-testing` together.
+Use case: `../mono-water-app` tests using `bksd-foundation-testing` and `bksd-haptics-testing` together.
 
 ## What Changes
 

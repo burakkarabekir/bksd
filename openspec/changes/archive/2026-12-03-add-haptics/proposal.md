@@ -4,7 +4,7 @@
 
 The water app's design calls for touch feedback: a tick per step while swiping, a firm tap on a log, two soft taps on the first glass of a day and a soft hum while pouring. That needs platform code on both sides, and it is not specific to one app. Burak chose to make it an SDK now rather than app code.
 
-Use case: the water app's pour-and-cap change (`../hydration-app`, `add-pour-and-cap`). The sample's Diagnostics screen gets a row to try each effect.
+Use case: the water app's pour-and-cap change (`../mono-water-app`, `add-pour-and-cap`). The sample's Diagnostics screen gets a row to try each effect.
 
 ## What Changes
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-The water app (`../hydration-app`, change `add-logging`) needs a date library and takes its version catalog from bksd, so the entry has to live here.
+The water app (`../mono-water-app`, change `add-logging`) needs a date library and takes its version catalog from bksd, so the entry has to live here.
 
 ## What Changes
 

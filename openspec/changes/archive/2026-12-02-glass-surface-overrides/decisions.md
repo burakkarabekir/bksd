@@ -37,7 +37,7 @@ Confirmed with Burak on 2026-12-02.
 - **Depends on**: -
 
 ### D5 - Why an SDK change (settled in the water app's interview)
-- **Question**: (hydration-app `add-app-shell`, D12 and D17.)
+- **Question**: (mono-water-app `add-app-shell`, D12 and D17.)
 - **Decision**: The override goes into bksd rather than the app calling Haze directly. Code may be added to bksd when it would be shared across apps; SDKs never depend on an application.
 - **Alternatives**: Haze directly in the app; `GlassSurface` unchanged with one surface off-design.
 - **Why**: Burak: "you can add codes to sdk if it'd be a shared code across apps, sdk's should not depend on the applications."
@@ -50,7 +50,7 @@ Confirmed with Burak on 2026-12-02.
 - Haze 1.7.2's `HazeStyle` has `backgroundColor`, `tints`, `blurRadius`, `noiseFactor`, `fallbackTint` and nothing for saturation - source: `haze-1.7.2-sources.jar`, `commonMain/dev/chrisbanes/haze/HazeStyle.kt`
 - Callers today: `TopBar` (1) in `:components`, `TabBar` (3) in `:navigation-ui`, one screenshot test and three UI tests; all use named arguments and a trailing content lambda, so they compile unchanged - source: `grep "GlassSurface("`
 - Both ABI dumps list `GlassSurface` with its current parameter list, so they change - source: `components/api/components.klib.api`, `components/api/android/components.api`
-- The water app needs blur 20 with a 62% white fill (orb) and blur 14 with a 55% white fill (counter) in light, 8% and 10% in dark - source: `hydration-app/docs/hydration-design-handoff.md`, sections 4 and 5
+- The water app needs blur 20 with a 62% white fill (orb) and blur 14 with a 55% white fill (counter) in light, 8% and 10% in dark - source: `mono-water-app/docs/mono-water-design-handoff.md`, sections 4 and 5
 
 ## Out of scope
 

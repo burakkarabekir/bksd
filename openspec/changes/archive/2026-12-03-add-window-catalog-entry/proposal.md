@@ -2,7 +2,7 @@
 
 ## Why
 
-The water app (`../hydration-app`, change `add-tabletop-layout`) reads the hinge of a folding phone and takes its version catalog from bksd, so the entry has to live here.
+The water app (`../mono-water-app`, change `add-tabletop-layout`) reads the hinge of a folding phone and takes its version catalog from bksd, so the entry has to live here.
 
 ## What Changes
 

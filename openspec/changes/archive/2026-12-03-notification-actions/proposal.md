@@ -4,7 +4,7 @@
 
 The water app's reminder has two buttons, "Add N ml" (logs without opening the app) and "Later". bksd's notifications have no actions, and the code an action has to pass through (the Android receiver, the iOS delegate) is bksd's.
 
-Use case: `../hydration-app`, change `add-reminders`. The sample's "Send test notification" gains a button.
+Use case: `../mono-water-app`, change `add-reminders`. The sample's "Send test notification" gains a button.
 
 ## What Changes
 

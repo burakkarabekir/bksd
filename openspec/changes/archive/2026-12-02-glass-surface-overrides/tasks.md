@@ -18,4 +18,4 @@
 ## Workflow follow-up
 
 - Archive the change and commit; pushing and tagging `v0.5.1` are Burak's call.
-- Then apply `add-app-shell` in `hydration-app`.
+- Then apply `add-app-shell` in `mono-water-app`.

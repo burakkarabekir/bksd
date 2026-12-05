@@ -4,7 +4,7 @@
 
 A screen can only have one kind of glass today, because `GlassSurface` takes its tint and blur from the theme alone. The water app, the first app built on bksd, shows two glass surfaces with different blur and fill at once (orb and day counter), and any app with more than one glass element will meet the same limit.
 
-Use case: the water app's first screen (`hydration-app`, change `add-app-shell`). The sample's component catalog shows the override beside a default surface.
+Use case: the water app's first screen (`mono-water-app`, change `add-app-shell`). The sample's component catalog shows the override beside a default surface.
 
 ## What Changes
 
