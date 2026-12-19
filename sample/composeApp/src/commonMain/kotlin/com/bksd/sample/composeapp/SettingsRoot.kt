@@ -38,19 +38,20 @@ internal fun SettingsRoot(
     onLogOut: () -> Unit,
     onOpenPremium: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onOpenRealtime: () -> Unit,
 ) {
     val stateStore = dependencies.stateStore
     val camera = rememberPermissionState(Permission.Camera)
     val notifications = rememberPermissionState(Permission.Notifications)
     val scope = rememberCoroutineScope()
     var testNotificationLabel by remember { mutableStateOf(TEST_NOTIFICATION_IDLE) }
-    val themeMode by stateStore.getState(ThemeModeKey)
-    val session by stateStore.getState(SessionKey)
+    val themeMode by stateStore[ThemeModeKey]
+    val session by stateStore[SessionKey]
     val entitlements by dependencies.entitlements.active.collectAsState()
     SettingsScreen(
         userName = (session as? Session.LoggedIn)?.userId.orEmpty(),
         themeMode = themeMode,
-        onThemeModeChange = { stateStore.setState(ThemeModeKey, it) },
+        onThemeModeChange = { stateStore[ThemeModeKey] = it },
         cameraStatus = camera.status,
         onCameraAccess = { camera.requestOrOpenSettings() },
         notificationsStatus = notifications.status,
@@ -80,6 +81,7 @@ internal fun SettingsRoot(
         premiumActive = PREMIUM_ENTITLEMENT in entitlements,
         onOpenPremium = onOpenPremium,
         onOpenDiagnostics = onOpenDiagnostics,
+        onOpenRealtime = onOpenRealtime,
         onOpenCatalog = onOpenCatalog,
         onOpenAbout = onOpenAbout,
         onLogOut = onLogOut,

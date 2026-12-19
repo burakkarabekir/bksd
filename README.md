@@ -21,6 +21,8 @@ All artifacts use the group `com.bksd`; versions come from the BOM.
 | `bksd-design-tokens` | The token contract (colors, type, spacing, shapes, spring motion, glass) and theming |
 | `bksd-components` | Token-only UI kit: controls, glass surfaces and bars, an overlay screen scaffold, feedback views, snackbar, templates, pull-to-refresh |
 | `bksd-network` | Configured Ktor `httpClient` and `safeCall` mapping to `NetworkFault` |
+| `bksd-realtime` | A WebSocket connection that opens while a gate is open, reconnects with back-off and reports its state |
+| `bksd-realtime-testing` | `FakeRealtimeConnection` |
 | `bksd-paging` | Offset/cursor paging sources and a cached offset pager over a local database |
 | `bksd-paging-ui` | `PagedColumn` with loading, empty, error and append states |
 | `bksd-navigation` | `Route`, `Navigator`, root trees, per-tab stacks, deep links with replay after login |
@@ -97,6 +99,39 @@ fun ProductList() {
 
 `cachedOffsetPager(pageSize, fetch, cachedCount, writePage, cachedPagingSource)` pages from a Room table filled from the network, so lists work offline; `PagedColumn(onRefreshError = …)` reports refresh failures while cached rows stay visible.
 
+### Realtime
+
+```kotlin
+val connection =
+    realtimeConnection(
+        httpClient = client,
+        url = "wss://example.com/socket",
+        gate = combine(online, loggedIn, inForeground) { a, b, c -> a && b && c },
+        scope = appScope,
+        headers = { mapOf("Authorization" to "Bearer ${tokens.current()}") },
+    )
+
+connection.state.collect { state -> /* Idle, Connecting, Connected, Waiting, Failed */ }
+connection.incoming.collect { frame -> /* RealtimeFrame.Text or RealtimeFrame.Binary */ }
+connection.send("hello")
+```
+
+The connection is open while `gate` is `true` and closed while it is `false`; the app decides what the gate means (network, login, foreground). It carries frames only: decoding and message types stay in the app. Any `HttpClient` works and it is not closed by the connection; no WebSockets plugin is needed.
+
+- **Reconnecting**: a failed attempt or a dropped connection moves to `Waiting(retryIn, cause)` and tries again after 2 s, doubling up to 30 s, shortened by up to 20% at random. Pass `backoff = exponentialBackoff(…)` or your own `BackoffPolicy` to change that. `retryNow()` skips a wait.
+- **Not retried** (`Failed(fault)`): a handshake answered 401 (`Unauthorized`), a server close with code 1002, 1003, 1007, 1008, 1009 or 1010, and errors the module cannot name (`Unknown`, which includes TLS failures). `retryNow()`, or closing and opening the gate, starts again. Every other refused handshake (403, 404, 5xx) is `Rejected` and is retried.
+- **Headers** are asked for before every attempt, so a refreshed token is used on the next one.
+- **Sending** returns `Outcome`: `NotConnected` unless the state is `Connected`, `SendFailed` when the connection drops during the write. Nothing is queued for later.
+- **Incoming frames** wait in a buffer of 100 for a slow observer and then hold the socket back; `incomingCapacity` and `onIncomingOverflow` change that. Frames that arrive while nobody observes are not replayed. Memory is not bounded by this buffer, because the engine's own queue is unlimited.
+- **Pings** are off unless you turn them on in the client you pass, and without them a silently dead socket is only noticed when a send fails. On iOS, `install(WebSockets) { pingInterval = 20.seconds }` on that client. On Android, Ktor ignores that setting; set OkHttp's own:
+
+```kotlin
+val realtimeClient = HttpClient(OkHttp) { engine { config { pingInterval(20, TimeUnit.SECONDS) } } }
+```
+
+  A missed ping shows up as `Timeout` on Android and as `Closed(1011)` or `NoConnection` on iOS; both are retried.
+- **Tests**: `FakeRealtimeConnection` from `bksd-realtime-testing` lets a test set the state, push frames and read what was sent.
+
 ### Theme, motion and glass
 
 ```kotlin
@@ -125,8 +160,8 @@ fun App() {
     if (!restored) SplashScreen(title = "My app") else Content()
 }
 
-stateStore.setState(SessionKey, Session.LoggedIn(userId = "42"))
-val theme by stateStore.getState(ThemeModeKey)
+stateStore[SessionKey] = Session.LoggedIn(userId = "42")
+val theme by stateStore[ThemeModeKey]
 ```
 
 Shared keys are persisted by `:state` itself (restore once without writing, then write each change).

@@ -1,0 +1,16 @@
+public final class com/bksd/realtime/testing/FakeRealtimeConnection : com/bksd/realtime/RealtimeConnection {
+	public fun <init> ()V
+	public fun <init> (Lcom/bksd/realtime/ConnectionState;)V
+	public synthetic fun <init> (Lcom/bksd/realtime/ConnectionState;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getRetryNowCalls ()I
+	public final fun getSendFault ()Lcom/bksd/realtime/RealtimeFault;
+	public final fun getSent ()Ljava/util/List;
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun receive (Lcom/bksd/realtime/RealtimeFrame;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun retryNow ()V
+	public fun send (Lcom/bksd/realtime/RealtimeFrame;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setSendFault (Lcom/bksd/realtime/RealtimeFault;)V
+	public final fun setState (Lcom/bksd/realtime/ConnectionState;)V
+}
+

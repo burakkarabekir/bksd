@@ -270,7 +270,7 @@ Third-party types in public signatures: `io.ktor.client.HttpClient`, `kotlinx.io
 
 `DefaultRealtimeConnection` launches one coroutine in `scope` on `dispatcherProvider.default`. It is the only writer of the state and of the current session. Everything that can happen arrives as an event on one channel: the gate changed, `retryNow()` was called, an attempt opened or failed, the session ended, a wait elapsed.
 
-The rules live in a pure function, `step(machine, event): Step`, where `Step` is the next machine value plus the effects to run (open, close session, start wait, cancel wait). The machine value holds the public `ConnectionState`, whether the gate is open, the count of failures in a row and the current session. The coroutine only feeds events to `step` and runs the effects. This is the reducer shape the coding standard asks for, and it makes the rules testable without coroutines.
+The rules live in a pure function, `step(machine, event, backoff): Step`, where `Step` is the next machine value plus the effects to run (open, close session, start wait, cancel wait, watch a session). The machine value holds the public `ConnectionState`, whether the gate is open, two counters, a generation number and the current session. The counters are separate because they answer different questions: `failures` counts failures in a row and feeds the back-off policy, `attempts` numbers `Connecting(attempt)`. After a drop from `Connected` the wait is `delayFor(1)` and the next attempt is number 1. The generation number grows on every gate close, so an event from an attempt, a wait or a session that was already abandoned is recognised and dropped. The coroutine only feeds events to `step` and runs the effects. This is the reducer shape the coding standard asks for, and it makes the rules testable without coroutines.
 
 `send` reads the machine's current value once (a `StateFlow` read), returns `NotConnected` unless it is connected, and writes to that session. If the session has died in between, the write fails and the result is `SendFailed`. `retryNow()` and gate changes only post events.
 
@@ -297,7 +297,7 @@ internal interface RealtimeSession {
 
 `KtorRealtimeTransport(httpClient)`, common code:
 
-- Works on `httpClient.config { install(WebSockets) }`. A derived client shares the caller's engine and does not manage it, and `install` on an already installed plugin keeps the caller's settings (their iOS ping interval). The derived client is never closed by the module.
+- Works on `httpClient.config { install(WebSockets) }`. A derived client shares the caller's engine through a reference count (read in Ktor 3.6.1 and 3.6.3: `config {}` passes the parent's `manageEngine` on and the engine closes when its last client does), and `install` on an already installed plugin keeps the caller's settings (their iOS ping interval). The module therefore closes its derived client when the connection's scope ends, which releases its reference; the caller's client and the engine stay usable, and the Android integration test asserts that.
 - Opens with `prepareRequest` and reads the response status before asking for the session: 101 continues, 401 is `Unauthorized`, any other status is `Rejected`. This is why no message text is ever read: Ktor's own `webSocketSession` reports the status only inside an exception message.
 - Sets the headers of this attempt and `retry { noRetry() }` on the request.
 - Maps `Frame.Text` and `Frame.Binary` to `RealtimeFrame`, and back for sending. Other frame types are the engine's business.
@@ -334,12 +334,12 @@ A `MutableSharedFlow<RealtimeFrame>(replay = 0, extraBufferCapacity = incomingCa
 
 ### 8. Logging
 
-With a logger: one `info` per state change (state name, attempt, wait, fault kind and close code) and one `warn` for a fault that ends in `Failed`. Never a frame, a header, a close reason text or the URL's query.
+With a logger: one line per state change (state name, attempt, wait, fault kind and close code), at `info`, except that a change to `Failed` is one `warn` line instead. Never a frame, a header, a close reason text or the URL's query.
 
 ### 9. Module wiring
 
-- `realtime/build.gradle.kts`: `kmp.library`, `publish`, `ktlint`, `detekt`, `kover`. `commonMain`: `api(projects.foundation)`, `api(libs.ktor.client.core)`, `api(libs.kotlinx.io.bytestring)`. `commonTest`: `projects.foundation.testing`. `androidHostTest`: `libs.ktor.client.okhttp`. No engine in main code.
-- New catalog entry: `kotlinx-io-bytestring` 0.9.1 (owner: `:realtime`).
+- `realtime/build.gradle.kts`: `kmp.library`, `publish`, `ktlint`, `detekt`, `kover`. `commonMain`: `api(projects.foundation)`, `api(libs.ktor.client.core)`, `api(libs.kotlinx.io.bytestring)`. `commonTest`: `projects.foundation.testing`. `androidHostTest`: `libs.ktor.client.okhttp`. `iosMain`: `implementation(libs.ktor.client.darwin)`, approved by Burak on 2026-12-20, because the `NSError` behind an iOS failure is only reachable through that engine's `DarwinHttpRequestException`. Common and Android main code name no engine.
+- New catalog entry: `kotlinx-io-bytestring` (owner: `:realtime`), 0.9.1 when planned and 0.9.3 after the catalog bump of 2026-12-20.
 - `realtime/testing`: `api(projects.realtime)`.
 - `settings.gradle.kts`, BOM, ABI dumps for both, `AGENTS.md` (state section, module list, dependency rule "`realtime` depends on `foundation`", tech-stack row for kotlinx-io ByteString, capability list), README section with the two ping settings, CHANGELOG 0.8.0, `version=0.8.0`.
 
@@ -352,7 +352,7 @@ With a logger: one `info` per state change (state name, attempt, wait, fault kin
 - Unit, host and iOS simulator, virtual time with `TestDispatcherProvider` and a scripted transport: every scenario of the spec that does not need a real server. That is the back-off sequence and jitter bounds, attempt reset after a successful open, gate close and reopen, immediate connect on reopen, each non-retried fault ending in `Failed`, each retried fault ending in `Waiting`, `retryNow()` in every state, `send` outcomes in every state, no reconnect after the scope ends, headers requested per attempt, gate before its first value and after completion, an exception from the gate and from `headers` failing the scope, buffer overflow in each mode, and nothing personal in a `RecordingLogSink`.
 - Unit: `step` on its own for each state and event pair; `exponentialBackoff` argument checks; `isRetried` for every fault.
 - Platform: `platformFault()` with constructed exceptions in `androidHostTest`, and with constructed `NSError`s in `iosTest`.
-- Integration, Android host only: real OkHttp engine against the JDK's built-in `com.sun.net.httpserver.HttpServer` answering the upgrade with 401, 403 and 503, and a closed port. Asserts `Unauthorized`, `Rejected`, `Rejected`, `NoConnection`, and that a client with `HttpRequestRetry` makes one request per attempt. This guards the facts the classification rests on when Ktor is upgraded.
+- Integration, Android host only: real OkHttp engine through the public `realtimeConnection` against a small server on a loopback `ServerSocket` in the test sources (`com.sun.net.httpserver` is not on the Android host-test classpath). It answers the upgrade with 401, 403 and 503, and there is a closed port: asserts `Unauthorized`, `Rejected`, `Rejected`, `NoConnection`, and that a client with `HttpRequestRetry` makes one request per attempt. Because the server also speaks enough of the WebSocket protocol, the test covers more than planned: a text and a binary echo round trip, the attempt's headers arriving, server closes with 1008 (`Failed`), 4001 and 1000 (`Waiting`) with their reason, a socket dropped without a close frame (`NoConnection`), a normal close (1000) reaching the server when the gate closes, and the caller's client still answering after the connection's scope ends. This guards the facts the classification rests on when Ktor is upgraded.
 - `FakeRealtimeConnection` gets its own test on both platforms.
 - By hand, on the Android emulator and the iOS simulator: the sample's echo round trip, text and binary, the states while toggling the gate and while the network is off, and reconnecting when it returns.
 
@@ -364,7 +364,7 @@ With a logger: one `info` per state change (state name, attempt, wait, fault kin
 - [An unmapped platform error is `Unknown` and stops reconnection] → the mapping lists cover what Chirp handled plus host lookup and refusal on iOS; `retryNow()` and the gate recover. Each unmapped error seen later is one line in `platformFault()`.
 - [A server that accepts and drops at once is retried about every 2 s] → accepted in D10; jitter still spreads clients.
 - [`SUSPEND` does not bound memory, because the engine queue is unlimited] → D9; documented in the README.
-- [Engine behaviour was read and probed on Ktor 3.6.1 only] → the Android integration test fails if it changes; iOS has no such guard and is checked by hand through the sample.
+- [Engine behaviour was read on Ktor 3.6.1 and 3.6.3 and probed on Android only] → the Android integration test fails if it changes; iOS has no such guard and is checked by hand through the sample.
 - [Not verified against a real server: close codes, `Rejected` on iOS beyond the one probe, anything on a physical phone] → CHANGELOG, known limitations.
 
 ## Open Questions

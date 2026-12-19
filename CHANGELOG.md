@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.8.0 — 2026-12-20
+
+### Added
+
+- **realtime** (new module, `bksd-realtime`): `realtimeConnection(httpClient, url, gate, scope, headers, backoff, incomingCapacity, onIncomingOverflow, …)` returns a `RealtimeConnection` that is open while the app's `gate: Flow<Boolean>` is `true`. `state` is `Idle`, `Connecting(attempt)`, `Connected`, `Waiting(retryIn, cause)` or `Failed(fault)`; `incoming` carries `RealtimeFrame.Text` and `RealtimeFrame.Binary` (kotlinx-io `ByteString`); `send` returns `Outcome` with `RealtimeFault`; `retryNow()` skips a wait or leaves `Failed`. Reconnection uses `exponentialBackoff()` (2 s doubling to 30 s, up to 20% shorter at random) or any `BackoffPolicy`. Headers are asked for before every attempt. A handshake answered 401, a server close with code 1002, 1003, 1007, 1008, 1009 or 1010, and unnamed errors are not retried; everything else is. The caller's `HttpClient` is used through a derived client, is never closed, and needs no WebSockets plugin; a retry plugin on it does not repeat the handshake. Depends on `foundation` only.
+- **realtime**: `bksd-realtime-testing` ships `FakeRealtimeConnection` (`setState`, `receive`, `sent`, `sendFault`, `retryNowCalls`).
+- **Sample**: a Realtime screen in Settings, against `wss://echo.websocket.org` by default, built as state, actions and one Transform block (`RealtimeDemo`).
+- **Build**: `kotlinx-io-bytestring` 0.9.3 and `haze-blur` 2.3.0 in the version catalog.
+
+### Changed
+
+- **Build**: Gradle 9.9.3, Kotlin 2.5.0, AGP 9.6.0-rc01, Compose Multiplatform 1.13.0, Ktor 3.6.3, AppState 1.0.0-alpha05, Haze 2.3.0, AndroidX Activity 1.13.1, SavedState 1.6.0-rc01, Play Billing 9.2.1, okio 3.18.2, kotlinx-datetime 0.9.0, detekt 2.0.0-alpha.8, ktlint Gradle 15.0.1, Dokka 2.3.1, Roborazzi 1.82.0. `compileSdk` is 37.1, which Compose 1.13 and Haze 2.3 require: **apps that use bksd must compile against API 37.1 or later**.
+- **state**, **navigation**: AppState 1.0.0-alpha05 replaced `StateStore.getState(key)` / `setState(key, value)` with `store[key]` / `store[key] = value`. bksd's own functions are unchanged, but **apps that call the store directly must change those calls**.
+- **components**: `GlassSurface` blurs through Haze 2's `haze-blur`. Same API and look; the blur is marginally softer, and one screenshot baseline (`own_glass_over_content`) was recorded again.
+- **Build**: the Android ABI dumps of `components`, `navigation-ui` and `paging-ui` no longer list compiler-generated `ComposableSingletons` classes (Kotlin 2.5 leaves them out). No declared API changed.
+
+### Verified
+
+- Unit tests on the Android host and the iOS simulator: the state machine against every event, back-off and jitter bounds, gate edges, `send` in every state, buffer overflow in each mode, and that no header, frame text or URL query is logged.
+- Android host, real OkHttp engine against a local server: 401 is `Unauthorized`; 403 and 503 are `Rejected` and retried; a closed port and a socket dropped without a close frame are `NoConnection`; server closes with 1008 (`Failed`), 4001 and 1000 (`Waiting`) arrive with their reason; text and binary echo; headers arrive; a client with a retry plugin makes one request per attempt; closing the gate sends a normal close; the caller's client still answers after the connection's scope ends.
+- iOS simulator, real Darwin engine against a local server (a scratch run, not a committed test): the same results as on Android for every case above, 404 included, and a 1 s ping interval set on the caller's client produced pings on the derived client's connection.
+- The sample by hand: on the Android emulator, connect, text and binary echo, growing waits with the network off, reconnect when it returned, idle on closing the gate; on the iOS simulator, connect, text and binary echo, gate close and reopen.
+
+### Known limitations
+
+- A handshake refused with 403 or 404 is retried for as long as the gate is open, every 24 to 30 s at the cap. The app sees `Waiting(cause = Rejected)` and can close its gate.
+- No pings by default. Without them a silently dead socket is only noticed when a send fails. The README shows the two settings; `:network`'s `httpClient` has no hook for OkHttp's `pingInterval`, so on Android the realtime client is built by the app.
+- A missed ping is `Timeout` on Android and `Closed(1011)` or `NoConnection` on iOS. Both are retried.
+- Not checked: any physical phone, a real server's close codes (only the local test server's), and the network going away on the iOS simulator, which shares the Mac's network.
+- An error the module cannot name is `Unknown` and stops reconnection until `retryNow()` or a gate change.
+- Compose 1.13 deprecates the value-based `BasicTextField` that `components`' `TextField` is built on. It still works; moving to the state-based field is a later change.
+
 ## 0.7.0 — 2026-12-03
 
 ### Added

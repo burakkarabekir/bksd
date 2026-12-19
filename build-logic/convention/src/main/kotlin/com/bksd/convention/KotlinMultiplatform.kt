@@ -20,7 +20,12 @@ internal fun Project.configureKotlinMultiplatform() {
 
         extensions.configure<KotlinMultiplatformAndroidLibraryTarget> {
             namespace = pathToPackageName()
-            compileSdk = libs.versionInt("projectCompileSdkVersion")
+            compileSdk {
+                version =
+                    release(libs.versionInt("projectCompileSdkVersion")) {
+                        minorApiLevel = libs.versionInt("projectCompileSdkMinorVersion")
+                    }
+            }
             minSdk = libs.versionInt("projectMinSdkVersion")
 
             compilerOptions {

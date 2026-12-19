@@ -1,0 +1,176 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd:realtime>
+abstract fun interface com.bksd.realtime/BackoffPolicy { // com.bksd.realtime/BackoffPolicy|null[0]
+    abstract fun delayFor(kotlin/Int): kotlin.time/Duration // com.bksd.realtime/BackoffPolicy.delayFor|delayFor(kotlin.Int){}[0]
+}
+
+abstract interface com.bksd.realtime/RealtimeConnection { // com.bksd.realtime/RealtimeConnection|null[0]
+    abstract val incoming // com.bksd.realtime/RealtimeConnection.incoming|{}incoming[0]
+        abstract fun <get-incoming>(): kotlinx.coroutines.flow/Flow<com.bksd.realtime/RealtimeFrame> // com.bksd.realtime/RealtimeConnection.incoming.<get-incoming>|<get-incoming>(){}[0]
+    abstract val state // com.bksd.realtime/RealtimeConnection.state|{}state[0]
+        abstract fun <get-state>(): kotlinx.coroutines.flow/StateFlow<com.bksd.realtime/ConnectionState> // com.bksd.realtime/RealtimeConnection.state.<get-state>|<get-state>(){}[0]
+
+    abstract fun retryNow() // com.bksd.realtime/RealtimeConnection.retryNow|retryNow(){}[0]
+    abstract suspend fun send(com.bksd.realtime/RealtimeFrame): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.realtime/RealtimeFault> // com.bksd.realtime/RealtimeConnection.send|send(com.bksd.realtime.RealtimeFrame){}[0]
+}
+
+sealed interface com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState|null[0]
+    final class Connecting : com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState.Connecting|null[0]
+        constructor <init>(kotlin/Int) // com.bksd.realtime/ConnectionState.Connecting.<init>|<init>(kotlin.Int){}[0]
+
+        final val attempt // com.bksd.realtime/ConnectionState.Connecting.attempt|{}attempt[0]
+            final fun <get-attempt>(): kotlin/Int // com.bksd.realtime/ConnectionState.Connecting.attempt.<get-attempt>|<get-attempt>(){}[0]
+
+        final fun component1(): kotlin/Int // com.bksd.realtime/ConnectionState.Connecting.component1|component1(){}[0]
+        final fun copy(kotlin/Int = ...): com.bksd.realtime/ConnectionState.Connecting // com.bksd.realtime/ConnectionState.Connecting.copy|copy(kotlin.Int){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/ConnectionState.Connecting.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/ConnectionState.Connecting.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/ConnectionState.Connecting.toString|toString(){}[0]
+    }
+
+    final class Failed : com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState.Failed|null[0]
+        constructor <init>(com.bksd.realtime/RealtimeFault) // com.bksd.realtime/ConnectionState.Failed.<init>|<init>(com.bksd.realtime.RealtimeFault){}[0]
+
+        final val fault // com.bksd.realtime/ConnectionState.Failed.fault|{}fault[0]
+            final fun <get-fault>(): com.bksd.realtime/RealtimeFault // com.bksd.realtime/ConnectionState.Failed.fault.<get-fault>|<get-fault>(){}[0]
+
+        final fun component1(): com.bksd.realtime/RealtimeFault // com.bksd.realtime/ConnectionState.Failed.component1|component1(){}[0]
+        final fun copy(com.bksd.realtime/RealtimeFault = ...): com.bksd.realtime/ConnectionState.Failed // com.bksd.realtime/ConnectionState.Failed.copy|copy(com.bksd.realtime.RealtimeFault){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/ConnectionState.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/ConnectionState.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/ConnectionState.Failed.toString|toString(){}[0]
+    }
+
+    final class Waiting : com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState.Waiting|null[0]
+        constructor <init>(kotlin.time/Duration, com.bksd.realtime/RealtimeFault) // com.bksd.realtime/ConnectionState.Waiting.<init>|<init>(kotlin.time.Duration;com.bksd.realtime.RealtimeFault){}[0]
+
+        final val cause // com.bksd.realtime/ConnectionState.Waiting.cause|{}cause[0]
+            final fun <get-cause>(): com.bksd.realtime/RealtimeFault // com.bksd.realtime/ConnectionState.Waiting.cause.<get-cause>|<get-cause>(){}[0]
+        final val retryIn // com.bksd.realtime/ConnectionState.Waiting.retryIn|{}retryIn[0]
+            final fun <get-retryIn>(): kotlin.time/Duration // com.bksd.realtime/ConnectionState.Waiting.retryIn.<get-retryIn>|<get-retryIn>(){}[0]
+
+        final fun component1(): kotlin.time/Duration // com.bksd.realtime/ConnectionState.Waiting.component1|component1(){}[0]
+        final fun component2(): com.bksd.realtime/RealtimeFault // com.bksd.realtime/ConnectionState.Waiting.component2|component2(){}[0]
+        final fun copy(kotlin.time/Duration = ..., com.bksd.realtime/RealtimeFault = ...): com.bksd.realtime/ConnectionState.Waiting // com.bksd.realtime/ConnectionState.Waiting.copy|copy(kotlin.time.Duration;com.bksd.realtime.RealtimeFault){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/ConnectionState.Waiting.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/ConnectionState.Waiting.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/ConnectionState.Waiting.toString|toString(){}[0]
+    }
+
+    final object Connected : com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState.Connected|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/ConnectionState.Connected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/ConnectionState.Connected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/ConnectionState.Connected.toString|toString(){}[0]
+    }
+
+    final object Idle : com.bksd.realtime/ConnectionState { // com.bksd.realtime/ConnectionState.Idle|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/ConnectionState.Idle.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/ConnectionState.Idle.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/ConnectionState.Idle.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.bksd.realtime/RealtimeFault : com.bksd.foundation/Fault { // com.bksd.realtime/RealtimeFault|null[0]
+    final class Closed : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.Closed|null[0]
+        constructor <init>(kotlin/Short, kotlin/String?) // com.bksd.realtime/RealtimeFault.Closed.<init>|<init>(kotlin.Short;kotlin.String?){}[0]
+
+        final val code // com.bksd.realtime/RealtimeFault.Closed.code|{}code[0]
+            final fun <get-code>(): kotlin/Short // com.bksd.realtime/RealtimeFault.Closed.code.<get-code>|<get-code>(){}[0]
+        final val reason // com.bksd.realtime/RealtimeFault.Closed.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String? // com.bksd.realtime/RealtimeFault.Closed.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/Short // com.bksd.realtime/RealtimeFault.Closed.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.bksd.realtime/RealtimeFault.Closed.component2|component2(){}[0]
+        final fun copy(kotlin/Short = ..., kotlin/String? = ...): com.bksd.realtime/RealtimeFault.Closed // com.bksd.realtime/RealtimeFault.Closed.copy|copy(kotlin.Short;kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.Closed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.Closed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.Closed.toString|toString(){}[0]
+    }
+
+    final class Unknown : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.Unknown|null[0]
+        constructor <init>(kotlin/String?) // com.bksd.realtime/RealtimeFault.Unknown.<init>|<init>(kotlin.String?){}[0]
+
+        final val message // com.bksd.realtime/RealtimeFault.Unknown.message|{}message[0]
+            final fun <get-message>(): kotlin/String? // com.bksd.realtime/RealtimeFault.Unknown.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String? // com.bksd.realtime/RealtimeFault.Unknown.component1|component1(){}[0]
+        final fun copy(kotlin/String? = ...): com.bksd.realtime/RealtimeFault.Unknown // com.bksd.realtime/RealtimeFault.Unknown.copy|copy(kotlin.String?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.Unknown.toString|toString(){}[0]
+    }
+
+    final object NoConnection : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.NoConnection|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.NoConnection.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.NoConnection.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.NoConnection.toString|toString(){}[0]
+    }
+
+    final object NotConnected : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.NotConnected|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.NotConnected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.NotConnected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.NotConnected.toString|toString(){}[0]
+    }
+
+    final object Rejected : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.Rejected|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.Rejected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.Rejected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.Rejected.toString|toString(){}[0]
+    }
+
+    final object SendFailed : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.SendFailed|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.SendFailed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.SendFailed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.SendFailed.toString|toString(){}[0]
+    }
+
+    final object Timeout : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.Timeout|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.Timeout.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.Timeout.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.Timeout.toString|toString(){}[0]
+    }
+
+    final object Unauthorized : com.bksd.realtime/RealtimeFault { // com.bksd.realtime/RealtimeFault.Unauthorized|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFault.Unauthorized.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFault.Unauthorized.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFault.Unauthorized.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.bksd.realtime/RealtimeFrame { // com.bksd.realtime/RealtimeFrame|null[0]
+    final class Binary : com.bksd.realtime/RealtimeFrame { // com.bksd.realtime/RealtimeFrame.Binary|null[0]
+        constructor <init>(kotlinx.io.bytestring/ByteString) // com.bksd.realtime/RealtimeFrame.Binary.<init>|<init>(kotlinx.io.bytestring.ByteString){}[0]
+
+        final val bytes // com.bksd.realtime/RealtimeFrame.Binary.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlinx.io.bytestring/ByteString // com.bksd.realtime/RealtimeFrame.Binary.bytes.<get-bytes>|<get-bytes>(){}[0]
+
+        final fun component1(): kotlinx.io.bytestring/ByteString // com.bksd.realtime/RealtimeFrame.Binary.component1|component1(){}[0]
+        final fun copy(kotlinx.io.bytestring/ByteString = ...): com.bksd.realtime/RealtimeFrame.Binary // com.bksd.realtime/RealtimeFrame.Binary.copy|copy(kotlinx.io.bytestring.ByteString){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFrame.Binary.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFrame.Binary.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFrame.Binary.toString|toString(){}[0]
+    }
+
+    final class Text : com.bksd.realtime/RealtimeFrame { // com.bksd.realtime/RealtimeFrame.Text|null[0]
+        constructor <init>(kotlin/String) // com.bksd.realtime/RealtimeFrame.Text.<init>|<init>(kotlin.String){}[0]
+
+        final val text // com.bksd.realtime/RealtimeFrame.Text.text|{}text[0]
+            final fun <get-text>(): kotlin/String // com.bksd.realtime/RealtimeFrame.Text.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): kotlin/String // com.bksd.realtime/RealtimeFrame.Text.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.bksd.realtime/RealtimeFrame.Text // com.bksd.realtime/RealtimeFrame.Text.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.bksd.realtime/RealtimeFrame.Text.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.bksd.realtime/RealtimeFrame.Text.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.bksd.realtime/RealtimeFrame.Text.toString|toString(){}[0]
+    }
+}
+
+final fun com.bksd.realtime/exponentialBackoff(kotlin.time/Duration = ..., kotlin/Double = ..., kotlin.time/Duration = ..., kotlin/Double = ...): com.bksd.realtime/BackoffPolicy // com.bksd.realtime/exponentialBackoff|exponentialBackoff(kotlin.time.Duration;kotlin.Double;kotlin.time.Duration;kotlin.Double){}[0]
+final fun com.bksd.realtime/realtimeConnection(io.ktor.client/HttpClient, kotlin/String, kotlinx.coroutines.flow/Flow<kotlin/Boolean>, kotlinx.coroutines/CoroutineScope, kotlin.coroutines/SuspendFunction0<kotlin.collections/Map<kotlin/String, kotlin/String>> = ..., com.bksd.realtime/BackoffPolicy = ..., kotlin/Int = ..., kotlinx.coroutines.channels/BufferOverflow = ..., com.bksd.foundation.coroutines/DispatcherProvider = ..., com.bksd.foundation.logging/Logger? = ...): com.bksd.realtime/RealtimeConnection // com.bksd.realtime/realtimeConnection|realtimeConnection(io.ktor.client.HttpClient;kotlin.String;kotlinx.coroutines.flow.Flow<kotlin.Boolean>;kotlinx.coroutines.CoroutineScope;kotlin.coroutines.SuspendFunction0<kotlin.collections.Map<kotlin.String,kotlin.String>>;com.bksd.realtime.BackoffPolicy;kotlin.Int;kotlinx.coroutines.channels.BufferOverflow;com.bksd.foundation.coroutines.DispatcherProvider;com.bksd.foundation.logging.Logger?){}[0]
+final suspend fun (com.bksd.realtime/RealtimeConnection).com.bksd.realtime/send(kotlin/String): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.realtime/RealtimeFault> // com.bksd.realtime/send|send@com.bksd.realtime.RealtimeConnection(kotlin.String){}[0]

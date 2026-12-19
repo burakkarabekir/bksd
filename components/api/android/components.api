@@ -41,44 +41,6 @@ public final class com/bksd/components/CardKt {
 	public static final fun Card (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class com/bksd/components/ComposableSingletons$CardKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$CardKt;
-	public fun <init> ()V
-	public final fun getLambda$-219106742$com_bksd_components ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class com/bksd/components/ComposableSingletons$GlassSurfaceKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$GlassSurfaceKt;
-	public fun <init> ()V
-	public final fun getLambda$1482085989$com_bksd_components ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1998064431$com_bksd_components ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class com/bksd/components/ComposableSingletons$PullToRefreshBoxKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$PullToRefreshBoxKt;
-	public fun <init> ()V
-	public final fun getLambda$1879045489$com_bksd_components ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class com/bksd/components/ComposableSingletons$ScreenKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$ScreenKt;
-	public fun <init> ()V
-	public final fun getLambda$-1785295095$com_bksd_components ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-327451761$com_bksd_components ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class com/bksd/components/ComposableSingletons$SheetSurfaceKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$SheetSurfaceKt;
-	public fun <init> ()V
-	public final fun getLambda$-1053509011$com_bksd_components ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class com/bksd/components/ComposableSingletons$TopBarKt {
-	public static final field INSTANCE Lcom/bksd/components/ComposableSingletons$TopBarKt;
-	public fun <init> ()V
-	public final fun getLambda$653159786$com_bksd_components ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class com/bksd/components/ConsentPage {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V

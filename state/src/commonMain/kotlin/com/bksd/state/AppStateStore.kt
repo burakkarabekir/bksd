@@ -20,9 +20,9 @@ public fun appStateStore(
 ): StateStore {
     ApplyNotifications.ensureStarted(dispatcherProvider.default)
     val store = StateStore()
-    sharedKeys.forEach { key -> store.getState(key.storeKey) }
+    sharedKeys.forEach { key -> store[key.storeKey] }
     val restoration = CompletableDeferred<Unit>()
-    store.setState(RestorationKey, restoration)
+    store[RestorationKey] = restoration
     scope.launch(dispatcherProvider.io) {
         store.syncWith(dataStore, restoration)
     }

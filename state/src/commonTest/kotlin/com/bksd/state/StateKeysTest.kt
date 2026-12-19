@@ -14,19 +14,19 @@ class StateKeysTest {
     fun `fresh store reads every default`() {
         val store = StateStore()
 
-        assertThat(store.getState(SessionKey).value).isEqualTo(Session.LoggedOut)
-        assertThat(store.getState(ThemeModeKey).value).isEqualTo(ThemeMode.Auto)
-        assertThat(store.getState(LocaleKey).value).isEmpty()
-        assertThat(store.getState(OnboardingCompletedKey).value).isFalse()
-        assertThat(store.getState(PendingDeepLinkKey).value).isEmpty()
+        assertThat(store[SessionKey].value).isEqualTo(Session.LoggedOut)
+        assertThat(store[ThemeModeKey].value).isEqualTo(ThemeMode.Auto)
+        assertThat(store[LocaleKey].value).isEmpty()
+        assertThat(store[OnboardingCompletedKey].value).isFalse()
+        assertThat(store[PendingDeepLinkKey].value).isEmpty()
     }
 
     @Test
     fun `a write updates an existing observer`() {
         val store = StateStore()
-        val observed = store.getState(ThemeModeKey)
+        val observed = store[ThemeModeKey]
 
-        store.setState(ThemeModeKey, ThemeMode.Dark)
+        store[ThemeModeKey] = ThemeMode.Dark
 
         assertThat(observed.value).isEqualTo(ThemeMode.Dark)
     }

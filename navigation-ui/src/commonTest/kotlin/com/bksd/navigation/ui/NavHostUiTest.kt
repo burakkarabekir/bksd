@@ -68,8 +68,8 @@ class NavHostUiTest {
         }
     private val store =
         StateStore().apply {
-            setState(OnboardingCompletedKey, true)
-            setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+            this[OnboardingCompletedKey] = true
+            this[SessionKey] = Session.LoggedIn(userId = "user-1")
         }
 
     private fun ComposeUiTest.host(): Navigator {
@@ -157,11 +157,11 @@ class NavHostUiTest {
     fun `logging out shows the auth root`() =
         runComposeUiTest {
             host()
-            store.setState(SessionKey, Session.LoggedOut)
+            store[SessionKey] = Session.LoggedOut
             awaitText("login screen")
-            store.setState(SessionKey, Session.LoggedIn(userId = "user-2"))
+            store[SessionKey] = Session.LoggedIn(userId = "user-2")
             awaitText("home screen")
-            store.setState(SessionKey, Session.LoggedOut)
+            store[SessionKey] = Session.LoggedOut
             awaitText("login screen")
         }
 
@@ -169,15 +169,15 @@ class NavHostUiTest {
     fun `logging out from a dialog route shows the auth root`() =
         runComposeUiTest {
             val navigator = host()
-            store.setState(SessionKey, Session.LoggedOut)
+            store[SessionKey] = Session.LoggedOut
             awaitText("login screen")
-            store.setState(SessionKey, Session.LoggedIn(userId = "user-2"))
+            store[SessionKey] = Session.LoggedIn(userId = "user-2")
             awaitText("home screen")
             navigator.selectTab(settingsTab)
             awaitText("settings screen")
             navigator.navigate(Confirm)
             awaitText("confirm dialog")
-            store.setState(SessionKey, Session.LoggedOut)
+            store[SessionKey] = Session.LoggedOut
             awaitText("login screen")
         }
 }

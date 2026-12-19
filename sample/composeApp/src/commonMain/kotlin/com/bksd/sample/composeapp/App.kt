@@ -21,7 +21,7 @@ fun App(dependencies: SampleDependencies) {
         dependencies.stateStore.awaitRestored()
         restored = true
     }
-    val themeMode by dependencies.stateStore.getState(ThemeModeKey)
+    val themeMode by dependencies.stateStore[ThemeModeKey]
     ProvideTheme(
         theme = sampleThemeA,
         useDark = useDark(themeMode, isSystemInDarkTheme()),

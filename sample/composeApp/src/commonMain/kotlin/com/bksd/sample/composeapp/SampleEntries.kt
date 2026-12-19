@@ -15,10 +15,10 @@ internal fun EntryProviderScope<Route>.sampleEntries(
 ) {
     val stateStore = dependencies.stateStore
     entry<OnboardingRoute> {
-        OnboardingRoot(onDone = { stateStore.setState(OnboardingCompletedKey, true) })
+        OnboardingRoot(onDone = { stateStore[OnboardingCompletedKey] = true })
     }
     entry<LoginRoute> {
-        LoginRoot(onLogIn = { name -> stateStore.setState(SessionKey, Session.LoggedIn(userId = name)) })
+        LoginRoot(onLogIn = { name -> stateStore[SessionKey] = Session.LoggedIn(userId = name) })
     }
     entry<ProductsRoute> {
         ProductsRoot(dependencies = dependencies, onOpenProduct = { id -> navigator.navigate(ProductDetailRoute(id)) })
@@ -34,14 +34,16 @@ internal fun EntryProviderScope<Route>.sampleEntries(
             onLogOut = { navigator.navigate(LogoutRoute) },
             onOpenPremium = { navigator.navigate(PremiumRoute) },
             onOpenDiagnostics = { navigator.navigate(DiagnosticsRoute) },
+            onOpenRealtime = { navigator.navigate(RealtimeRoute) },
         )
     }
     entry<PremiumRoute> { PremiumRoot(dependencies = dependencies, onBack = { navigator.back() }) }
     entry<DiagnosticsRoute> { DiagnosticsRoot(dependencies = dependencies, onBack = { navigator.back() }) }
+    entry<RealtimeRoute> { RealtimeRoot(dependencies = dependencies, onBack = { navigator.back() }) }
     entry<CatalogRoute> { CatalogRoot(onBack = { navigator.back() }) }
     entry<LogoutRoute>(metadata = DialogSceneStrategy.dialog()) {
         LogoutDialog(
-            onConfirm = { stateStore.setState(SessionKey, Session.LoggedOut) },
+            onConfirm = { stateStore[SessionKey] = Session.LoggedOut },
             onDismiss = { navigator.back() },
         )
     }

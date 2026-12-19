@@ -19,7 +19,12 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             extensions.configure<ApplicationExtension> {
                 val applicationId = libs.versionString("projectApplicationId")
                 namespace = applicationId
-                compileSdk = libs.versionInt("projectCompileSdkVersion")
+                compileSdk {
+                    version =
+                        release(libs.versionInt("projectCompileSdkVersion")) {
+                            minorApiLevel = libs.versionInt("projectCompileSdkMinorVersion")
+                        }
+                }
 
                 defaultConfig {
                     this.applicationId = applicationId

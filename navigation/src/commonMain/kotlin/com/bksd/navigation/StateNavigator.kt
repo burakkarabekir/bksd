@@ -31,8 +31,8 @@ internal class StateNavigator(
     override val root: AppRoot
         get() =
             appRoot(
-                onboardingCompleted = stateStore.getState(OnboardingCompletedKey).value,
-                session = stateStore.getState(SessionKey).value,
+                onboardingCompleted = stateStore[OnboardingCompletedKey].value,
+                session = stateStore[SessionKey].value,
             )
 
     override val backStack: List<Route> get() = visibleStack()
@@ -44,7 +44,7 @@ internal class StateNavigator(
     override fun navigate(route: Route): Boolean {
         val stack = visibleStack()
         val refused =
-            (route.requiresAuth && stateStore.getState(SessionKey).value is Session.LoggedOut) ||
+            (route.requiresAuth && stateStore[SessionKey].value is Session.LoggedOut) ||
                 stack.lastOrNull() == route ||
                 lastAcceptedPush?.let { it.elapsedNow() < DOUBLE_TAP_WINDOW } == true
         if (refused) return false
@@ -97,7 +97,7 @@ internal class StateNavigator(
         if (root == AppRoot.Main) {
             show(target)
         } else {
-            stateStore.setState(PendingDeepLinkKey, uri)
+            stateStore[PendingDeepLinkKey] = uri
         }
         return true
     }
@@ -111,9 +111,9 @@ internal class StateNavigator(
     }
 
     private fun replayPendingDeepLink() {
-        val pending = stateStore.getState(PendingDeepLinkKey).value
+        val pending = stateStore[PendingDeepLinkKey].value
         if (pending.isEmpty()) return
-        stateStore.setState(PendingDeepLinkKey, "")
+        stateStore[PendingDeepLinkKey] = ""
         registry.match(pending)?.let(::show)
     }
 

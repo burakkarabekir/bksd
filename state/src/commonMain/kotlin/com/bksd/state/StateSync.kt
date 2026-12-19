@@ -47,8 +47,8 @@ private fun <T> StateStore.restore(
     persisted: Map<String, String>,
 ): String {
     val stored = persisted[key.persisted.name]
-    if (stored != null && getState(key.storeKey).value == key.storeKey.defaultValue) {
-        key.decode(stored)?.let { setState(key.storeKey, it) }
+    if (stored != null && this[key.storeKey].value == key.storeKey.defaultValue) {
+        key.decode(stored)?.let { this[key.storeKey] = it }
     }
     return stored ?: key.encode(key.storeKey.defaultValue)
 }
@@ -59,7 +59,7 @@ private suspend fun <T> StateStore.writeChanges(
     dataStore: DataStore<PersistedState>,
 ) {
     var lastWritten = initiallyWritten
-    val state = getState(key.storeKey)
+    val state = this[key.storeKey]
     snapshotFlow { state.value }.collect { value ->
         val json = key.encode(value)
         if (json != lastWritten) {

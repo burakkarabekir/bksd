@@ -1,0 +1,171 @@
+public abstract interface class com/bksd/realtime/BackoffPolicy {
+	public abstract fun delayFor-5sfh64U (I)J
+}
+
+public final class com/bksd/realtime/BackoffPolicyKt {
+	public static final fun exponentialBackoff-t_idYME (JDJD)Lcom/bksd/realtime/BackoffPolicy;
+	public static synthetic fun exponentialBackoff-t_idYME$default (JDJDILjava/lang/Object;)Lcom/bksd/realtime/BackoffPolicy;
+}
+
+public abstract interface class com/bksd/realtime/ConnectionState {
+}
+
+public final class com/bksd/realtime/ConnectionState$Connected : com/bksd/realtime/ConnectionState {
+	public static final field INSTANCE Lcom/bksd/realtime/ConnectionState$Connected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/ConnectionState$Connecting : com/bksd/realtime/ConnectionState {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/bksd/realtime/ConnectionState$Connecting;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/ConnectionState$Connecting;IILjava/lang/Object;)Lcom/bksd/realtime/ConnectionState$Connecting;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttempt ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/ConnectionState$Failed : com/bksd/realtime/ConnectionState {
+	public fun <init> (Lcom/bksd/realtime/RealtimeFault;)V
+	public final fun component1 ()Lcom/bksd/realtime/RealtimeFault;
+	public final fun copy (Lcom/bksd/realtime/RealtimeFault;)Lcom/bksd/realtime/ConnectionState$Failed;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/ConnectionState$Failed;Lcom/bksd/realtime/RealtimeFault;ILjava/lang/Object;)Lcom/bksd/realtime/ConnectionState$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFault ()Lcom/bksd/realtime/RealtimeFault;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/ConnectionState$Idle : com/bksd/realtime/ConnectionState {
+	public static final field INSTANCE Lcom/bksd/realtime/ConnectionState$Idle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/ConnectionState$Waiting : com/bksd/realtime/ConnectionState {
+	public synthetic fun <init> (JLcom/bksd/realtime/RealtimeFault;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-UwyO8pc ()J
+	public final fun component2 ()Lcom/bksd/realtime/RealtimeFault;
+	public final fun copy-VtjQ1oo (JLcom/bksd/realtime/RealtimeFault;)Lcom/bksd/realtime/ConnectionState$Waiting;
+	public static synthetic fun copy-VtjQ1oo$default (Lcom/bksd/realtime/ConnectionState$Waiting;JLcom/bksd/realtime/RealtimeFault;ILjava/lang/Object;)Lcom/bksd/realtime/ConnectionState$Waiting;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Lcom/bksd/realtime/RealtimeFault;
+	public final fun getRetryIn-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/bksd/realtime/RealtimeConnection {
+	public abstract fun getIncoming ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun retryNow ()V
+	public abstract fun send (Lcom/bksd/realtime/RealtimeFrame;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/bksd/realtime/RealtimeConnectionFactoryKt {
+	public static final fun realtimeConnection (Lio/ktor/client/HttpClient;Ljava/lang/String;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;Lcom/bksd/realtime/BackoffPolicy;ILkotlinx/coroutines/channels/BufferOverflow;Lcom/bksd/foundation/coroutines/DispatcherProvider;Lcom/bksd/foundation/logging/Logger;)Lcom/bksd/realtime/RealtimeConnection;
+	public static synthetic fun realtimeConnection$default (Lio/ktor/client/HttpClient;Ljava/lang/String;Lkotlinx/coroutines/flow/Flow;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;Lcom/bksd/realtime/BackoffPolicy;ILkotlinx/coroutines/channels/BufferOverflow;Lcom/bksd/foundation/coroutines/DispatcherProvider;Lcom/bksd/foundation/logging/Logger;ILjava/lang/Object;)Lcom/bksd/realtime/RealtimeConnection;
+}
+
+public final class com/bksd/realtime/RealtimeConnectionKt {
+	public static final fun send (Lcom/bksd/realtime/RealtimeConnection;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/bksd/realtime/RealtimeFault : com/bksd/foundation/Fault {
+}
+
+public final class com/bksd/realtime/RealtimeFault$Closed : com/bksd/realtime/RealtimeFault {
+	public fun <init> (SLjava/lang/String;)V
+	public final fun component1 ()S
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (SLjava/lang/String;)Lcom/bksd/realtime/RealtimeFault$Closed;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/RealtimeFault$Closed;SLjava/lang/String;ILjava/lang/Object;)Lcom/bksd/realtime/RealtimeFault$Closed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()S
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$NoConnection : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$NoConnection;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$NotConnected : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$NotConnected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$Rejected : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$SendFailed : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$SendFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$Timeout : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$Timeout;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$Unauthorized : com/bksd/realtime/RealtimeFault {
+	public static final field INSTANCE Lcom/bksd/realtime/RealtimeFault$Unauthorized;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFault$Unknown : com/bksd/realtime/RealtimeFault {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/realtime/RealtimeFault$Unknown;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/RealtimeFault$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/realtime/RealtimeFault$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/bksd/realtime/RealtimeFrame {
+}
+
+public final class com/bksd/realtime/RealtimeFrame$Binary : com/bksd/realtime/RealtimeFrame {
+	public fun <init> (Lkotlinx/io/bytestring/ByteString;)V
+	public final fun component1 ()Lkotlinx/io/bytestring/ByteString;
+	public final fun copy (Lkotlinx/io/bytestring/ByteString;)Lcom/bksd/realtime/RealtimeFrame$Binary;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/RealtimeFrame$Binary;Lkotlinx/io/bytestring/ByteString;ILjava/lang/Object;)Lcom/bksd/realtime/RealtimeFrame$Binary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()Lkotlinx/io/bytestring/ByteString;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/bksd/realtime/RealtimeFrame$Text : com/bksd/realtime/RealtimeFrame {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/bksd/realtime/RealtimeFrame$Text;
+	public static synthetic fun copy$default (Lcom/bksd/realtime/RealtimeFrame$Text;Ljava/lang/String;ILjava/lang/Object;)Lcom/bksd/realtime/RealtimeFrame$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

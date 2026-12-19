@@ -43,8 +43,8 @@ class SharedElementUiTest {
         }
     private val store =
         StateStore().apply {
-            setState(OnboardingCompletedKey, true)
-            setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+            this[OnboardingCompletedKey] = true
+            this[SessionKey] = Session.LoggedIn(userId = "user-1")
         }
 
     private fun ComposeUiTest.host(reduceMotion: Boolean): Navigator {

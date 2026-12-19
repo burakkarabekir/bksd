@@ -8,5 +8,5 @@ import androidx.appstate.statestore.StateStore
  * screens. Returns at once for a store not created by [appStateStore], which nothing restores.
  */
 public suspend fun StateStore.awaitRestored() {
-    getState(RestorationKey).value?.await()
+    this[RestorationKey].value?.await()
 }

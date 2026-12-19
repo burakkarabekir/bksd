@@ -12,6 +12,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.components)
             implementation(projects.network)
+            implementation(projects.realtime)
             implementation(projects.pagingUi)
             implementation(projects.store.db)
             implementation(projects.store.secure)

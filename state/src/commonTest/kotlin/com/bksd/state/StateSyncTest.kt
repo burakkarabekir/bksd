@@ -49,8 +49,8 @@ class StateSyncTest {
             store.awaitRestored()
             delay(300.milliseconds)
 
-            assertThat(store.getState(ThemeModeKey).value).isEqualTo(ThemeMode.Dark)
-            assertThat(store.getState(OnboardingCompletedKey).value).isEqualTo(true)
+            assertThat(store[ThemeModeKey].value).isEqualTo(ThemeMode.Dark)
+            assertThat(store[OnboardingCompletedKey].value).isEqualTo(true)
             assertThat(fileText()).isEqualTo(original)
             scope.cancel()
         }
@@ -62,11 +62,11 @@ class StateSyncTest {
             val fileStore = dataStore(path, PersistedStateSerializer)
             val scope = CoroutineScope(SupervisorJob())
             val store = appStateStore(fileStore, scope)
-            store.setState(ThemeModeKey, ThemeMode.Light)
+            store[ThemeModeKey] = ThemeMode.Light
 
             store.awaitRestored()
 
-            assertThat(store.getState(ThemeModeKey).value).isEqualTo(ThemeMode.Light)
+            assertThat(store[ThemeModeKey].value).isEqualTo(ThemeMode.Light)
             awaitTrue { fileText().contains("Light") }
             scope.cancel()
         }
@@ -81,8 +81,8 @@ class StateSyncTest {
 
             store.awaitRestored()
 
-            assertThat(store.getState(OnboardingCompletedKey).value).isEqualTo(true)
-            assertThat(store.getState(ThemeModeKey).value).isEqualTo(ThemeMode.Auto)
+            assertThat(store[OnboardingCompletedKey].value).isEqualTo(true)
+            assertThat(store[ThemeModeKey].value).isEqualTo(ThemeMode.Auto)
             scope.cancel()
         }
 }

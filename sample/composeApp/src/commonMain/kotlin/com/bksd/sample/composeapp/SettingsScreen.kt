@@ -39,6 +39,7 @@ internal fun SettingsScreen(
     premiumActive: Boolean,
     onOpenPremium: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onOpenRealtime: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenAbout: () -> Unit,
     onLogOut: () -> Unit,
@@ -96,6 +97,11 @@ internal fun SettingsScreen(
                 supportingText = "Push and secure storage checks",
                 onClick = onOpenDiagnostics,
             )
+            SettingsRow(
+                title = "Realtime",
+                supportingText = "A WebSocket that reconnects",
+                onClick = onOpenRealtime,
+            )
             SettingsRow(title = "Component catalog", supportingText = "Every bksd component", onClick = onOpenCatalog)
             SettingsRow(title = "About", onClick = onOpenAbout)
             SettingsRow(title = "Log out", onClick = onLogOut)
@@ -119,6 +125,7 @@ private fun SettingsScreenPreview() {
         premiumActive = false,
         onOpenPremium = {},
         onOpenDiagnostics = {},
+        onOpenRealtime = {},
         onOpenCatalog = {},
         onOpenAbout = {},
         onLogOut = {},

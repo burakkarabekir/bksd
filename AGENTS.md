@@ -72,6 +72,8 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 
 **0.7.0 is complete** (change `notification-actions`, `version=0.7.0`; decided by Claude overnight on 2026-12-03 under Burak's "do it yourself" instruction, so its decisions are his to review): `LocalNotification.actions` (`NotificationAction(id, title)`) and `onNotificationAction(handler)`; taps run the handler in the background and dismiss the notification. Android uses a second non-exported receiver and carries actions through the alarm intent; iOS uses categories and the existing delegate. Binary-breaking for `LocalNotification`. Known gap: Android alarms do not survive a reboot. Also in 0.7.0: `unique-testing-project-identity` (each `testing` project has its own Gradle group).
 
+**0.8.0 is complete** (change `add-realtime`, `version=0.8.0`; tagging and pushing are Burak's call): new `:realtime` (`bksd-realtime`, depends on `foundation` only) with `realtimeConnection(httpClient, url, gate, scope, …)`: a WebSocket that is open while the app's `gate: Flow<Boolean>` is true, reconnects with jittered exponential back-off (`exponentialBackoff()` / `BackoffPolicy`), reports `ConnectionState` (`Idle`, `Connecting`, `Connected`, `Waiting`, `Failed`), carries text and binary `RealtimeFrame`s, and returns `Outcome` with `RealtimeFault` from `send`. One coroutine owns the state and runs a pure `step(machine, event, backoff)`; Ktor sits behind an internal transport seam on a client derived from the caller's, closed when the scope ends. Only a 401 handshake, six client-fault close codes and unnamed errors stop reconnection (Burak's D7/D12: 403 and 404 are retried). `:realtime:testing` ships `FakeRealtimeConnection`. `iosMain` depends on `ktor-client-darwin` to read the `NSError` behind a failure (approved). Verified on both engines against a local server and in the sample on the emulator and simulator; not on physical phones. The same release carries a catalog bump that was in the working tree on 2026-12-20 and that Burak asked to keep and fix for (Kotlin 2.5.0, AGP 9.6.0-rc01, Compose Multiplatform 1.13.0, Ktor 3.6.3, AppState 1.0.0-alpha05, Haze 2.3.0 and others): `compileSdk` is now 37.1 (`projectCompileSdkMinorVersion`), `:state` / `:navigation` / the sample use AppState's `store[key]` operators, and `GlassSurface` uses `haze-blur` (new catalog entry, approved). Open follow-up: Compose 1.13 deprecates the value-based `BasicTextField` under `components`' `TextField`.
+
 ---
 
 ## Tech stack
@@ -79,20 +81,21 @@ M0 is done (Gradle 9.6.0, AGP 9.5.3): `build-logic` with the convention plugins 
 | Area | Choice |
 |---|---|
 | Targets | Android (minSdk 26) and iOS (`iosArm64`, `iosSimulatorArm64`). No desktop, no web, no `iosX64`. |
-| Build | Kotlin 2.4, Gradle 9, AGP 9 (`com.android.kotlin.multiplatform.library` for KMP modules), version catalog, convention plugins in `build-logic/` |
+| Build | Kotlin 2.5, Gradle 9, AGP 9 (`com.android.kotlin.multiplatform.library` for KMP modules), version catalog, convention plugins in `build-logic/` |
 | UI | Compose Multiplatform. Material 3 is opt-in per module and never used by `design-tokens`. |
 | App state | AndroidX AppState: StateStore for shared state, Transform for screen state. Alpha, used on purpose. |
 | Navigation | Navigation 3 (`NavKey`, `NavBackStack`, `NavDisplay`), wrapped by the `navigation` modules |
 | Networking | Ktor client (OkHttp on Android, Darwin on iOS), kotlinx.serialization |
+| Realtime | Ktor client WebSockets from `ktor-client-core`; binary frames carry kotlinx-io `ByteString` (`kotlinx-io-bytestring`, `api` of `:realtime`) |
 | Local storage | DataStore for preferences, Android Keystore and iOS Keychain for secrets, Room 3 for databases |
-| Blur | Haze 1.x, wrapped by `:components`' glass surface; never exposed |
-| Screenshot tests | Roborazzi 1.80.x on the iOS simulator (`roborazzi-compose-ios`), test-only, through the `screenshot` convention |
+| Blur | Haze 2.x (`haze` and `haze-blur`), wrapped by `:components`' glass surface; never exposed |
+| Screenshot tests | Roborazzi 1.82.x on the iOS simulator (`roborazzi-compose-ios`), test-only, through the `screenshot` convention |
 | Paging | AndroidX Paging (multiplatform `paging-common`, `paging-compose` in `paging-ui`) |
 | DI | No DI framework in 0.1 (decided in add-navigation D10): SDK modules expose constructors and factory functions and no DI types; the sample passes its few app-lifetime objects explicitly. Metro is the candidate once the sample's graph outgrows that. |
 | Tests | `kotlin.test`, AssertK, Turbine, kotlinx-coroutines-test, Ktor `MockEngine`, Compose `ui-test` |
 | Lint / format | ktlint and detekt through convention plugins. Gates, but not part of `check`. |
 | API docs | Dokka 2.3.x through the publish convention; `dokkaGenerate` on the root, local only |
-| Dates | kotlinx-datetime 0.8.x is in the catalog for apps that take their catalog from bksd (the water app). No SDK module uses it. |
+| Dates | kotlinx-datetime 0.9.x is in the catalog for apps that take their catalog from bksd (the water app). No SDK module uses it. |
 | Foldables | androidx.window 1.5.x is in the catalog for apps that take their catalog from bksd (the water app). No SDK module uses it. |
 | Coverage | Kover, on demand |
 | API stability | Explicit API mode and committed ABI dumps |
@@ -128,6 +131,8 @@ build-logic/              convention plugins
 :store:db                 Room 3 setup helpers
 :state                    StateStore keys, DataStore persistence, Transform helpers
 :network                  Ktor client factory, auth-token provider, retry, error mapping
+:realtime                 gated WebSocket connection with reconnection and state
+:realtime:testing         published FakeRealtimeConnection (bksd-realtime-testing)
 :paging                   paging source factories
 :paging-ui                PagedColumn, load-state rows and list helpers
 :design-tokens            color roles, type scale, spacing, shape, motion, theme
@@ -152,10 +157,11 @@ Dependency rules:
 
 - `foundation` depends on no other bksd module. Every other module may depend on it.
 - `state` depends on `store:prefs`. `navigation` depends on `state`. `components` depends on `design-tokens`. `paging-ui` depends on `paging` and `components`. `navigation-ui` depends on `navigation`, `design-tokens` and `components` (floating-tab-bar D1).
+- `realtime` depends on `foundation` only. It takes the caller's `HttpClient` and does not depend on `network`.
 - No other dependency between SDK modules without asking.
 - Nothing depends on `sample`. `sample` may depend on everything.
 - Every `-testing` artifact is a nested project named `testing`. The `kmp.library` convention gives each one the Gradle group `com.bksd.<parent path>` so a build that includes bksd can tell them apart; the `publish` convention pins published groups to `com.bksd`. Keep both when adding a fake.
-- `network`, `store:*` and `paging` expose `suspend` functions and `Flow`, and do not apply the Compose compiler.
+- `network`, `realtime`, `store:*` and `paging` expose `suspend` functions and `Flow`, and do not apply the Compose compiler.
 
 Don't create a new module without asking.
 
@@ -250,7 +256,7 @@ The ABI reference dumps live in each module's `api/` directory (`<name>.klib.api
 
 - Every change after M0 goes through OpenSpec with the `careful-planning` schema: decisions → proposal → specs → design → tasks.
 - `decisions.md` is written only by the `careful-planning` skill, after the user confirms the interview summary.
-- One capability per SDK module: `build-logic`, `foundation`, `store`, `state`, `network`, `paging`, `paging-ui`, `design-tokens`, `components`, `navigation`.
+- One capability per SDK module: `build-logic`, `foundation`, `store`, `state`, `network`, `paging`, `paging-ui`, `design-tokens`, `components`, `navigation`, `realtime`.
 - Archiving the change is part of done.
 
 ---

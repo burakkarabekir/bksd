@@ -22,6 +22,8 @@ dependencies {
         api(projects.pagingUi)
         api(projects.permissions)
         api(projects.permissions.testing)
+        api(projects.realtime)
+        api(projects.realtime.testing)
         api(projects.state)
         api(projects.store.db)
         api(projects.store.prefs)

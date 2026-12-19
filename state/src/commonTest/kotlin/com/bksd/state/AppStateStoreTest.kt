@@ -53,15 +53,15 @@ class AppStateStoreTest {
             val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
-            first.store.setState(ThemeModeKey, ThemeMode.Dark)
-            first.store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+            first.store[ThemeModeKey] = ThemeMode.Dark
+            first.store[SessionKey] = Session.LoggedIn(userId = "user-1")
             Snapshot.sendApplyNotifications()
             awaitTrue("values persisted") { fileText(path).contains("Dark") && fileText(path).contains("user-1") }
             first.scope.cancel()
 
             val second = wire(fileStore)
-            val theme = second.store.getState(ThemeModeKey)
-            val session = second.store.getState(SessionKey)
+            val theme = second.store[ThemeModeKey]
+            val session = second.store[SessionKey]
             awaitTrue("values restored") {
                 theme.value == ThemeMode.Dark && session.value == Session.LoggedIn(userId = "user-1")
             }
@@ -78,10 +78,10 @@ class AppStateStoreTest {
             val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
-            first.store.setState(PendingDeepLinkKey, "bksd://product/7")
+            first.store[PendingDeepLinkKey] = "bksd://product/7"
             Snapshot.sendApplyNotifications()
             awaitTrue("link persisted") { fileText(path).contains("bksd://product/7") }
-            first.store.setState(PendingDeepLinkKey, "")
+            first.store[PendingDeepLinkKey] = ""
             Snapshot.sendApplyNotifications()
             awaitTrue("clear persisted") {
                 fileText(path).let { !it.contains("bksd://product/7") && it.contains("pending_deep_link") }
@@ -90,7 +90,7 @@ class AppStateStoreTest {
 
             val second = wire(fileStore)
             second.store.awaitRestored()
-            assertThat(second.store.getState(PendingDeepLinkKey).value).isEqualTo("")
+            assertThat(second.store[PendingDeepLinkKey].value).isEqualTo("")
             second.scope.cancel()
         }
 
@@ -100,8 +100,8 @@ class AppStateStoreTest {
             val path = tempDir / "statestore.preferences_pb"
             val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
-            first.store.setState(OnboardingCompletedKey, true)
-            first.store.setState(SessionKey, Session.LoggedIn(userId = "user-9"))
+            first.store[OnboardingCompletedKey] = true
+            first.store[SessionKey] = Session.LoggedIn(userId = "user-9")
             Snapshot.sendApplyNotifications()
             awaitTrue("values persisted") { fileText(path).contains("user-9") }
             first.scope.cancel()
@@ -109,8 +109,8 @@ class AppStateStoreTest {
             val second = wire(fileStore)
             second.store.awaitRestored()
 
-            assertThat(second.store.getState(SessionKey).value).isEqualTo(Session.LoggedIn(userId = "user-9"))
-            assertThat(second.store.getState(OnboardingCompletedKey).value).isEqualTo(true)
+            assertThat(second.store[SessionKey].value).isEqualTo(Session.LoggedIn(userId = "user-9"))
+            assertThat(second.store[OnboardingCompletedKey].value).isEqualTo(true)
             second.scope.cancel()
         }
 
@@ -121,21 +121,21 @@ class AppStateStoreTest {
             val fileStore = dataStore(path, PersistedStateSerializer)
             val first = wire(fileStore)
 
-            first.store.setState(ThemeModeKey, ThemeMode.Dark)
+            first.store[ThemeModeKey] = ThemeMode.Dark
             Snapshot.sendApplyNotifications()
             awaitTrue("theme persisted") { fileText(path).contains("Dark") }
 
             first.scope.cancel()
             withContext(Dispatchers.Default) { delay(200.milliseconds) }
-            first.store.setState(OnboardingCompletedKey, true)
+            first.store[OnboardingCompletedKey] = true
             Snapshot.sendApplyNotifications()
             withContext(Dispatchers.Default) { delay(500.milliseconds) }
 
             assertThat(fileText(path).contains("onboarding_completed")).isFalse()
 
             val second = wire(fileStore)
-            val theme = second.store.getState(ThemeModeKey)
-            val onboarding = second.store.getState(OnboardingCompletedKey)
+            val theme = second.store[ThemeModeKey]
+            val onboarding = second.store[OnboardingCompletedKey]
             awaitTrue("theme restored") { theme.value == ThemeMode.Dark }
 
             assertThat(onboarding.value).isFalse()

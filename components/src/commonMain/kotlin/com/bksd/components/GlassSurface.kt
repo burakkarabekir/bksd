@@ -18,9 +18,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.design.tokens.GlassTokens
 import com.bksd.design.tokens.Tokens
-import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.HazeTint
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
 
 @Composable
 public fun GlassSurface(
@@ -40,14 +41,14 @@ public fun GlassSurface(
         } else {
             val style =
                 remember(glass, behind) {
-                    HazeStyle(
-                        backgroundColor = behind,
-                        tint = HazeTint(glass.tint),
-                        blurRadius = glass.blurRadius,
-                        noiseFactor = 0f,
-                    )
+                    HazeBlurStyle {
+                        backgroundColor(behind)
+                        colorEffects(listOf(HazeColorEffect.tint(glass.tint)))
+                        blurRadius(glass.blurRadius)
+                        noiseFactor(0f)
+                    }
                 }
-            Modifier.hazeEffect(state = backdrop.haze, style = style)
+            Modifier.hazeBlur(input = HazeInput.Sources(backdrop.haze), style = style)
         }
     Box(
         modifier = modifier.clip(shape).then(fill).then(edge),

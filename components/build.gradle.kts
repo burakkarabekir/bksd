@@ -14,6 +14,7 @@ kotlin {
             api(libs.kotlinx.collections.immutable)
             implementation(libs.compose.materialRipple)
             implementation(libs.haze)
+            implementation(libs.haze.blur)
         }
         commonTest.dependencies {
             implementation(libs.compose.uiTest)

@@ -30,11 +30,13 @@ class StateNavigatorTest {
     private val navigator =
         StateNavigator(NavStacks.initial(Welcome, Login, testTabs), registry, store, testTabs, Welcome, Login, time)
 
-    private fun completeOnboarding() = store.setState(OnboardingCompletedKey, true)
+    private fun completeOnboarding() {
+        store[OnboardingCompletedKey] = true
+    }
 
     private fun logIn() {
         completeOnboarding()
-        store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+        store[SessionKey] = Session.LoggedIn(userId = "user-1")
     }
 
     private fun push(route: Route): Boolean {
@@ -49,7 +51,7 @@ class StateNavigatorTest {
         completeOnboarding()
         assertThat(navigator.root).isEqualTo(AppRoot.Auth)
         assertThat(navigator.backStack).containsExactly(Login)
-        store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+        store[SessionKey] = Session.LoggedIn(userId = "user-1")
         assertThat(navigator.root).isEqualTo(AppRoot.Main)
         assertThat(navigator.backStack).containsExactly(Home)
     }
@@ -58,7 +60,7 @@ class StateNavigatorTest {
     fun `logging out resets main`() {
         logIn()
         push(Detail(1))
-        store.setState(SessionKey, Session.LoggedOut)
+        store[SessionKey] = Session.LoggedOut
         navigator.onRootChanged(AppRoot.Main, AppRoot.Auth)
         logIn()
         navigator.onRootChanged(AppRoot.Auth, AppRoot.Main)
@@ -108,7 +110,7 @@ class StateNavigatorTest {
         completeOnboarding()
         assertThat(push(Account)).isFalse()
         assertThat(navigator.backStack).containsExactly(Login)
-        store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+        store[SessionKey] = Session.LoggedIn(userId = "user-1")
         assertThat(push(Account)).isTrue()
     }
 

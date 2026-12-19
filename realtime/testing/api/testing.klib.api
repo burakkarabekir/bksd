@@ -1,0 +1,29 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.bksd.realtime:testing>
+final class com.bksd.realtime.testing/FakeRealtimeConnection : com.bksd.realtime/RealtimeConnection { // com.bksd.realtime.testing/FakeRealtimeConnection|null[0]
+    constructor <init>(com.bksd.realtime/ConnectionState = ...) // com.bksd.realtime.testing/FakeRealtimeConnection.<init>|<init>(com.bksd.realtime.ConnectionState){}[0]
+
+    final val incoming // com.bksd.realtime.testing/FakeRealtimeConnection.incoming|{}incoming[0]
+        final fun <get-incoming>(): kotlinx.coroutines.flow/Flow<com.bksd.realtime/RealtimeFrame> // com.bksd.realtime.testing/FakeRealtimeConnection.incoming.<get-incoming>|<get-incoming>(){}[0]
+    final val sent // com.bksd.realtime.testing/FakeRealtimeConnection.sent|{}sent[0]
+        final fun <get-sent>(): kotlin.collections/List<com.bksd.realtime/RealtimeFrame> // com.bksd.realtime.testing/FakeRealtimeConnection.sent.<get-sent>|<get-sent>(){}[0]
+    final val state // com.bksd.realtime.testing/FakeRealtimeConnection.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<com.bksd.realtime/ConnectionState> // com.bksd.realtime.testing/FakeRealtimeConnection.state.<get-state>|<get-state>(){}[0]
+
+    final var retryNowCalls // com.bksd.realtime.testing/FakeRealtimeConnection.retryNowCalls|{}retryNowCalls[0]
+        final fun <get-retryNowCalls>(): kotlin/Int // com.bksd.realtime.testing/FakeRealtimeConnection.retryNowCalls.<get-retryNowCalls>|<get-retryNowCalls>(){}[0]
+    final var sendFault // com.bksd.realtime.testing/FakeRealtimeConnection.sendFault|{}sendFault[0]
+        final fun <get-sendFault>(): com.bksd.realtime/RealtimeFault? // com.bksd.realtime.testing/FakeRealtimeConnection.sendFault.<get-sendFault>|<get-sendFault>(){}[0]
+        final fun <set-sendFault>(com.bksd.realtime/RealtimeFault?) // com.bksd.realtime.testing/FakeRealtimeConnection.sendFault.<set-sendFault>|<set-sendFault>(com.bksd.realtime.RealtimeFault?){}[0]
+
+    final fun retryNow() // com.bksd.realtime.testing/FakeRealtimeConnection.retryNow|retryNow(){}[0]
+    final fun setState(com.bksd.realtime/ConnectionState) // com.bksd.realtime.testing/FakeRealtimeConnection.setState|setState(com.bksd.realtime.ConnectionState){}[0]
+    final suspend fun receive(com.bksd.realtime/RealtimeFrame) // com.bksd.realtime.testing/FakeRealtimeConnection.receive|receive(com.bksd.realtime.RealtimeFrame){}[0]
+    final suspend fun send(com.bksd.realtime/RealtimeFrame): com.bksd.foundation/Outcome<kotlin/Unit, com.bksd.realtime/RealtimeFault> // com.bksd.realtime.testing/FakeRealtimeConnection.send|send(com.bksd.realtime.RealtimeFrame){}[0]
+}

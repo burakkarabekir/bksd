@@ -28,8 +28,8 @@ class DeepLinkDeviceTest {
         StateNavigator(NavStacks.initial(Welcome, Login, testTabs), registry, store, testTabs, Welcome, Login)
 
     private fun logIn() {
-        store.setState(OnboardingCompletedKey, true)
-        store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+        store[OnboardingCompletedKey] = true
+        store[SessionKey] = Session.LoggedIn(userId = "user-1")
     }
 
     @Test
@@ -51,16 +51,16 @@ class DeepLinkDeviceTest {
 
     @Test
     fun `a link outside main is stored then replayed and cleared`() {
-        store.setState(OnboardingCompletedKey, true)
+        store[OnboardingCompletedKey] = true
         assertThat(navigator.handleDeepLink("bksd://product/7")).isTrue()
-        assertThat(store.getState(PendingDeepLinkKey).value).isEqualTo("bksd://product/7")
+        assertThat(store[PendingDeepLinkKey].value).isEqualTo("bksd://product/7")
         assertThat(navigator.backStack).containsExactly(Login)
 
-        store.setState(SessionKey, Session.LoggedIn(userId = "user-1"))
+        store[SessionKey] = Session.LoggedIn(userId = "user-1")
         navigator.onRootChanged(AppRoot.Auth, AppRoot.Main)
 
         assertThat(navigator.backStack).containsExactly(Home, Detail(7))
-        assertThat(store.getState(PendingDeepLinkKey).value).isEqualTo("")
+        assertThat(store[PendingDeepLinkKey].value).isEqualTo("")
     }
 
     @Test
