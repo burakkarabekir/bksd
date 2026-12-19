@@ -9,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.bksd.components.ListItem
@@ -20,7 +19,6 @@ import com.bksd.design.tokens.baselineTheme
 import io.github.takahirom.roborazzi.captureRoboImage
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class TabBarScreenshotTest {
     private fun ComposeUiTest.capture(
         name: String,

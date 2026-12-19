@@ -1,7 +1,6 @@
 package com.bksd.components
 
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -10,7 +9,6 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isTrue
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class ContainersUiTest {
     @Test
     fun `alert dialog confirm and dismiss fire`() =

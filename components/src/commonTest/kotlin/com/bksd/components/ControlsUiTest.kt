@@ -5,7 +5,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextContains
@@ -22,7 +21,6 @@ import assertk.assertions.isTrue
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class ControlsUiTest {
     @Test
     fun `loading button does not invoke clicks`() =

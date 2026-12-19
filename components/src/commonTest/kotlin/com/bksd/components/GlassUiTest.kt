@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
@@ -24,7 +23,6 @@ import com.bksd.design.tokens.GlassTokens
 import com.bksd.design.tokens.Tokens
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class GlassUiTest {
     @Test
     fun `content renders over a marked backdrop`() =

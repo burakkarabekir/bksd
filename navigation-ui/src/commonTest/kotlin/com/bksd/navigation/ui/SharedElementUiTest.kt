@@ -4,7 +4,6 @@ import androidx.appstate.statestore.StateStore
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -33,7 +32,6 @@ private data class SharedDetail(
 @Serializable
 private data object SharedLogin : Route
 
-@OptIn(ExperimentalTestApi::class)
 class SharedElementUiTest {
     private val registry =
         routeRegistry {

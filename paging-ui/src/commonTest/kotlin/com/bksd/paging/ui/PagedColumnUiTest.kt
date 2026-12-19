@@ -6,7 +6,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -36,7 +35,6 @@ import kotlin.test.Test
 
 private data object ListFault : Fault
 
-@OptIn(ExperimentalTestApi::class)
 class PagedColumnUiTest {
     private fun rows(
         from: Int,

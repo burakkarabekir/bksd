@@ -10,7 +10,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -55,7 +54,6 @@ private data object Login : Route
 private val homeTab = Tab("home", Home)
 private val settingsTab = Tab("settings", Settings)
 
-@OptIn(ExperimentalTestApi::class)
 class NavHostUiTest {
     private val registry =
         routeRegistry {

@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -26,7 +25,6 @@ import com.bksd.components.barScroll
 import com.bksd.components.rememberBarScrollState
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class TabBarUiTest {
     private fun ComposeUiTest.scrollableShell(rows: Int) {
         setContent {
