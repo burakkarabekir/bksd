@@ -11,7 +11,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		B2C3D4E5F60718293A4B5C6D /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		B2C3D4E5F60718293A4B5C6D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -24,13 +24,21 @@
 		D4E5F60718293A4B5C6D7E8F /* iosApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				B2C3D4E5F60718293A4B5C6D /* Exceptions for "iosApp" folder in "iosApp" target */,
+				B2C3D4E5F60718293A4B5C6D /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = iosApp;
 			sourceTree = "<group>";
 		};
 		E5F60718293A4B5C6D7E8F90 /* Configuration */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
 			path = Configuration;
 			sourceTree = "<group>";
 		};
@@ -343,20 +351,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		7E8F90A1B2C3D4E5F6071829 /* Build configuration list for PBXProject "iosApp" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8F90A1B2C3D4E5F60718293A /* Debug */,
-				90A1B2C3D4E5F60718293A4B /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		293A4B5C6D7E8F90A1B2C3D4 /* Build configuration list for PBXNativeTarget "iosApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C4D5E6F708192A3B4C5D6E7F /* Debug */,
 				D5E6F708192A3B4C5D6E7F80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E8F90A1B2C3D4E5F6071829 /* Build configuration list for PBXProject "iosApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F90A1B2C3D4E5F60718293A /* Debug */,
+				90A1B2C3D4E5F60718293A4B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
