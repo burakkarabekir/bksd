@@ -13,7 +13,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import assertk.assertThat
 import assertk.assertions.isEqualTo
@@ -106,11 +106,13 @@ class ControlsUiTest {
             }
             val field = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.Password))
             val layouts = mutableListOf<TextLayoutResult>()
-            field
-                .fetchSemanticsNode()
-                .config[SemanticsActions.GetTextLayoutResult]
-                .action
-                ?.invoke(layouts)
+            val laidOut =
+                field
+                    .fetchSemanticsNode()
+                    .config[SemanticsActions.GetTextLayoutResult]
+                    .action
+                    ?.invoke(layouts)
+            assertThat(laidOut).isEqualTo(true)
             assertThat(
                 layouts
                     .single()
