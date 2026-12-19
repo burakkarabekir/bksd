@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -16,8 +18,7 @@ import com.bksd.design.tokens.Tokens
 
 @Composable
 internal fun LoginScreen(
-    name: String,
-    onNameChange: (String) -> Unit,
+    name: TextFieldState,
     onLogIn: () -> Unit,
 ) {
     Screen { padding ->
@@ -37,7 +38,7 @@ internal fun LoginScreen(
                 text = "This sample uses a fake login: any name works.",
                 style = Tokens.typography.bodyMedium.copy(color = Tokens.colors.onSurfaceVariant),
             )
-            TextField(value = name, onValueChange = onNameChange, label = "Name", modifier = Modifier.fillMaxWidth())
+            TextField(state = name, label = "Name", modifier = Modifier.fillMaxWidth())
             Button(text = "Log in", onClick = onLogIn, modifier = Modifier.fillMaxWidth())
         }
     }
@@ -46,5 +47,5 @@ internal fun LoginScreen(
 @Preview
 @Composable
 private fun LoginScreenPreview() {
-    LoginScreen(name = "Ada", onNameChange = {}, onLogIn = {})
+    LoginScreen(name = rememberTextFieldState("Ada"), onLogIn = {})
 }

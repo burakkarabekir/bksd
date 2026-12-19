@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,6 +28,8 @@ private val gateLabels = persistentListOf("Gate closed", "Gate open")
 @Composable
 internal fun RealtimeScreen(
     state: RealtimeState,
+    url: TextFieldState,
+    draft: TextFieldState,
     onAction: (RealtimeAction) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -47,8 +51,7 @@ internal fun RealtimeScreen(
             verticalArrangement = Arrangement.spacedBy(Tokens.spacing.space3),
         ) {
             TextField(
-                value = state.url,
-                onValueChange = { onAction(RealtimeAction.UrlChange(it)) },
+                state = url,
                 modifier = Modifier.fillMaxWidth(),
                 label = "Server URL",
             )
@@ -65,8 +68,7 @@ internal fun RealtimeScreen(
                 enabled = state.canRetry,
             )
             TextField(
-                value = state.draft,
-                onValueChange = { onAction(RealtimeAction.DraftChange(it)) },
+                state = draft,
                 modifier = Modifier.fillMaxWidth(),
                 label = "Message",
                 errorText = state.notice,
@@ -75,7 +77,7 @@ internal fun RealtimeScreen(
                 text = "Send",
                 onClick = { onAction(RealtimeAction.SendText) },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = state.connected && state.draft.isNotEmpty(),
+                enabled = state.canSend,
             )
             Button(
                 text = "Send 3 bytes",
@@ -95,13 +97,14 @@ private fun RealtimeScreenPreview() {
     RealtimeScreen(
         state =
             RealtimeState(
-                url = REALTIME_DEFAULT_URL,
                 gateOpen = true,
                 status = "Connected",
                 connected = true,
-                draft = "hello",
+                canSend = true,
                 frames = persistentListOf("Received: hello", "Sent: hello"),
             ),
+        url = rememberTextFieldState(REALTIME_DEFAULT_URL),
+        draft = rememberTextFieldState("hello"),
         onAction = {},
         onBack = {},
     )

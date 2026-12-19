@@ -1,11 +1,20 @@
 package com.bksd.components
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
@@ -49,29 +58,67 @@ class ControlsUiTest {
         }
 
     @Test
-    fun `text field shows error text and accepts input`() =
+    fun `text field shows its label and error text`() =
         runComposeUiTest {
-            var value = ""
             setContent {
-                TextField(
-                    value = value,
-                    onValueChange = { value = it },
-                    label = "Email",
-                    errorText = "Required",
-                )
+                TextField(state = TextFieldState(), label = "Email", errorText = "Required")
             }
             onNodeWithText("Required").assertExists()
             onNodeWithText("Email").assertExists()
         }
 
     @Test
-    fun `password field masks typed characters`() =
+    fun `typing reaches the text field state`() =
         runComposeUiTest {
-            var value = "secret"
+            val state = TextFieldState()
+            setContent { TextField(state = state) }
+            onNode(hasSetTextAction()).performTextInput("ada")
+            runOnIdle { assertThat(state.text.toString()).isEqualTo("ada") }
+        }
+
+    @Test
+    fun `changing the state changes the text field`() =
+        runComposeUiTest {
+            val state = TextFieldState("first")
+            setContent { TextField(state = state) }
+            onNodeWithText("first").assertExists()
+            runOnIdle { state.setTextAndPlaceCursorAtEnd("second") }
+            onNodeWithText("second").assertExists()
+            runOnIdle { state.clearText() }
+            onNodeWithText("second").assertDoesNotExist()
+        }
+
+    @Test
+    fun `placeholder shows only while the text is empty`() =
+        runComposeUiTest {
+            val state = TextFieldState()
+            setContent { TextField(state = state, placeholder = "you@example.com") }
+            onNodeWithText("you@example.com").assertExists()
+            runOnIdle { state.setTextAndPlaceCursorAtEnd("a") }
+            onNodeWithText("you@example.com").assertDoesNotExist()
+        }
+
+    @Test
+    fun `password field masks its text`() =
+        runComposeUiTest {
             setContent {
-                TextField(value = value, onValueChange = { value = it }, password = true)
+                TextField(state = TextFieldState("secret"), password = true)
             }
-            onNodeWithText("•".repeat(6)).assertExists()
+            val field = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.Password))
+            val layouts = mutableListOf<TextLayoutResult>()
+            field
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action
+                ?.invoke(layouts)
+            assertThat(
+                layouts
+                    .single()
+                    .layoutInput.text.text,
+            ).isEqualTo("•".repeat(6))
+            field.assert(SemanticsMatcher.expectValue(SemanticsProperties.IsPasswordObfuscated, true))
+            field.assert(SemanticsMatcher.keyNotDefined(SemanticsActions.CopyText))
+            field.assert(SemanticsMatcher.keyNotDefined(SemanticsActions.CutText))
         }
 
     @Test

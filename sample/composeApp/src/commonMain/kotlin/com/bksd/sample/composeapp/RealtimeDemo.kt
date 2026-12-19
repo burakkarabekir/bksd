@@ -1,11 +1,14 @@
 package com.bksd.sample.composeapp
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import com.bksd.foundation.Outcome
 import com.bksd.realtime.ConnectionState
 import com.bksd.realtime.RealtimeConnection
@@ -19,6 +22,7 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.io.bytestring.ByteString
@@ -38,47 +42,44 @@ internal class RealtimeDemo(
         val job: Job,
     )
 
-    private var url by mutableStateOf(REALTIME_DEFAULT_URL)
-    private var draft by mutableStateOf("")
+    val url = TextFieldState(REALTIME_DEFAULT_URL)
+    val draft = TextFieldState()
     private var notice by mutableStateOf<String?>(null)
     private var frames by mutableStateOf<PersistentList<String>>(persistentListOf())
     private var link by mutableStateOf(open(REALTIME_DEFAULT_URL))
 
     val state: State<RealtimeState> =
-        screenState(initialValue = RealtimeState(url = REALTIME_DEFAULT_URL), scope = scope) {
+        screenState(initialValue = RealtimeState(), scope = scope) {
             val current = link
             val connectionState by current.connection.state.collectAsState()
             val gateOpen by current.gate.collectAsState()
+            val connected = connectionState == ConnectionState.Connected
             RealtimeState(
-                url = url,
                 gateOpen = gateOpen,
                 status = connectionState.label(),
-                connected = connectionState == ConnectionState.Connected,
+                connected = connected,
                 canRetry = connectionState is ConnectionState.Waiting || connectionState is ConnectionState.Failed,
-                draft = draft,
+                canSend = connected && draft.text.isNotEmpty(),
                 notice = notice,
                 frames = frames,
             )
         }
 
+    init {
+        scope.launch {
+            snapshotFlow { url.text.toString() }.drop(1).collect { link.gate.value = false }
+        }
+    }
+
     fun onAction(action: RealtimeAction) {
         when (action) {
-            is RealtimeAction.UrlChange -> {
-                url = action.url
-                link.gate.value = false
-            }
-
             is RealtimeAction.GateChange -> {
                 changeGate(action.open)
             }
 
-            is RealtimeAction.DraftChange -> {
-                draft = action.draft
-            }
-
             RealtimeAction.SendText -> {
-                send(RealtimeFrame.Text(draft))
-                draft = ""
+                send(RealtimeFrame.Text(draft.text.toString()))
+                draft.clearText()
             }
 
             RealtimeAction.SendBytes -> {
@@ -92,9 +93,10 @@ internal class RealtimeDemo(
     }
 
     private fun changeGate(open: Boolean) {
-        if (open && link.url != url) {
+        val wanted = url.text.toString()
+        if (open && link.url != wanted) {
             link.job.cancel()
-            link = open(url)
+            link = open(wanted)
         }
         link.gate.value = open
     }

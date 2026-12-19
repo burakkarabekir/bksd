@@ -6,13 +6,14 @@
 
 - **realtime** (new module, `bksd-realtime`): `realtimeConnection(httpClient, url, gate, scope, headers, backoff, incomingCapacity, onIncomingOverflow, …)` returns a `RealtimeConnection` that is open while the app's `gate: Flow<Boolean>` is `true`. `state` is `Idle`, `Connecting(attempt)`, `Connected`, `Waiting(retryIn, cause)` or `Failed(fault)`; `incoming` carries `RealtimeFrame.Text` and `RealtimeFrame.Binary` (kotlinx-io `ByteString`); `send` returns `Outcome` with `RealtimeFault`; `retryNow()` skips a wait or leaves `Failed`. Reconnection uses `exponentialBackoff()` (2 s doubling to 30 s, up to 20% shorter at random) or any `BackoffPolicy`. Headers are asked for before every attempt. A handshake answered 401, a server close with code 1002, 1003, 1007, 1008, 1009 or 1010, and unnamed errors are not retried; everything else is. The caller's `HttpClient` is used through a derived client, is never closed, and needs no WebSockets plugin; a retry plugin on it does not repeat the handshake. Depends on `foundation` only.
 - **realtime**: `bksd-realtime-testing` ships `FakeRealtimeConnection` (`setState`, `receive`, `sent`, `sendFault`, `retryNowCalls`).
-- **Sample**: a Realtime screen in Settings, against `wss://echo.websocket.org` by default, built as state, actions and one Transform block (`RealtimeDemo`).
+- **Sample**: a Realtime screen in Settings, against `wss://echo.websocket.org` by default, built as state, actions and one Transform block (`RealtimeDemo`), which also owns the screen's two `TextFieldState`s.
 - **Build**: `kotlinx-io-bytestring` 0.9.3 and `haze-blur` 2.3.0 in the version catalog.
 
 ### Changed
 
 - **Build**: Gradle 9.9.3, Kotlin 2.5.0, AGP 9.6.0-rc01, Compose Multiplatform 1.13.0, Ktor 3.6.3, AppState 1.0.0-alpha05, Haze 2.3.0, AndroidX Activity 1.13.1, SavedState 1.6.0-rc01, Play Billing 9.2.1, okio 3.18.2, kotlinx-datetime 0.9.0, detekt 2.0.0-alpha.8, ktlint Gradle 15.0.1, Dokka 2.3.1, Roborazzi 1.82.0. `compileSdk` is 37.1, which Compose 1.13 and Haze 2.3 require: **apps that use bksd must compile against API 37.1 or later**.
 - **state**, **navigation**: AppState 1.0.0-alpha05 replaced `StateStore.getState(key)` / `setState(key, value)` with `store[key]` / `store[key] = value`. bksd's own functions are unchanged, but **apps that call the store directly must change those calls**.
+- **components**: **BREAKING** `TextField(value, onValueChange, …)` is replaced by `TextField(state: TextFieldState, …)`, built on Compose's state-based `BasicTextField`; the value-based one is deprecated in Compose 1.13. The other parameters are unchanged. To migrate, hold a `TextFieldState` (`rememberTextFieldState()` in a composable, or a `TextFieldState()` property in a state holder), pass it as `state`, read `state.text`, and change it with `setTextAndPlaceCursorAtEnd` or `clearText`. `password = true` now uses `BasicSecureTextField`: copy and cut are blocked, a password keyboard is requested, the field is always single-line, and on Android the last typed character shows briefly when the device's "Show passwords" setting is on (on iOS everything stays hidden).
 - **components**: `GlassSurface` blurs through Haze 2's `haze-blur`. Same API and look; the blur is marginally softer, and one screenshot baseline (`own_glass_over_content`) was recorded again.
 - **Build**: the Android ABI dumps of `components`, `navigation-ui` and `paging-ui` no longer list compiler-generated `ComposableSingletons` classes (Kotlin 2.5 leaves them out). No declared API changed.
 
@@ -30,7 +31,6 @@
 - A missed ping is `Timeout` on Android and `Closed(1011)` or `NoConnection` on iOS. Both are retried.
 - Not checked: any physical phone, a real server's close codes (only the local test server's), and the network going away on the iOS simulator, which shares the Mac's network.
 - An error the module cannot name is `Unknown` and stops reconnection until `retryNow()` or a gate change.
-- Compose 1.13 deprecates the value-based `BasicTextField` that `components`' `TextField` is built on. It still works; moving to the state-based field is a later change.
 
 ## 0.7.0 — 2026-12-03
 

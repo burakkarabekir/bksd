@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,7 +58,8 @@ internal fun CatalogScreen(
 ) {
     val snackbarState = remember { SnackbarHostState() }
     var dialogShown by remember { mutableStateOf(false) }
-    var fieldValue by remember { mutableStateOf("") }
+    val emailField = rememberTextFieldState()
+    val passwordField = rememberTextFieldState("secret")
 
     val barScroll = rememberBarScrollState(mode = BarScrollMode.ExpandAtTop)
     Screen(
@@ -101,14 +103,12 @@ internal fun CatalogScreen(
 
             SectionTitle(text = "Text fields")
             TextField(
-                value = fieldValue,
-                onValueChange = { fieldValue = it },
+                state = emailField,
                 label = "Email",
                 placeholder = "you@example.com",
             )
             TextField(
-                value = "secret",
-                onValueChange = {},
+                state = passwordField,
                 label = "Password",
                 password = true,
                 errorText = "Too short",

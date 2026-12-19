@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,8 +52,8 @@ class ControlsScreenshotTest {
                         selectedIndex = 1,
                         onSelect = {},
                     )
-                    TextField(value = "", onValueChange = {}, label = "Email", placeholder = "you@example.com")
-                    TextField(value = "abc", onValueChange = {}, label = "Password", errorText = "Too short")
+                    TextField(state = TextFieldState(), label = "Email", placeholder = "you@example.com")
+                    TextField(state = TextFieldState("abc"), label = "Password", errorText = "Too short")
                     ListItem(headline = "List item", supportingText = "Supporting text")
                     Card {
                         BasicText(

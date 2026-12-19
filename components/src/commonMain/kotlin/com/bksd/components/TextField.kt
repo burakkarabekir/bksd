@@ -17,33 +17,36 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.design.tokens.Tokens
 
 /**
- * Single-line token-styled input with hoisted state. Error text renders with
- * the error role and is announced with the field; password mode masks input.
+ * Single-line token-styled input. The text lives in [state], which the caller owns: read
+ * `state.text`, or change it with `setTextAndPlaceCursorAtEnd` and `clearText`. Error text
+ * renders with the error role and is announced with the field.
+ *
+ * @param password masks the text as the platform does, blocks copy and cut and asks for a
+ * password keyboard. A password field is always single-line.
  */
 @Composable
 public fun TextField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
@@ -95,22 +98,33 @@ public fun TextField(
                     ).padding(horizontal = Tokens.spacing.space3, vertical = Tokens.spacing.space2),
             contentAlignment = Alignment.CenterStart,
         ) {
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .semantics { if (errorText != null) error(errorText) },
-                enabled = enabled,
-                singleLine = singleLine,
-                interactionSource = interactions,
-                visualTransformation =
-                    if (password) PasswordVisualTransformation() else VisualTransformation.None,
-                textStyle = Tokens.typography.bodyLarge.copy(color = colors.onSurface),
-                cursorBrush = SolidColor(colors.accent),
-            )
-            if (value.isEmpty() && placeholder != null) {
+            val fieldModifier =
+                Modifier
+                    .fillMaxWidth()
+                    .semantics { if (errorText != null) error(errorText) }
+            val textStyle = Tokens.typography.bodyLarge.copy(color = colors.onSurface)
+            val cursorBrush = SolidColor(colors.accent)
+            if (password) {
+                BasicSecureTextField(
+                    state = state,
+                    modifier = fieldModifier,
+                    enabled = enabled,
+                    textStyle = textStyle,
+                    interactionSource = interactions,
+                    cursorBrush = cursorBrush,
+                )
+            } else {
+                BasicTextField(
+                    state = state,
+                    modifier = fieldModifier,
+                    enabled = enabled,
+                    textStyle = textStyle,
+                    lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.Default,
+                    interactionSource = interactions,
+                    cursorBrush = cursorBrush,
+                )
+            }
+            if (state.text.isEmpty() && placeholder != null) {
                 BasicText(
                     text = placeholder,
                     style = Tokens.typography.bodyLarge.copy(color = colors.onSurfaceVariant),
@@ -138,18 +152,15 @@ public fun TextField(
 @Preview
 @Composable
 private fun TextFieldPreview() {
-    var value by remember { mutableStateOf("") }
     Column {
         TextField(
-            value = value,
-            onValueChange = { value = it },
+            state = rememberTextFieldState(),
             label = "Email",
             placeholder = "you@example.com",
         )
         Spacer(modifier = Modifier.height(8.dp))
         TextField(
-            value = "secret",
-            onValueChange = {},
+            state = rememberTextFieldState("secret"),
             label = "Password",
             password = true,
             errorText = "Too short",

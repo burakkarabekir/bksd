@@ -13,5 +13,5 @@ internal fun RealtimeRoot(
     val scope = rememberCoroutineScope()
     val demo = remember(dependencies, scope) { RealtimeDemo(dependencies.httpClient, scope) }
     val state by demo.state
-    RealtimeScreen(state = state, onAction = demo::onAction, onBack = onBack)
+    RealtimeScreen(state = state, url = demo.url, draft = demo.draft, onAction = demo::onAction, onBack = onBack)
 }
